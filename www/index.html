@@ -105,5 +105,7 @@
 <script src="rehber.js?v=1"></script>
 <script>NA.start();</script>
 <script>/* Ekran uyanık kalsın (web, PWA, VR tarayıcı): dokunulmasa da kararmasın */(function(){var k=null;function al(){try{if(!k&&navigator.wakeLock&&document.visibilityState==='visible')navigator.wakeLock.request('screen').then(function(x){k=x;x.addEventListener('release',function(){k=null;});}).catch(function(){});}catch(e){}}['pointerdown','keydown','touchend'].forEach(function(e){addEventListener(e,al,{passive:true});});document.addEventListener('visibilitychange',al);al();})();</script>
+<script src="vitrin.js"></script>
+<script>if (window.Vitrin) /* Vitrin (P06): Diğer oyunlarımız */ Vitrin.kur({ urun: 'nutuk', dil: () => document.documentElement.lang === 'en' ? 'en' : 'tr', menuDugmesi: '.rh-ana [data-rh="oner"]', ayarSatiri: '.ay-sat[data-rh="oner"]', renk: { zemin: '#101c33', yazi: '#fbf7ef', vurgu: '#e0b04a' } });</script>
 </body>
 </html>
