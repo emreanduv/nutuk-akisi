@@ -54,3 +54,5 @@ Vikikaynak'ta olmayan (karşılaştırılamayan) özgün satırlar: Onuncu Yıl 
 - Play: mağaza girişi (ad "Nutuk Salonu: Atatürk ve Nutuk", yeni simge, öne çıkan grafik, 8 yeni ekran), kategori + iletişim, finans/sağlık/hedef kitle (13+)/veri güvenliği (veri toplanmıyor)/tacirlik (evet)/IARC (herkes, PEGI 3; Emre'nin onayıyla) dolduruldu → kurulum 12/12.
 - Android imzası artık Secrets'tan (araclar/imzala.sh). 1.2.5 (kod 7) dahili testte; kapalı test - Alpha sürümü hazır (177 ülke, Mr. Anduv! Testçiler). Yayın özetinde 16 değişiklik incelemeye gönderilmeyi bekliyor (gönderim Emre'nin onayıyla).
 - App Store: 1.2.5 (derleme 12) sürümü açıldı, derleme bağlandı, 32 yeni ekran görüntüsü yüklendi (PREPARE_FOR_SUBMISSION). İncelemeye gönderim Emre'nin onayıyla: `asc-guncelle.yml`.
+
+- 10 Aralık 20:45 (Emre'nin onayıyla): App Store 1.2.5 (12) incelemeye gönderildi → WAITING_FOR_REVIEW. Google Play: 16 değişiklik (kapalı test 1.2.5 + mağaza girişi + beyanlar) incelemede.
