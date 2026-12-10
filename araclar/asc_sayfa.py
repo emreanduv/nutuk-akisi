@@ -6,6 +6,7 @@
 import jwt, time, json, os, glob, hashlib, urllib.request, urllib.error
 KID = os.environ['ASC_KEY_ID']; ISS = os.environ['ASC_ISSUER_ID']; BUNDLE = os.environ.get('BUNDLE', 'com.anduv.nutukakisi')
 SURUM = os.environ['SURUM']; BNO = os.environ.get('BUILD_NO', '').strip(); EKRAN = os.environ.get('EKRAN', '1') == '1'
+YALNIZ = os.environ.get('YALNIZ_EKRAN', '0') == '1'   # 1: ad/metinlere dokunma (mağazadaki ASO adı korunur), yalnız sürüm+derleme+görsel+inceleme notu
 KEY = open(os.path.expanduser(f'~/private_keys/AuthKey_{KID}.p8')).read()
 M = json.load(open('store/appstore/metin.json', encoding='utf-8'))
 log = []; out = {'adimlar': []}
@@ -48,29 +49,31 @@ if b:
 else: log.append(f'{SURUM} için işlenmiş derleme yok (BUILD_NO={BNO or "en yeni"})')
 
 # uygulama bilgisi: ad (Nutuk Salonu), alt başlık, gizlilik — TR + EN
-infos = api('GET', f'v1/apps/{AID}/appInfos')['data']
-info = next((i for i in infos if i['attributes'].get('appStoreState') not in ('READY_FOR_SALE',) and i['attributes'].get('state') not in ('READY_FOR_DISTRIBUTION',)), infos[0])
-ils = api('GET', f'v1/appInfos/{info["id"]}/appInfoLocalizations')['data']
-if not any(l['attributes']['locale'].startswith('en') for l in ils):
-    r = api('POST', 'v1/appInfoLocalizations', {'data': {'type': 'appInfoLocalizations', 'attributes': {'locale': 'en-US', 'name': M['en']['name'], 'subtitle': M['en']['subtitle'], 'privacyPolicyUrl': M['gizlilik']}, 'relationships': {'appInfo': {'data': {'type': 'appInfos', 'id': info['id']}}}}})
-    if r: ils.append(r['data']); ok('İngilizce sayfa (uygulama bilgisi) açıldı')
-for l in ils:
-    d = dil(l['attributes']['locale'])
-    if api('PATCH', f'v1/appInfoLocalizations/{l["id"]}', {'data': {'type': 'appInfoLocalizations', 'id': l['id'], 'attributes': {'name': d['name'], 'subtitle': d['subtitle'], 'privacyPolicyUrl': M['gizlilik']}}}) is not None:
-        ok(f"ad/alt başlık {l['attributes']['locale']}: {d['name']} · {d['subtitle']}")
-# kategori, yaş, içerik hakları (yalnız rapor)
-out['icerik_haklari'] = APP['attributes'].get('contentRightsDeclaration')
-pc = api('GET', f'v1/appInfos/{info["id"]}/primaryCategory'); out['kategori'] = pc and pc.get('data') and pc['data']['id']
+if not YALNIZ:
+    infos = api('GET', f'v1/apps/{AID}/appInfos')['data']
+    info = next((i for i in infos if i['attributes'].get('appStoreState') not in ('READY_FOR_SALE',) and i['attributes'].get('state') not in ('READY_FOR_DISTRIBUTION',)), infos[0])
+    ils = api('GET', f'v1/appInfos/{info["id"]}/appInfoLocalizations')['data']
+    if not any(l['attributes']['locale'].startswith('en') for l in ils):
+        r = api('POST', 'v1/appInfoLocalizations', {'data': {'type': 'appInfoLocalizations', 'attributes': {'locale': 'en-US', 'name': M['en']['name'], 'subtitle': M['en']['subtitle'], 'privacyPolicyUrl': M['gizlilik']}, 'relationships': {'appInfo': {'data': {'type': 'appInfos', 'id': info['id']}}}}})
+        if r: ils.append(r['data']); ok('İngilizce sayfa (uygulama bilgisi) açıldı')
+    for l in ils:
+        d = dil(l['attributes']['locale'])
+        if api('PATCH', f'v1/appInfoLocalizations/{l["id"]}', {'data': {'type': 'appInfoLocalizations', 'id': l['id'], 'attributes': {'name': d['name'], 'subtitle': d['subtitle'], 'privacyPolicyUrl': M['gizlilik']}}}) is not None:
+            ok(f"ad/alt başlık {l['attributes']['locale']}: {d['name']} · {d['subtitle']}")
+    # kategori, yaş, içerik hakları (yalnız rapor)
+    out['icerik_haklari'] = APP['attributes'].get('contentRightsDeclaration')
+    pc = api('GET', f'v1/appInfos/{info["id"]}/primaryCategory'); out['kategori'] = pc and pc.get('data') and pc['data']['id']
 
 # sürüm metinleri
 locs = api('GET', f'v1/appStoreVersions/{VID}/appStoreVersionLocalizations')['data']
 if not any(l['attributes']['locale'].startswith('en') for l in locs):
     r = api('POST', 'v1/appStoreVersionLocalizations', {'data': {'type': 'appStoreVersionLocalizations', 'attributes': {'locale': 'en-US', 'description': M['en']['description'], 'keywords': M['en']['keywords']}, 'relationships': {'appStoreVersion': {'data': {'type': 'appStoreVersions', 'id': VID}}}}})
     if r: locs.append(r['data']); ok('İngilizce sayfa (sürüm) açıldı')
-for l in locs:
-    d = dil(l['attributes']['locale'])
-    a = {'description': d['description'], 'keywords': d['keywords'], 'promotionalText': d['promotionalText'], 'supportUrl': M['destek']}
-    if api('PATCH', f'v1/appStoreVersionLocalizations/{l["id"]}', {'data': {'type': 'appStoreVersionLocalizations', 'id': l['id'], 'attributes': a}}) is not None: ok('metin ' + l['attributes']['locale'])
+if not YALNIZ:
+  for l in locs:
+      d = dil(l['attributes']['locale'])
+      a = {'description': d['description'], 'keywords': d['keywords'], 'promotionalText': d['promotionalText'], 'supportUrl': M['destek']}
+      if api('PATCH', f'v1/appStoreVersionLocalizations/{l["id"]}', {'data': {'type': 'appStoreVersionLocalizations', 'id': l['id'], 'attributes': a}}) is not None: ok('metin ' + l['attributes']['locale'])
 
 # ekran görüntüleri
 def yukle(SID, files):

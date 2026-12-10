@@ -6,6 +6,7 @@ on:
       surum: { description: "App Store sürümü", default: "1.2.3" }
       build_number: { description: "Bağlanacak derleme (boş: o sürümün en yenisi)", required: false, default: "" }
       ekran: { description: "Ekran görüntülerini yeniden yükle (1/0)", default: "1" }
+      yalniz_ekran: { description: "1: ad ve metinlere dokunma (yalnız sürüm, derleme, görsel, inceleme notu)", default: "1" }
 permissions:
   contents: write
 env:
@@ -23,7 +24,7 @@ jobs:
         run: mkdir -p ~/private_keys && printf '%s' "$P8" > ~/private_keys/AuthKey_${ASC_KEY_ID}.p8
       - run: pip3 install --quiet pyjwt cryptography
       - name: Sayfayı hazırla
-        env: { SURUM: "${{ inputs.surum }}", BUILD_NO: "${{ inputs.build_number }}", EKRAN: "${{ inputs.ekran }}" }
+        env: { SURUM: "${{ inputs.surum }}", BUILD_NO: "${{ inputs.build_number }}", EKRAN: "${{ inputs.ekran }}", YALNIZ_EKRAN: "${{ inputs.yalniz_ekran }}" }
         run: python3 araclar/asc_sayfa.py
       - name: Durumu asc-durum dalına yaz
         if: always()
