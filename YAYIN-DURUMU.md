@@ -43,3 +43,8 @@ Vikikaynak'ta olmayan (karşılaştırılamayan) özgün satırlar: Onuncu Yıl 
 - Sayfa `asc-sayfa` iş akışıyla: TR + EN metin (`store/appstore/metin.json`), 32 yeni ekran görüntüsü (`store/appstore/ekran`, iPhone 6.9" + iPad 13"), inceleme notu.
 - Emre'nin isteğiyle `asc-gonder` iş akışı gönderdi: içerik hakları "üçüncü taraf içeriği var, haklar uygun" (kamu malı Nutuk + Vikipedi), **Çin anakarası dağıtım dışı** (Apple'ın yeni uygulamalardan istediği AIGC beyanı ve güvenlik değerlendirmesi raporu olmadan gönderim kilitliydi; 174 ülke). Durum: WAITING_FOR_REVIEW.
 - Onay gelince: `store/SON-SURUM` → 1.2.3. Sıradaki mağaza: Google Play (kayıt adı Nutuk Salonu yapılacak, 1.2.3 AAB imzası Emre'de, kapalı test 12 kişi × 14 gün), sonra Meta Quest güncellemesi.
+
+## 10 Aralık 2026 · Durum
+- App Store: 1.2.3 onaylandı, ardından 1.2.4 (derleme 11) de onaylandı; ikisi de satışta (kayıt adı "Nutuk Salonu: Atatürk ve Nutuk"). `store/SON-SURUM` → 1.2.4.
+- Google Play: kayıt hâlâ "Nutuk Akışı", yalnız dahili test, son güncelleme 1 Kasım. Sıradaki iş: adı Nutuk Salonu yapmak, eksik formlar, 1.2.4 AAB, kapalı test (12 kişi × 14 gün), sonra üretim.
+- Meta Quest: güncelleme sırada (İngilizce, Tam Metin, 1.1+ salon).
