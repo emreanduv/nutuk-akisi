@@ -1,7 +1,7 @@
 // Nutuk Salonu: çevrimdışı önbellek (gözlükte internetsiz açılsın)
 // Önbellek adı bulunduğu adrese göre ayrılır: deneme kopyası (/nutuk-salonu-test/) yayındaki salonun önbelleğine dokunmaz.
 const ONEK = /-test\//.test(new URL(self.registration.scope).pathname) ? 'salontest-' : 'salon-';
-const SURUM = ONEK + '6';
+const SURUM = ONEK + '7';
 const DOSYALAR = ['./', 'index.html', 'salon.js', 'tamokur.js', 'veri.json', 'veri-en.json', 'dil.js', 'dil-en.js', 'yardim.js', 'manifest.webmanifest', 'simge-192.png', 'simge-512.png',
   'vendor/three.module.js', 'vendor/addons/webxr/XRControllerModelFactory.js', 'vendor/addons/loaders/GLTFLoader.js',
   'vendor/addons/libs/motion-controllers.module.js', 'vendor/addons/utils/BufferGeometryUtils.js'];

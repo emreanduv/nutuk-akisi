@@ -6,7 +6,7 @@
   // Telefon uygulamasında OBS yayın sekmesi ve gündem (sunucu gerektirir) gizlenir.
   if(NA.NATIVE || NA.OFFLINE){ document.body.classList.add('native'); document.querySelectorAll('.tab-yayin,.yalniz-sunucu').forEach(el => el.remove()); }
   const Prefs = NA.plugin('Preferences'), ShareP = NA.plugin('Share'), Notif = NA.plugin('LocalNotifications');
-  $('#crest').innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="43" cy="50" r="22" fill="#fff"/><circle cx="49" cy="50" r="17.6" fill="#c8102e"/><path d="M55 50L71.3 44.7L61.2 58.6L61.2 41.4L71.3 55.3Z" fill="#fff"/></svg>`;
+  $('#crest').innerHTML = `<img src="icon.svg" alt="">`;
 
   // ── kaydedilenler (yalnız bu cihazda) ──
   let saved = [];

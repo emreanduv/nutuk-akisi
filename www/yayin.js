@@ -14,7 +14,7 @@
   const IX_SECS = 22;
   const { esc, kindChip, kindColor, kindIcon, dateLabel, num } = NA;
 
-  const CREST = `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#c8102e" stroke="#fff" stroke-width="3"/><circle cx="43" cy="50" r="22" fill="#fff"/><circle cx="49" cy="50" r="17.6" fill="#c8102e"/><path d="M55 50L71.3 44.7L61.2 58.6L61.2 41.4L71.3 55.3Z" fill="#fff"/></svg>`;
+  const CREST = `<img src="icon.svg" alt="">`;
   const OPERATOR = `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M22 92c2-18 13-27 28-27s26 9 28 27z" fill="#1f4fa0" stroke="#0c1830" stroke-width="3.5"/><circle cx="50" cy="44" r="22" fill="#f1c9a0" stroke="#0c1830" stroke-width="3.5"/><path d="M28 36q22-22 44 0" fill="none" stroke="#0c1830" stroke-width="6" stroke-linecap="round"/><rect x="19" y="36" width="11" height="18" rx="4" fill="#c8102e" stroke="#0c1830" stroke-width="3"/><rect x="70" y="36" width="11" height="18" rx="4" fill="#c8102e" stroke="#0c1830" stroke-width="3"/><path d="M27 52q-2 12 12 14" fill="none" stroke="#0c1830" stroke-width="3" stroke-linecap="round"/><circle cx="41" cy="66" r="3.5" fill="#0c1830"/><circle cx="42" cy="44" r="3" fill="#0c1830"/><circle cx="58" cy="44" r="3" fill="#0c1830"/><path d="M42 54q8 6 16 0" fill="none" stroke="#0c1830" stroke-width="3" stroke-linecap="round"/></svg>`;
 
   // ───────────── iskelet ─────────────
