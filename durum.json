@@ -1,0 +1,43 @@
+{
+ "adimlar": [
+  "derleme bağlandı: 1.2.5 (12)",
+  "en-US iphone: 8 görsel",
+  "en-US ipad: 8 görsel",
+  "tr iphone: 8 görsel",
+  "tr ipad: 8 görsel",
+  "inceleme notu"
+ ],
+ "uygulama": "Nutuk Salonu: Atatürk ve Nutuk",
+ "surumler": [
+  [
+   "1.2.4",
+   "READY_FOR_SALE"
+  ],
+  [
+   "1.2.3",
+   "READY_FOR_SALE"
+  ]
+ ],
+ "derlemeler": [
+  [
+   "12",
+   "VALID"
+  ]
+ ],
+ "gorsel_durum": {
+  "COMPLETE": 32
+ },
+ "inceleme_iletisim": {
+  "contactFirstName": true,
+  "contactLastName": true,
+  "contactPhone": true,
+  "contactEmail": true
+ },
+ "surum": [
+  "1.2.5",
+  "PREPARE_FOR_SUBMISSION"
+ ],
+ "hatalar": [
+  "PATCH v1/builds/858cf0bb-ed08-4aad-ac87-b664a673c3cb -> 409 {\n  \"errors\" : [ {\n    \"id\" : \"8c0e5f2b-c428-41af-93eb-b335e6edb7eb\",\n    \"status\" : \"409\",\n    \"code\" : \"ENTITY_ERROR.ATTRIBUTE.INVALID\",\n    \"title\" : \"The provided entity includes an attribute with an invalid value\",\n    \"detail\" : \"You cannot update when the value is already set.\",\n    \"source\" : {\n      \"pointer\" : \"/data/attributes/usesNonExemptEncryption\"\n    }\n  } ]\n}"
+ ]
+}
