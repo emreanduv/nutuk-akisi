@@ -48,3 +48,9 @@ Vikikaynak'ta olmayan (karşılaştırılamayan) özgün satırlar: Onuncu Yıl 
 - App Store: 1.2.3 onaylandı, ardından 1.2.4 (derleme 11) de onaylandı; ikisi de satışta (kayıt adı "Nutuk Salonu: Atatürk ve Nutuk"). `store/SON-SURUM` → 1.2.4.
 - Google Play: kayıt hâlâ "Nutuk Akışı", yalnız dahili test, son güncelleme 1 Kasım. Sıradaki iş: adı Nutuk Salonu yapmak, eksik formlar, 1.2.4 AAB, kapalı test (12 kişi × 14 gün), sonra üretim.
 - Meta Quest: güncelleme sırada (İngilizce, Tam Metin, 1.1+ salon).
+
+## 10 Aralık 2026 (akşam) · Google Play kurulumu tamam, 1.2.5
+- Uygulama içi arma (hilal-yıldızlı kalkan) yeni simgeyle değişti (HUKUK: bayrak logoya girmez); VR salonu simgeleri de. Sürüm 1.2.5.
+- Play: mağaza girişi (ad "Nutuk Salonu: Atatürk ve Nutuk", yeni simge, öne çıkan grafik, 8 yeni ekran), kategori + iletişim, finans/sağlık/hedef kitle (13+)/veri güvenliği (veri toplanmıyor)/tacirlik (evet)/IARC (herkes, PEGI 3; Emre'nin onayıyla) dolduruldu → kurulum 12/12.
+- Android imzası artık Secrets'tan (araclar/imzala.sh). 1.2.5 (kod 7) dahili testte; kapalı test - Alpha sürümü hazır (177 ülke, Mr. Anduv! Testçiler). Yayın özetinde 16 değişiklik incelemeye gönderilmeyi bekliyor (gönderim Emre'nin onayıyla).
+- App Store: 1.2.5 (derleme 12) sürümü açıldı, derleme bağlandı, 32 yeni ekran görüntüsü yüklendi (PREPARE_FOR_SUBMISSION). İncelemeye gönderim Emre'nin onayıyla: `asc-guncelle.yml`.
