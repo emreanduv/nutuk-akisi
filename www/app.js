@@ -90,6 +90,20 @@
 
   // ── okuyucu ──
   const readerLines = (S) => `<ol class="reader">${S.map(x => { const l = NA.line(x); return l.o ? `<li class="o">${esc(l.o)}${l.s ? `<span class="sd">≈ ${esc(l.s)}</span>` : ''}</li>` : `<li class="a">${esc(l.a)}</li>`; }).join('')}</ol>`;
+  // ── sesli okuma: www/ses/<id>.mp3 (TR), www/ses/en/<id>.mp3 (EN); liste ses/liste.json ──
+  let sesListe = null, sesCalar = null, okuyan = '';
+  fetch('ses/liste.json').then(r => r.ok ? r.json() : null).then(j => { sesListe = j; }).catch(() => {});
+  const sesDil = () => (window.DIL && DIL.kod === 'en') ? 'en' : 'tr';
+  const sesVar = (id) => !!(sesListe && (sesListe[sesDil()] || []).includes(id));
+  function sesDurdur(){ if(sesCalar){ try { sesCalar.pause(); } catch(e){} sesCalar = null; } okuyan = ''; document.querySelectorAll('[data-dinle]').forEach(b => { b.textContent = window.DIL ? DIL.t('🔊 Dinle') : '🔊 Dinle'; }); }
+  function sesCal(id){
+    sesDurdur();
+    sesCalar = new Audio((sesDil() === 'en' ? 'ses/en/' : 'ses/') + encodeURIComponent(id) + '.mp3');
+    okuyan = id; sesCalar.onended = sesDurdur; sesCalar.onerror = sesDurdur;
+    sesCalar.play().catch(sesDurdur);
+    document.querySelectorAll(`[data-dinle="${CSS.escape(id)}"]`).forEach(b => { b.textContent = window.DIL ? DIL.t('⏹︎ Durdur') : '⏹︎ Durdur'; });
+  }
+  $('#sheet').addEventListener('close', sesDurdur);
   function openMetin(id){
     const t = NA.metin(id); if(!t) return;
     const w = t.live && t.live.wiki, v = t.live && t.live.vk, O = NA.originals(t).length;
@@ -107,7 +121,9 @@
           ${v && v.title && /^Nutuk\//.test(v.title) ? `<button data-tamw="${esc(v.title)}">📖 Nutuk'ta oku</button>` : v && v.url ? `<a class="btn" href="${esc(v.url)}" target="_blank" rel="noopener">Tam metin · Vikikaynak ↗</a>` : ''}
           ${w && w.url ? `<a class="btn" href="${esc(w.url)}" target="_blank" rel="noopener">Wikipedia ↗</a>` : ''}
           <button data-share="${esc(t.id)}">📤 Paylaş</button>
+          ${sesVar(t.id) ? `<button class="dinle" data-dinle="${esc(t.id)}">${okuyan === t.id ? '⏹︎ Durdur' : '🔊 Dinle'}</button>` : ''}
         </div>
+        ${sesVar(t.id) ? `<p class="hint seslendiren">${esc('Seslendiren: anlatıcı. Atatürk\'ün kendi sesi değildir.')}</p>` : ''}
       </div>`;
     { const d = $('#sheet'); if(!d.open) d.showModal(); d.scrollTop = 0; }
   }
@@ -128,6 +144,7 @@
     const g = e.target.closest('[data-g]'); if(g){ openKadro(g.dataset.g); return; }
     const s = e.target.closest('[data-save]'); if(s){ toggleSave(s.dataset.save); openMetin(s.dataset.save); return; }
     const tw = e.target.closest('[data-tamw]'); if(tw && NA.tamAcW){ $('#sheet').close(); NA.tamAcW(tw.dataset.tamw); return; }
+    const dn = e.target.closest('[data-dinle]'); if(dn){ okuyan === dn.dataset.dinle ? sesDurdur() : sesCal(dn.dataset.dinle); return; }
     const sh = e.target.closest('[data-share]');
     if(sh){
       const t = NA.metin(sh.dataset.share), O = NA.originals(t);

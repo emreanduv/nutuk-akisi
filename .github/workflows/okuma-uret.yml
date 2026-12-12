@@ -1,0 +1,40 @@
+name: Sesli okuma üret (ElevenLabs, yapımcının kendi sesi)
+# 27 metni Emre'nin kendi ElevenLabs ses klonuyla okur; www/ses/<id>.mp3 (TR) ve www/ses/en/<id>.mp3 (EN) olarak main'e işler.
+# Anahtar: secrets.ELEVENLABS_API_KEY (yalnız metinden sese + sesleri okuma izinli, kredi sınırlı).
+on:
+  workflow_dispatch:
+    inputs:
+      diller: { description: "Diller (virgülle)", default: "tr,en" }
+      idler: { description: "Yalnız bu metinler (boş: hepsi)", required: false, default: "" }
+      model: { description: "Model kimliği (boş: en yeni v4)", required: false, default: "" }
+      voice_tr: { description: "Türkçe ses kimliği (boş: kendiliğinden)", required: false, default: "" }
+      voice_en: { description: "İngilizce ses kimliği (boş: kendiliğinden)", required: false, default: "" }
+      zorla: { description: "Var olanları yeniden üret (1/0)", default: "0" }
+permissions:
+  contents: write
+concurrency: { group: okuma-uret, cancel-in-progress: false }
+jobs:
+  uret:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - name: Seslendir
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          DILLER: ${{ inputs.diller }}
+          IDLER: ${{ inputs.idler }}
+          MODEL: ${{ inputs.model }}
+          VOICE_TR: ${{ inputs.voice_tr }}
+          VOICE_EN: ${{ inputs.voice_en }}
+          ZORLA: ${{ inputs.zorla }}
+        run: python3 araclar/okuma_uret.py
+      - name: main'e işle
+        if: always()
+        run: |
+          git config user.name "github-actions" && git config user.email "actions@github.com"
+          git add www/ses okuma-rapor.json 2>/dev/null || true
+          git diff --cached --quiet && { echo "değişiklik yok"; exit 0; }
+          git commit -qm "Sesli okuma: ElevenLabs ile üretilen kayıtlar (yapımcının kendi sesi)"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done

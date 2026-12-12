@@ -1,0 +1,133 @@
+#!/usr/bin/env python3
+"""Nutuk Salonu sesli okuma: 27 metni yapımcının kendi ElevenLabs ses klonuyla okur.
+
+Çıktı: www/ses/<id>.mp3 (Türkçe; yayın kipi ve okuyucu bunu çalar), www/ses/en/<id>.mp3 (İngilizce).
+Türkçe: başlık, sonra her satır; özgün söz varsa önce özgün, ardından bugünün Türkçesi.
+İngilizce: başlık ve İngilizce satırlar (Türkçe özgün sözler okunmaz).
+Anahtar yalnız ortam değişkeninden okunur (ELEVENLABS_API_KEY, GitHub Secrets). Hiçbir yere yazılmaz.
+Seslendiren bir anlatıcıdır; Atatürk'ün sesi taklit edilmez (HUKUK.md).
+
+Ortam: DILLER=tr,en  IDLER=(boş: hepsi)  MODEL=(boş: en yeni v4, yoksa v3, yoksa multilingual v2)
+       VOICE_TR / VOICE_EN (boş: "Emre Anduv" adlı profesyonel klonlardan seçilir)  ZORLA=1 (var olanı yeniden üret)
+"""
+import json, os, subprocess, sys, tempfile, time, urllib.request, urllib.error
+
+KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+API = 'https://api.elevenlabs.io/v1'
+ANAHTAR = os.environ.get('ELEVENLABS_API_KEY', '').strip()
+if not ANAHTAR:
+    sys.exit('ELEVENLABS_API_KEY yok (GitHub Secrets).')
+
+
+def istek(yol, veri=None, ham=False):
+    r = urllib.request.Request(API + yol, data=json.dumps(veri).encode() if veri is not None else None,
+                               headers={'xi-api-key': ANAHTAR, 'Content-Type': 'application/json',
+                                        'Accept': 'audio/mpeg' if ham else 'application/json'})
+    for deneme in range(4):
+        try:
+            with urllib.request.urlopen(r, timeout=300) as y:
+                b = y.read()
+                return b if ham else json.loads(b)
+        except urllib.error.HTTPError as e:
+            govde = e.read().decode('utf-8', 'replace')[:400]
+            if e.code in (429, 500, 502, 503) and deneme < 3:
+                time.sleep(8 * (deneme + 1)); continue
+            raise RuntimeError(f'{e.code} {yol}: {govde}')
+
+
+def model_sec():
+    m = os.environ.get('MODEL', '').strip()
+    if m:
+        return m
+    try:
+        ids = [x['model_id'] for x in istek('/models')]
+    except Exception as e:
+        print('model listesi okunamadı:', e)
+        ids = []
+    print('modeller:', ids)
+    for aday in ('eleven_v4', 'eleven_v4_preview', 'eleven_v3', 'eleven_multilingual_v2'):
+        if aday in ids:
+            return aday
+    v4 = [i for i in ids if 'v4' in i]
+    return v4[0] if v4 else 'eleven_multilingual_v2'
+
+
+def ses_sec():
+    V = istek('/voices')['voices']
+    benim = [v for v in V if 'emre anduv' in v.get('name', '').lower() and v.get('category') in ('professional', 'cloned')]
+    for v in benim:
+        print('ses:', v['voice_id'], v.get('category'), v.get('labels'), (v.get('description') or '')[:60])
+    def dil_of(v):
+        L = v.get('labels') or {}
+        return (L.get('language') or (v.get('verified_languages') or [{}])[0].get('language') or '').lower()
+    tr = os.environ.get('VOICE_TR') or next((v['voice_id'] for v in benim if dil_of(v).startswith('tr') and 'standard' in json.dumps(v.get('labels') or {}).lower()), None) \
+        or next((v['voice_id'] for v in benim if dil_of(v).startswith('tr')), None)
+    en = os.environ.get('VOICE_EN') or next((v['voice_id'] for v in benim if dil_of(v).startswith('en')), None) or tr
+    if not tr:
+        sys.exit('Emre Anduv Türkçe ses klonu bulunamadı; VOICE_TR verin.')
+    return {'tr': tr, 'en': en}
+
+
+def metin_yap(m, dil):
+    parca = [m['baslik'].strip().rstrip('.') + '.']
+    for s in m['satirlar']:
+        if isinstance(s, str):
+            parca.append(s.strip()); continue
+        o, sd = (s.get('o') or '').strip(), (s.get('s') or '').strip()
+        if dil == 'tr':
+            if o: parca.append(o)
+            if sd and sd != o: parca.append(sd)
+        else:
+            parca.append(sd or o)
+    return '\n\n'.join(p for p in parca if p)
+
+
+def esitle(ham_mp3, hedef):
+    with tempfile.NamedTemporaryFile(suffix='.mp3', delete=False) as f:
+        f.write(ham_mp3); gir = f.name
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', gir, '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11',
+                    '-ar', '44100', '-ac', '1', '-b:a', '64k', hedef], check=True)
+    os.unlink(gir)
+
+
+def main():
+    diller = [d.strip() for d in os.environ.get('DILLER', 'tr,en').split(',') if d.strip()]
+    idler = {i.strip() for i in os.environ.get('IDLER', '').split(',') if i.strip()}
+    zorla = os.environ.get('ZORLA') == '1'
+    model = model_sec(); sesler = ses_sec()
+    print('model:', model, 'sesler:', sesler)
+    rapor = {'model': model, 'uretilen': [], 'atlanan': [], 'karakter': 0}
+    for dil in diller:
+        corpus = json.load(open(os.path.join(KOK, 'www/data', 'corpus.json' if dil == 'tr' else f'corpus-{dil}.json'), encoding='utf-8'))
+        klasor = os.path.join(KOK, 'www/ses' if dil == 'tr' else f'www/ses/{dil}')
+        os.makedirs(klasor, exist_ok=True)
+        for m in corpus['metinler']:
+            if idler and m['id'] not in idler:
+                continue
+            hedef = os.path.join(klasor, m['id'] + '.mp3')
+            if os.path.exists(hedef) and not zorla:
+                rapor['atlanan'].append(f'{dil}/{m["id"]}'); continue
+            yazi = metin_yap(m, dil)
+            ayar = {'stability': 0.5, 'similarity_boost': 0.85, 'style': 0.15, 'use_speaker_boost': True}
+            govde = {'text': yazi, 'model_id': model, 'voice_settings': ayar, 'language_code': dil}
+            try:
+                b = istek(f'/text-to-speech/{sesler[dil]}?output_format=mp3_44100_128', govde, ham=True)
+            except RuntimeError as e:
+                if 'language_code' in str(e):
+                    govde.pop('language_code'); b = istek(f'/text-to-speech/{sesler[dil]}?output_format=mp3_44100_128', govde, ham=True)
+                else:
+                    raise
+            esitle(b, hedef)
+            rapor['karakter'] += len(yazi); rapor['uretilen'].append(f'{dil}/{m["id"]}')
+            print(f'✓ {dil}/{m["id"]}  {len(yazi)} karakter', flush=True)
+    liste = {}
+    for d in ('tr', 'en'):
+        k = os.path.join(KOK, 'www/ses' if d == 'tr' else f'www/ses/{d}')
+        liste[d] = sorted(f[:-4] for f in os.listdir(k) if f.endswith('.mp3')) if os.path.isdir(k) else []
+    json.dump(liste, open(os.path.join(KOK, 'www/ses/liste.json'), 'w'), ensure_ascii=False)
+    json.dump(rapor, open(os.path.join(KOK, 'okuma-rapor.json'), 'w'), ensure_ascii=False, indent=1)
+    print(json.dumps({k: (v if not isinstance(v, list) else len(v)) for k, v in rapor.items()}, ensure_ascii=False))
+
+
+if __name__ == '__main__':
+    main()
