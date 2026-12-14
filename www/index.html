@@ -26,6 +26,7 @@
     <div class="band-right"><span class="sess" id="sess">BAĞLANIYOR</span><time id="clock">--:--</time></div>
     <nav class="tabs" id="tabs" role="tablist">
       <button class="on" data-tab="metin" role="tab">📜 Metinler</button>
+      <button data-tab="dinle" role="tab">🎧 Dinle</button>
       <button data-tab="salon" role="tab">🏛️ Salon</button>
       <button data-tab="tam" role="tab">📖 Tam Metin</button>
       <button data-tab="kesfet" role="tab">✨ Keşfet</button>
@@ -41,11 +42,14 @@
     <section class="pane on" id="p-metin">
       <div id="daily"></div>
       <p class="made">Bir Mr. Anduv! yapımıdır.</p>
+      <button id="dinleKart" class="dinle-kart" hidden></button>
       <div class="rh-ana"><button data-rh="nasil">❓ Nasıl kullanılır</button><button data-rh="oner">📣 Arkadaşına öner</button></div>
       <div class="search"><input id="q" type="search" placeholder="Ara: Sakarya, Hitabe, istiklal, telgraf…" autocomplete="off"></div>
       <div class="chips" id="kinds"></div>
       <div class="cards" id="list"></div>
     </section>
+
+    <section class="pane" id="p-dinle"></section>
 
     <section class="pane" id="p-tam"></section>
 
@@ -104,6 +108,7 @@
 <script src="config.js"></script>
 <script src="common.js?v=1"></script>
 <script src="app.js?v=1"></script>
+<script src="dinle.js?v=1"></script>
 <script src="tam.js?v=1"></script>
 <script src="yayin.js?v=1"></script>
 <script src="rehber.js?v=1"></script>
