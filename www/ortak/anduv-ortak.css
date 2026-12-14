@@ -2,7 +2,6 @@
 .ao-kat{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;background:radial-gradient(ellipse at 80% 95%,rgba(227,6,19,.35),transparent 60%),linear-gradient(160deg,#0E1428,#1E2A4F 60%,#2a1a33);color:#F2F4F8;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;transition:opacity .25s}
 .ao-kat.ao-cik{opacity:0}
 .ao-muhur svg{display:block;filter:drop-shadow(0 10px 30px rgba(0,0,0,.5))}
-.ao-muhur .ao-hilal{filter:drop-shadow(0 0 10px rgba(227,6,19,.8))}
 .ao-muhur:not(.ao-kucuk){animation:ao-nefes 1.4s ease-in-out}
 @keyframes ao-nefes{0%{opacity:0;transform:scale(.92)}35%{opacity:1;transform:scale(1)}100%{opacity:1}}
 .ao-kutu{width:min(380px,92vw);padding:20px;border-radius:16px;background:rgba(14,20,40,.72);border:1px solid #2E3F72;box-shadow:0 20px 60px rgba(0,0,0,.5)}

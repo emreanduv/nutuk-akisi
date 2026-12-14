@@ -16,14 +16,8 @@
   function oku(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function yaz(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
-  var MUHUR = '<svg viewBox="0 0 256 256" width="128" height="128" aria-hidden="true"><defs>' +
-    '<radialGradient id="ao-bg" cx=".3" cy=".25" r=".9"><stop offset="0" stop-color="#2E3F72"/><stop offset=".6" stop-color="#1E2A4F"/><stop offset="1" stop-color="#0E1428"/></radialGradient>' +
-    '<radialGradient id="ao-gl" cx=".85" cy=".9" r=".6"><stop offset="0" stop-color="#E30A17" stop-opacity=".55"/><stop offset="1" stop-color="#E30A17" stop-opacity="0"/></radialGradient>' +
-    '<mask id="ao-h"><circle cx="108.2" cy="112" r="50" fill="#fff"/><circle cx="120.7" cy="112" r="40" fill="#000"/></mask></defs>' +
-    '<rect width="256" height="256" rx="56" fill="url(#ao-bg)"/><rect width="256" height="256" rx="56" fill="url(#ao-gl)"/>' +
-    '<circle class="ao-hilal" cx="108.2" cy="112" r="50" fill="#E30A17" mask="url(#ao-h)"/>' +
-    '<polygon points="147.8,112.0 165.1,106.4 165.1,88.2 175.7,102.9 193.0,97.3 182.3,112.0 193.0,126.7 175.7,121.1 165.1,135.8 165.1,117.6" fill="#fff"/>' +
-    '<text x="128" y="222" text-anchor="middle" font-family="\'Barlow Condensed\',\'Arial Narrow\',sans-serif" font-weight="700" font-size="40" letter-spacing="6" fill="#FFCC00">1923</text></svg>';
+  // Marka mührü: ufuktan doğan ışık ve 1923 (ay-yıldız marka işaretinde kullanılmaz; bkz. TASARIM-SISTEMI.md)
+  var MUHUR = '<svg viewBox="0 0 256 256" width="128" height="128" aria-hidden="true"><defs><radialGradient id="ao-bg" cx=".3" cy=".25" r=".9"><stop offset="0" stop-color="#2E3F72"/><stop offset=".6" stop-color="#1E2A4F"/><stop offset="1" stop-color="#0E1428"/></radialGradient><radialGradient id="ao-gl" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="#E30A17" stop-opacity=".6"/><stop offset="1" stop-color="#E30A17" stop-opacity="0"/></radialGradient><linearGradient id="ao-gun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF4A3D"/><stop offset="1" stop-color="#E30A17"/></linearGradient><clipPath id="ao-ufuk"><rect x="0" y="0" width="256" height="132"/></clipPath><filter id="ao-b"><feGaussianBlur stdDeviation="6"/></filter></defs><rect width="256" height="256" rx="56" fill="url(#ao-bg)"/><rect x="28" y="40" width="200" height="140" fill="url(#ao-gl)"/><rect x="3" y="3" width="250" height="250" rx="53" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="2"/><g clip-path="url(#ao-ufuk)"><circle cx="128" cy="132" r="58" fill="#E30A17" filter="url(#ao-b)" opacity=".75"/><circle cx="128" cy="132" r="54" fill="url(#ao-gun)"/></g><line x1="44" y1="133" x2="212" y2="133" stroke="#27AFD9" stroke-width="3.5" stroke-linecap="round"/><line x1="70" y1="146" x2="186" y2="146" stroke="#27AFD9" stroke-opacity=".45" stroke-width="2.5" stroke-linecap="round"/><line x1="96" y1="157" x2="160" y2="157" stroke="#27AFD9" stroke-opacity=".25" stroke-width="2" stroke-linecap="round"/><text x="128" y="214" text-anchor="middle" font-family="\'Barlow Condensed\',\'Arial Narrow\',sans-serif" font-weight="700" font-size="44" letter-spacing="7" fill="#FFCC00">1923</text></svg>';
 
   function el(html) { var d = document.createElement("div"); d.innerHTML = html; return d.firstChild; }
 
@@ -88,7 +82,41 @@
   }
   function gunEkle(t, n) { return new Date(t.getTime() + n * 86400000); }
   /** Dinî günler Ümmü'l-Kurâ takvimiyle hesaplanır; Diyanet takvimiyle ±1 gün fark olabilir. Kandiller, gecesi o akşam olan gün döner. */
+  // Diyanet İşleri Başkanlığı dinî günler takvimi (yayımlanan yıllar). Listede olan yıl için hesap yerine liste kullanılır.
+  var DIYANET = {
+    2027: {
+      ramazan: ["2027-02-08", "2027-03-09"],
+      gunler: {
+        "01-04": ["mirac-kandili", "Miraç Kandili", "Isra and Mi'raj night"],
+        "01-22": ["berat-kandili", "Berat Kandili", "Bara'at night"],
+        "03-05": ["kadir-gecesi", "Kadir Gecesi", "Laylat al-Qadr"],
+        "03-08": ["ramazan-arife", "Ramazan Bayramı arifesi", "Eid al-Fitr eve"],
+        "03-09": ["ramazan-bayrami", "Ramazan Bayramı", "Eid al-Fitr"],
+        "03-10": ["ramazan-bayrami", "Ramazan Bayramı", "Eid al-Fitr"],
+        "03-11": ["ramazan-bayrami", "Ramazan Bayramı", "Eid al-Fitr"],
+        "05-15": ["kurban-arife", "Kurban Bayramı arifesi", "Eid al-Adha eve"],
+        "05-16": ["kurban-bayrami", "Kurban Bayramı", "Eid al-Adha"],
+        "05-17": ["kurban-bayrami", "Kurban Bayramı", "Eid al-Adha"],
+        "05-18": ["kurban-bayrami", "Kurban Bayramı", "Eid al-Adha"],
+        "05-19": ["kurban-bayrami", "Kurban Bayramı", "Eid al-Adha"],
+        "08-13": ["mevlid-kandili", "Mevlid Kandili", "Mawlid night"],
+        "12-02": ["regaib-kandili", "Regaib Kandili", "Raghaib night"],
+        "12-24": ["mirac-kandili", "Miraç Kandili", "Isra and Mi'raj night"]
+      }
+    }
+  };
+  function istGun(t) { var i = new Date(t.toLocaleString("en-US", { timeZone: "Europe/Istanbul" })); return { y: i.getFullYear(), md: ikiHane(i.getMonth() + 1) + "-" + ikiHane(i.getDate()), iso: i.getFullYear() + "-" + ikiHane(i.getMonth() + 1) + "-" + ikiHane(i.getDate()) }; }
   function dini(t) {
+    var ig = istGun(t), dy = DIYANET[ig.y];
+    if (dy) {
+      var g = dy.gunler[ig.md];
+      if (g) return { anahtar: g[0], ad: { tr: g[1], en: g[2] } };
+      if (ig.iso >= dy.ramazan[0] && ig.iso < dy.ramazan[1]) {
+        var n = Math.round((Date.parse(ig.iso) - Date.parse(dy.ramazan[0])) / 86400000) + 1;
+        return { anahtar: "ramazan", tur: "ay", gun: n, ad: { tr: "Ramazan'ın " + n + ". günü", en: "Ramadan, day " + n } };
+      }
+      return null;
+    }
     var h = hicri(t); if (!h) return null;
     var y = hicri(gunEkle(t, 1)) || {};
     if (h.ay === 10 && h.gun <= 3) return { anahtar: "ramazan-bayrami", ad: { tr: "Ramazan Bayramı", en: "Eid al-Fitr" } };
@@ -140,6 +168,6 @@
     return Math.round((hedef - bugun) / 86400000);
   }
 
-  var api = { acilis: acilis, imza: imza, bayram: bayram, bayramModu: bayramModu, bayramaKalanGun: bayramaKalanGun, saygiDurusu: saygiDurusu, diller: DILLER, surum: "1.1.0" };
+  var api = { acilis: acilis, imza: imza, bayram: bayram, bayramModu: bayramModu, bayramaKalanGun: bayramaKalanGun, saygiDurusu: saygiDurusu, diller: DILLER, surum: "1.2.0" };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else kok.AnduvOrtak = api;
 })(typeof window !== "undefined" ? window : globalThis);
