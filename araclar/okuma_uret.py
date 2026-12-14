@@ -3,12 +3,12 @@
 
 Çıktı: www/ses/<id>.mp3 (Türkçe; yayın kipi ve okuyucu bunu çalar), www/ses/en/<id>.mp3 (İngilizce).
 Türkçe: başlık, sonra her satır; özgün söz varsa önce özgün, ardından bugünün Türkçesi.
-İngilizce: başlık ve İngilizce satırlar (Türkçe özgün sözler okunmaz).
+İngilizce: başlık ve İngilizce satırlar. Çevirisi olmayan alıntı özgün dilinde okunur.
 Anahtar yalnız ortam değişkeninden okunur (ELEVENLABS_API_KEY, GitHub Secrets). Hiçbir yere yazılmaz.
 Seslendiren bir anlatıcıdır; Atatürk'ün sesi taklit edilmez (HUKUK.md).
 
 Ortam: DILLER=tr,en  IDLER=(boş: hepsi)  MODEL=(boş: en yeni v4, yoksa v3, yoksa multilingual v2)
-       VOICE_TR / VOICE_EN (boş: "Emre Anduv" adlı profesyonel klonlardan seçilir)  ZORLA=1 (var olanı yeniden üret)
+       VOICE_TR / VOICE_EN (yapımcıya ait doğrulanmış ses kimlikleri)  ZORLA=1 (var olanı yeniden üret)
 """
 import json, os, subprocess, sys, tempfile, time, urllib.request, urllib.error
 
@@ -19,7 +19,7 @@ if not ANAHTAR:
     sys.exit('ELEVENLABS_API_KEY yok (GitHub Secrets).')
 import re as _re
 if not _re.fullmatch(r'sk_[0-9a-f]{20,}', ANAHTAR):
-    sys.exit(f'ELEVENLABS_API_KEY biçimi yanlış (uzunluk {len(ANAHTAR)}, sk_ ile başlamıyor ya da başka karakter var). '
+    sys.exit('ELEVENLABS_API_KEY biçimi yanlış. '
              'ElevenLabs anahtarını yeniden yapıştırın.')
 
 
@@ -33,10 +33,11 @@ def istek(yol, veri=None, ham=False):
                 b = y.read()
                 return b if ham else json.loads(b)
         except urllib.error.HTTPError as e:
-            govde = e.read().decode('utf-8', 'replace')[:400]
+            dil_hatasi = b'language_code' in e.read()
             if e.code in (429, 500, 502, 503) and deneme < 3:
                 time.sleep(8 * (deneme + 1)); continue
-            raise RuntimeError(f'{e.code} {yol}: {govde}')
+            bilgi = ' (language_code)' if dil_hatasi else ''
+            raise RuntimeError(f'ElevenLabs HTTP {e.code}{bilgi}') from None
 
 
 def model_sec():
@@ -57,20 +58,17 @@ def model_sec():
 
 
 def ses_sec():
-    V = istek('/voices')['voices']
-    benim = [v for v in V if 'emre anduv' in v.get('name', '').lower() and v.get('category') in ('professional', 'cloned')]
-    for v in benim:
-        print('ses:', v['voice_id'], v.get('category'), v.get('labels'), (v.get('description') or '')[:60])
-    def dil_of(v):
-        L = v.get('labels') or {}
-        return (L.get('language') or (v.get('verified_languages') or [{}])[0].get('language') or '').lower()
-    tr = os.environ.get('VOICE_TR') or next((v['voice_id'] for v in benim if dil_of(v).startswith('tr') and 'standard' in json.dumps(v.get('labels') or {}).lower()), None) \
-        or next((v['voice_id'] for v in benim if dil_of(v).startswith('tr')), None)
-    en = os.environ.get('VOICE_EN') or next((v['voice_id'] for v in benim if dil_of(v).startswith('en') and v.get('category') == 'professional' and 'turkish' in json.dumps(v.get('labels') or {}).lower()), None) \
-        or next((v['voice_id'] for v in benim if dil_of(v).startswith('en') and v.get('category') == 'professional'), None) or tr
-    if not tr:
-        sys.exit('Emre Anduv Türkçe ses klonu bulunamadı; VOICE_TR verin.')
-    return {'tr': tr, 'en': en}
+    sesler = {d: os.environ.get('VOICE_' + d.upper(), '').strip() for d in dilleri_al()}
+    if not all(_re.fullmatch(r'[A-Za-z0-9_-]+', v) for v in sesler.values()):
+        sys.exit('Her dil için onaylı anlatıcı sesini tanımlayın (VOICE_TR / VOICE_EN).')
+    return sesler
+
+
+def dilleri_al():
+    diller = [d.strip() for d in os.environ.get('DILLER', 'tr,en').split(',') if d.strip()]
+    if not diller or any(d not in ('tr', 'en') for d in diller):
+        sys.exit('Geçersiz dil seçimi.')
+    return list(dict.fromkeys(diller))
 
 
 AYLAR = {'tr': ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'],
@@ -135,10 +133,6 @@ def gecmisten_al():
         q = '/history?page_size=1000' + (f'&start_after_history_item_id={sonra}' if sonra else '')
         d = istek(q)
         H = d.get('history', [])
-        if not sonra:
-            print('geçmiş öğesi (ilk sayfa):', len(H))
-            for h in H[:4]:
-                print('  örnek:', h.get('voice_id'), h.get('model_id'), h.get('date_unix'), repr((h.get('text') or '')[:90]), len(h.get('text') or ''))
         for h in H:
             k = beklenen.get(h.get('text')) or beklenen.get((h.get('text') or '').strip())
             if not k:
@@ -183,12 +177,14 @@ def gecmisten_al():
 
 def main():
     if os.environ.get('GECMISTEN') == '1':
+        if os.environ.get('DENEME_EK', '').strip():
+            sys.exit('Deneme eki geçmiş kipinde kullanılamaz.')
         gecmisten_al(); liste_yaz(); return
-    diller = [d.strip() for d in os.environ.get('DILLER', 'tr,en').split(',') if d.strip()]
+    diller = dilleri_al()
     idler = {i.strip() for i in os.environ.get('IDLER', '').split(',') if i.strip()}
     zorla = os.environ.get('ZORLA') == '1'
-    model = model_sec(); sesler = ses_sec()
-    print('model:', model, 'sesler:', sesler)
+    sesler = ses_sec(); model = model_sec()
+    print('model:', model)
     rapor = {'model': model, 'uretilen': [], 'atlanan': [], 'karakter': 0}
     for dil in diller:
         corpus = json.load(open(os.path.join(KOK, 'www/data', 'corpus.json' if dil == 'tr' else f'corpus-{dil}.json'), encoding='utf-8'))
