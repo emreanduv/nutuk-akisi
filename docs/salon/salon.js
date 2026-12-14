@@ -157,10 +157,10 @@ function git(adim, sessiz){
   durum.si += adim;
   if(durum.si >= M.satirlar.length){ if(durum.mi < V.metinler.length - 1){ durum.mi++; durum.si = -1; } else durum.si = M.satirlar.length - 1; }
   if(durum.si < -1){ if(durum.mi > 0){ durum.mi--; durum.si = V.metinler[durum.mi].satirlar.length - 1; } else durum.si = -1; }
-  durum.sonraki = performance.now() + sure(); perdeCiz(); vurguDurak();
+  durum.sonraki = performance.now() + sure(); perdeCiz(); vurguDurak(); dinleTakip();
   if(!sessiz && once !== durum.mi + ':' + durum.si){ const bas = durum.si === -1; tik(bas ? 'bolum' : 'satir'); titres(sonKaynak, bas ? .8 : .25, bas ? 140 : 24); }
 }
-function bolumAc(i){ durum.mi = i; durum.si = -1; durum.sonraki = performance.now() + sure(); perdeCiz(); vurguDurak(); tik('bolum'); titres(sonKaynak, .8, 140); }
+function bolumAc(i){ durum.mi = i; durum.si = -1; dinleTakip(); durum.sonraki = performance.now() + sure(); perdeCiz(); vurguDurak(); tik('bolum'); titres(sonKaynak, .8, 140); }
 function sure(){ const M = V.metinler[durum.mi], s = durum.si >= 0 ? M.satirlar[durum.si] : null; const n = s ? (s.o || '').length + (s.s || '').length + (s.a || '').length : 120; return Math.max(6000, n * 70); }
 
 // ── duvar panoları (FM2010) ──
@@ -203,11 +203,12 @@ const Y = yardimKur({ THREE, scene, camera, renderer, tiklanir, ad:'Nutuk Salonu
       "Sol el: tetik sonraki satır, kavrama önceki; bileğindeki küçük pano bölümü ve ilerlemeyi gösterir. Sağ el: perdeye, düğmelere, iğnelere, altın noktalara ya da zemine nişan alıp tetikle. Çubukla dön.",
       "Bu pano: kumandada A, B, X ya da Y tuşu veya bel hizandaki ? düğmesi."] },
   ipuclari:[
-    { id:'giris', b:'📜 Kürsüdeki perde', m:'▶︎ ya da boşluk tuşu sonraki satıra geçer, ◀︎ geri alır. Perdeye dokunmak da ilerletir. ⏵︎ Oto satırları okuma hızında kendiliğinden akıtır.', v:'Tetik sonraki satıra geçer, kavrama geri alır. Perdenin altındaki ◀︎ ⏵︎ ▶︎ düğmelerine nişan alıp da tetikleyebilirsin; ⏵︎ satırları kendiliğinden akıtır.' },
+    { id:'giris', b:'📜 Kürsüdeki perde', m:'▶︎ ya da boşluk tuşu sonraki satıra geçer, ◀︎ geri alır. Perdeye dokunmak da ilerletir. ⏵︎ Oto satırları okuma hızında kendiliğinden akıtır.', v:'Tetik sonraki satıra geçer, kavrama geri alır. Perdenin altındaki ◀︎ ⏵︎ ▶︎ düğmelerine nişan alıp da tetikleyebilirsin; ⏵︎ satırları kendiliğinden akıtır, 🎧 bölümü sesli okur.' },
     { id:'yuru', b:'🚶 Salonda dolaş', m:'Sürükleyerek etrafına bak. Zemine çift dokun ya da W A S D tuşlarıyla yürü; fare tekerleği yakınlaştırır.', v:'Zemine nişan alıp tetikle: oraya yürürsün. Sağ çubuğu yana itince 30° dönersin.' },
     { id:'harita', b:'🗺️ Kurtuluş Yolu masası', m:'Önündeki masada Anadolu var. Altın iğneler Kurtuluş Yolu\'nun durakları: birine dokununca o durağın bölümü kürsüde açılır, kırmızı iz yolu gösterir.', v:'Önündeki masada Anadolu var. Altın iğnelerden birine nişan alıp tetikle: o durağın bölümü kürsüde açılır.' },
     { id:'bolum', b:'📚 Bölümler', m:'Alttaki listeden istediğin bölüme atla. Bir bölüm bitince sıradaki kendiliğinden başlar; perdenin altındaki çubuk ne kadar ilerlediğini gösterir.', v:'Bir bölüm bitince sıradaki kendiliğinden başlar; perdenin altındaki çubuk ne kadar ilerlediğini gösterir.' },
     { id:'panolar', b:'⏳ Duvar panoları', m:'Sol duvarda kronoloji, sağ duvarda "Biliyor muydun?" panosu birkaç saniyede bir yenilenir.' },
+    { id:'dinle', b:'🎧 Sesli okuma', m:'🎧 o bölümün okumasını başlatır, ❚❚ durdurur. Başka bölüme geçince okuma da o bölüme geçer. Seslendiren bir anlatıcıdır, Atatürk\'ün sesi değildir.', v:'Perdenin altındaki 🎧 düğmesine nişan alıp tetikle: o bölümün okuması başlar, bir daha tetiklersen durur. Seslendiren bir anlatıcıdır, Atatürk\'ün sesi değildir.' },
     { id:'oto', b:'⏵︎ Oto', m:'Oto açıkken satırlar uzunluklarına göre kendiliğinden ilerler. ⏸︎ ile durdurursun.', v:'Oto açıkken satırlar uzunluklarına göre kendiliğinden ilerler. Ortadaki düğmeyle durdurursun.' },
     { id:'sol', b:'✋ Sol elin kürsüde', m:'VR gözlükte sol el tetiği sonraki satıra geçer, kavrama geri alır; nişan almana gerek yok. Sol bileğindeki küçük pano bölümü, ilerlemeyi ve Ankara saatini gösterir.', v:'Sol el tetiği sonraki satıra geçer, kavrama geri alır; nişan almana gerek yok. Bileğine bak: bölüm, ilerleme ve Ankara saati orada.' },
     { id:'hikaye', b:'✨ Altın noktalar', m:'Salondaki altın "i" noktalarına dokun: kürsünün, levhanın, binanın ve bayrağın kısa hikâyesi açılır. Kartı kapatmak için ona dokun.', v:'Altın "i" noktalarına nişan alıp tetikle: kürsünün, levhanın, binanın ve bayrağın hikâyesi açılır. Kartı kapatmak için ona tetikle.' },
@@ -215,7 +216,7 @@ const Y = yardimKur({ THREE, scene, camera, renderer, tiklanir, ad:'Nutuk Salonu
     { id:'isik', b:'🕰️ Ankara saati', m:'Salonun ışığı Ankara\'daki saate göre değişir: sabah pencerelerden güneş girer, akşam avizeler yanar. Sol duvardaki kronoloji panosu bugünün tarihine denk gelen olayı öne çıkarır.' },
     { id:'tam', b:'📖 Tam Metin', m:'Nutuk\'un tamamı burada: 20 bölüm, vesikalar dahil. Bölüme, sonra kısma dokun; ◀︎ ▶︎ ya da ok tuşlarıyla sayfa çevir. 🔍 Ara ile bütün metinde ara (klavyeyle de yazabilirsin). Kaldığın yer hatırlanır.', v:'Nutuk\'un tamamı burada. Bölüme, sonra kısma nişan alıp tetikle. Okurken sol el tetiği sonraki sayfa, kavrama önceki. 🔍 Ara\'daki harflerle bütün metinde ara.' },
     { id:'yardim', b:'❓ Yardım hep yanında', m:'Üstteki ? düğmesi bu rehberi açar: bütün ipuçları, "Rehberi baştan göster", görüş yazma ve Verilerimi sil.', v:'Kumandadaki A, B, X ya da Y tuşu veya bel hizandaki ? düğmesi bu panoyu açar: bütün ipuçları ve Verilerimi sil.' },
-  ], sira:['giris', 'sol', 'yuru', 'harita', 'hikaye', 'tam', 'yardim', 'bolum', 'panolar', 'isik'], temelIpuclari:['giris', 'yuru'] });
+  ], sira:['giris', 'dinle', 'sol', 'yuru', 'harita', 'hikaye', 'tam', 'yardim', 'bolum', 'panolar', 'isik'], temelIpuclari:['giris', 'yuru'] });
 
 // ── Tam Metin okuyucusu (telefon uygulamasındaki Tam Metin sekmesinin salondaki karşılığı) ──
 const TAM = tamKur({ THREE, scene, camera, renderer, tiklanir, doku, tuval, yuvarlak, sar, RENK,
@@ -305,7 +306,8 @@ function kur(){
   // perdenin altında üç düğme
   const dug = (simge, ad, x) => { const [c, cx] = tuval(256, 256); yuvarlak(cx, 8, 8, 240, 240, 40); cx.fillStyle = '#f1eadc'; cx.fill(); cx.strokeStyle = '#c8102e'; cx.lineWidth = 10; cx.stroke(); cx.fillStyle = RENK.ink; cx.font = "900 120px 'DM Sans'"; cx.textAlign = 'center'; cx.fillText(simge, 128, 168);
     const m = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.42), new THREE.MeshBasicMaterial({ map:doku(c), transparent:true, toneMapped:false })); m.position.set(x, 2.02, ZON + 0.62); m.name = ad; scene.add(m); tiklanir.push(m); return m; };
-  dug('◀︎', 'geri', -0.6); dug('▶︎', 'ileri', 0.6); otoDug = dug('⏵︎', 'oto', 0);
+  dug('◀︎', 'geri', -0.9); otoDug = dug('⏵︎', 'oto', -0.3); dug('▶︎', 'ileri', 0.3);
+  dinleDug = dug('🎧', 'dinle', 0.9); dinleDug.userData.dokular = [dinleDug.material.map, (() => { const m = dug('❚❚', 'dinle', 0.9); scene.remove(m); tiklanir.splice(tiklanir.indexOf(m), 1); return m.material.map; })()];
 
   // sıralar (instanced)
   const sMat = new THREE.MeshStandardMaterial({ map:doku(tahta(256, 256, [96, 58, 30]), [3, 1]), roughness:.65 });
@@ -504,6 +506,7 @@ function etkile(nesne, nokta, kaynak){
   if(nesne.name === 'ileri' || nesne.name === 'perde') return git(1);
   if(nesne.name === 'geri') return git(-1);
   if(nesne.name === 'oto') return otoAyarla(!durum.oto);
+  if(nesne.name === 'dinle') return dinleAyarla();
   if(nesne.name === 'zemin' && (kaynak === 'vr' || kaynak === 'cift')) yuru(nokta);
 }
 function yuru(n){
@@ -511,6 +514,21 @@ function yuru(n){
   const kafa = new THREE.Vector3(); camera.getWorldPosition(kafa);
   rig.position.x += x - kafa.x; rig.position.z += z - kafa.z;
 }
+// ── Sesli okuma (telefon uygulamasındaki 🎧 Dinle'nin salondaki karşılığı): o bölümün okuması çalar, bölüm değişince okuma da geçer.
+// Seslendiren bir anlatıcıdır, Atatürk'ün sesi değildir. Uygulamanın içinde dosyalar telefonda, vitrinde ses/ klasöründe.
+let dinleDug = null, dinleSes = null, dinleId = null;
+const sesYolu = (id) => (UYG ? '../ses/' : 'ses/') + (EN_DIL ? 'en/' : '') + id + '.mp3';
+function dinleCiz(){ const cal = !!(dinleSes && !dinleSes.paused); if(dinleDug){ dinleDug.material.map = dinleDug.userData.dokular[cal ? 1 : 0]; dinleDug.material.needsUpdate = true; }
+  const b = $('#dinle'); if(b){ b.classList.toggle('on', cal); b.textContent = cal ? '❚❚ ' + (EN_DIL ? 'Stop' : 'Durdur') : '🎧 ' + (EN_DIL ? 'Listen' : 'Dinle'); } }
+function dinleAyarla(){
+  if(!V) return;
+  if(dinleSes && !dinleSes.paused){ dinleSes.pause(); dinleCiz(); return; }
+  Y.ipucu('dinle');
+  if(!dinleSes){ dinleSes = new Audio(); dinleSes.preload = 'auto'; dinleSes.onended = dinleCiz; dinleSes.onpause = dinleCiz; dinleSes.onplay = dinleCiz; dinleSes.onerror = () => { dinleId = null; dinleCiz(); }; }
+  const id = V.metinler[durum.mi].id; if(dinleId !== id){ dinleSes.src = sesYolu(id); dinleId = id; }
+  dinleSes.play().catch(() => dinleCiz()); dinleCiz();
+}
+function dinleTakip(){ if(!dinleSes || dinleSes.paused || !V) return; const id = V.metinler[durum.mi].id; if(id !== dinleId){ dinleSes.src = sesYolu(id); dinleId = id; dinleSes.play().catch(() => dinleCiz()); } }
 function otoAyarla(v){ if(v) Y.ipucu('oto'); durum.oto = v; durum.sonraki = performance.now() + sure(); $('#oto').classList.toggle('on', v); $('#oto').textContent = v ? '⏸︎ Oto' : '⏵︎ Oto'; bilekCiz(); }
 
 // masaüstü/telefon: sürükleyerek bak, çift tıkla yürü
@@ -640,7 +658,7 @@ if(document.fonts && document.fonts.addEventListener) document.fonts.addEventLis
     if(geri){ durum.mi = k.mi; durum.si = k.si; }
     $('#bolum').innerHTML = V.metinler.map((m, i) => `<option value="${i}">${m.bolum}. ${m.baslik}</option>`).join('');
     $('#bolum').onchange = (e) => bolumAc(Number(e.target.value));
-    $('#ileri').onclick = () => git(1); $('#geri').onclick = () => git(-1); $('#oto').onclick = () => otoAyarla(!durum.oto); $('#tamDug').onclick = () => TAM.acik() ? TAM.kapat() : tamAc();
+    $('#ileri').onclick = () => git(1); $('#geri').onclick = () => git(-1); $('#oto').onclick = () => otoAyarla(!durum.oto); $('#dinle').onclick = () => dinleAyarla(); $('#tamDug').onclick = () => TAM.acik() ? TAM.kapat() : tamAc();
     kur(); perdeCiz(); vurguDurak(); vrHazirla();
     const ipuclari = () => { if(geri) Y.ipucu('kaldigin'); setTimeout(() => Y.ipucu('isik'), 40000); };
     if(PWA && navigator.xr){

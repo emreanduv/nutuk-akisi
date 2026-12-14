@@ -92,3 +92,21 @@ D = {
 'Pazartesi':'Monday','Salı':'Tuesday','Çarşamba':'Wednesday','Perşembe':'Thursday','Cuma':'Friday','Cumartesi':'Saturday','Pazar':'Sunday',
 'Pzt':'Mon','Sal':'Tue','Çar':'Wed','Per':'Thu','Cum':'Fri','Cmt':'Sat','Paz':'Sun',
 }
+
+# 14 Aralık 2026: Dinle sekmesi, kaynak notu ve Gece Ufku (önce dil-en.js'e elle girmişti, üretici artık bunları da yazar)
+D.update({
+"🎧 Dinle": "🎧 Listen",
+"Dinle": "Listen",
+"Durdur": "Stop",
+"Sesli okumalar": "Audio readings",
+"Nutuk'tan bölümler, Gençliğe Hitabe, Onuncu Yıl Nutku ve söylevler; önce özgün söz, ardından bugünün Türkçesi.": "Chapters from Nutuk, the Address to Youth, the Tenth Anniversary Speech and other speeches, read in English.",
+"Hepsini sırayla dinle": "Play all in order",
+"metin": "texts",
+"dk": "min",
+"Gençliğe Hitabe, Onuncu Yıl Nutku ve Nutuk'tan bölümler; dinle": "The Address to Youth, the Tenth Anniversary Speech and chapters from Nutuk; listen",
+"🔊 Dinle": "🔊 Listen",
+"⏹︎ Durdur": "⏹︎ Stop",
+"Seslendiren: anlatıcı. Atatürk'ün kendi sesi değildir.": "Read by a narrator. This is not Atatürk's own voice.",
+"Atatürk'ün eserleri kamu malıdır. Tam Metin sekmesindeki Nutuk, 1927 baskısının Vikikaynak'taki (tr.wikisource.org) Latin harfli tam metnidir. Nutuk'tan alınan özgün satırlar Vikikaynak'taki tam metinle (tr.wikisource.org) harf harf karşılaştırılmıştır; \"≈\" ile başlayan karşılıklar ve düz anlatım satırları bu uygulama için yazılmıştır. \"Tarihte bugün\" Türkçe Vikipedi'den gelir. Sesli okumalar yapımcının kendi sesiyle (ElevenLabs ses klonu) okunmuştur; seslendiren bir anlatıcıdır, Atatürk'ün sesi değildir.": "Atatürk's works are in the public domain. In Turkish, the Full Text tab is the Latin-script text of the 1927 edition from Wikisource (tr.wikisource.org); in English it is the 1929 English edition (K. F. Koehler, Leipzig), from the Internet Archive. Original lines from Nutuk were checked letter by letter against the Wikisource text; lines starting with \"≈\" and plain narrative lines were written for this app. \"On this day\" comes from Turkish Wikipedia. The audio readings are in the maker's own voice (an ElevenLabs voice clone); they are read by a narrator, not Atatürk's voice.",
+"☾ Gece Ufku'nu bilgisayarına kur": "☾ Get Gece Ufku for your computer"
+})
