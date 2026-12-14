@@ -17,6 +17,10 @@ API = 'https://api.elevenlabs.io/v1'
 ANAHTAR = os.environ.get('ELEVENLABS_API_KEY', '').strip()
 if not ANAHTAR:
     sys.exit('ELEVENLABS_API_KEY yok (GitHub Secrets).')
+import re as _re
+if not _re.fullmatch(r'sk_[0-9a-f]{20,}', ANAHTAR):
+    sys.exit(f'ELEVENLABS_API_KEY biçimi yanlış (uzunluk {len(ANAHTAR)}, sk_ ile başlamıyor ya da başka karakter var). '
+             'ElevenLabs anahtarını yeniden yapıştırın.')
 
 
 def istek(yol, veri=None, ham=False):
