@@ -113,7 +113,49 @@ def esitle(ham_mp3, hedef):
     os.unlink(gir)
 
 
+def liste_yaz():
+    liste = {}
+    for d in ('tr', 'en'):
+        k = os.path.join(KOK, 'www/ses' if d == 'tr' else f'www/ses/{d}')
+        liste[d] = sorted(f[:-4] for f in os.listdir(k) if f.endswith('.mp3')) if os.path.isdir(k) else []
+    json.dump(liste, open(os.path.join(KOK, 'www/ses/liste.json'), 'w'), ensure_ascii=False)
+
+
+def gecmisten_al():
+    """Daha önce üretilmiş ama kaydedilememiş okumaları ElevenLabs geçmişinden indirir (kredi harcanmaz).
+    Anahtarda 'History: Read' izni gerekir. Metin birebir aynıysa eşleşir."""
+    diller = [d.strip() for d in os.environ.get('DILLER', 'tr,en').split(',') if d.strip()]
+    beklenen = {}
+    for dil in diller:
+        corpus = json.load(open(os.path.join(KOK, 'www/data', 'corpus.json' if dil == 'tr' else f'corpus-{dil}.json'), encoding='utf-8'))
+        for m in corpus['metinler']:
+            beklenen[metin_yap(m, dil)] = (dil, m['id'])
+    bulunan, sonra = {}, None
+    for _ in range(40):
+        q = '/history?page_size=1000' + (f'&start_after_history_item_id={sonra}' if sonra else '')
+        d = istek(q)
+        for h in d.get('history', []):
+            k = beklenen.get(h.get('text'))
+            if k and k not in bulunan:  # en yeni önce gelir
+                bulunan[k] = h['history_item_id']
+        if not d.get('has_more'):
+            break
+        sonra = d.get('last_history_item_id')
+    print(f'geçmişte bulunan: {len(bulunan)} / {len(beklenen)}')
+    for (dil, i), hid in sorted(bulunan.items()):
+        klasor = os.path.join(KOK, 'www/ses' if dil == 'tr' else f'www/ses/{dil}')
+        os.makedirs(klasor, exist_ok=True)
+        r = urllib.request.Request(f'{API}/history/{hid}/audio', headers={'xi-api-key': ANAHTAR})
+        with urllib.request.urlopen(r, timeout=300) as y:
+            esitle(y.read(), os.path.join(klasor, i + '.mp3'))
+        print(f'✓ geçmişten {dil}/{i}', flush=True)
+    eksik = [f'{d}/{i}' for (d, i) in beklenen.values() if (d, i) not in bulunan]
+    print('geçmişte olmayan:', eksik)
+
+
 def main():
+    if os.environ.get('GECMISTEN') == '1':
+        gecmisten_al(); liste_yaz(); return
     diller = [d.strip() for d in os.environ.get('DILLER', 'tr,en').split(',') if d.strip()]
     idler = {i.strip() for i in os.environ.get('IDLER', '').split(',') if i.strip()}
     zorla = os.environ.get('ZORLA') == '1'
@@ -146,11 +188,7 @@ def main():
             esitle(b, hedef)
             rapor['karakter'] += len(yazi); rapor['uretilen'].append(f'{dil}/{m["id"]}')
             print(f'✓ {dil}/{m["id"]}  {len(yazi)} karakter', flush=True)
-    liste = {}
-    for d in ('tr', 'en'):
-        k = os.path.join(KOK, 'www/ses' if d == 'tr' else f'www/ses/{d}')
-        liste[d] = sorted(f[:-4] for f in os.listdir(k) if f.endswith('.mp3')) if os.path.isdir(k) else []
-    json.dump(liste, open(os.path.join(KOK, 'www/ses/liste.json'), 'w'), ensure_ascii=False)
+    liste_yaz()
     json.dump(rapor, open(os.path.join(KOK, 'okuma-rapor.json'), 'w'), ensure_ascii=False, indent=1)
     print(json.dumps({k: (v if not isinstance(v, list) else len(v)) for k, v in rapor.items()}, ensure_ascii=False))
 
