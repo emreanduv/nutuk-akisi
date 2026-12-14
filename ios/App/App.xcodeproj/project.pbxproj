@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		1CE4C9F2CB04EFCC68823408 /* MilliTakvim.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACFFEB133DDD620843FDCB82 /* MilliTakvim.swift */; };
 		2FAD9763203C412B000D30F8 /* config.xml in Resources */ = {isa = PBXBuildFile; fileRef = 2FAD9762203C412B000D30F8 /* config.xml */; };
 		4D22ABE92AF431CB00220026 /* CapApp-SPM in Frameworks */ = {isa = PBXBuildFile; productRef = 4D22ABE82AF431CB00220026 /* CapApp-SPM */; };
 		50379B232058CBB4000EE86E /* capacitor.config.json in Resources */ = {isa = PBXBuildFile; fileRef = 50379B222058CBB4000EE86E /* capacitor.config.json */; };
@@ -15,10 +16,61 @@
 		504EC30F1FED79650016851F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 504EC30E1FED79650016851F /* Assets.xcassets */; };
 		504EC3121FED79650016851F /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 504EC3101FED79650016851F /* LaunchScreen.storyboard */; };
 		50B271D11FEDC1A000F3C39B /* public in Resources */ = {isa = PBXBuildFile; fileRef = 50B271D01FEDC1A000F3C39B /* public */; };
+		5CB5F36BA8353D409FA54169 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 20DF10FC8F5F80EF1B221BF8 /* Assets.xcassets */; };
+		5EEC3F4507D8B793BF638027 /* Komplikasyon.swift in Sources */ = {isa = PBXBuildFile; fileRef = A79001D5BB2193BCB04B53E7 /* Komplikasyon.swift */; };
+		79A5DE72A5A28919980F8F59 /* NutukSaatApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BAAEB444F4AC3BA516EDED6 /* NutukSaatApp.swift */; };
+		83334A90587E2BC8C395CA6B /* MilliTakvim.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACFFEB133DDD620843FDCB82 /* MilliTakvim.swift */; };
+		C1A274683D1BDE1FF8663194 /* NutukSalonuKomplikasyon.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 1322C259B5B57D68AEF8EC4D /* NutukSalonuKomplikasyon.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		CE7131E3DFBBA75F138FAE29 /* NutukSalonuWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = CB4E78437C03E7CB87D33215 /* NutukSalonuWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		9995B5A584AFD5B82128B41C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 504EC2FC1FED79650016851F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E28D515AC96E60BB5C768E13;
+			remoteInfo = NutukSalonuKomplikasyon;
+		};
+		C8E96A5FD25749BDBD5E3426 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 504EC2FC1FED79650016851F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 974F52B6C9B667DB0F11C180;
+			remoteInfo = NutukSalonuWatch;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		9AE8521EE519725497C49397 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				C1A274683D1BDE1FF8663194 /* NutukSalonuKomplikasyon.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A62DE6148E0E1A8E4D1A9D57 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				CE7131E3DFBBA75F138FAE29 /* NutukSalonuWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
+		1322C259B5B57D68AEF8EC4D /* NutukSalonuKomplikasyon.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = NutukSalonuKomplikasyon.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		20DF10FC8F5F80EF1B221BF8 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		2FAD9762203C412B000D30F8 /* config.xml */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = config.xml; sourceTree = "<group>"; };
+		3BAAEB444F4AC3BA516EDED6 /* NutukSaatApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = NutukSaatApp.swift; sourceTree = "<group>"; };
 		50379B222058CBB4000EE86E /* capacitor.config.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = capacitor.config.json; sourceTree = "<group>"; };
 		504EC3041FED79650016851F /* App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = App.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		504EC3071FED79650016851F /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
@@ -28,9 +80,20 @@
 		504EC3131FED79650016851F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		50B271D01FEDC1A000F3C39B /* public */ = {isa = PBXFileReference; lastKnownFileType = folder; path = public; sourceTree = "<group>"; };
 		958DCC722DB07C7200EA8C5F /* debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = debug.xcconfig; path = ../debug.xcconfig; sourceTree = SOURCE_ROOT; };
+		A79001D5BB2193BCB04B53E7 /* Komplikasyon.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Komplikasyon.swift; sourceTree = "<group>"; };
+		ACFFEB133DDD620843FDCB82 /* MilliTakvim.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MilliTakvim.swift; sourceTree = "<group>"; };
+		CB4E78437C03E7CB87D33215 /* NutukSalonuWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NutukSalonuWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D549FA776266828D2EC83B22 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		03143213F237CDDCCCDD5E13 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		504EC3011FED79650016851F /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -39,15 +102,33 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		6C9E945CD3A6CE3E3500049C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		458AA21419E3BAD1FF2553E3 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				C6AA98C2F7EC29138DA89A71 /* watchOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		504EC2FB1FED79650016851F = {
 			isa = PBXGroup;
 			children = (
 				958DCC722DB07C7200EA8C5F /* debug.xcconfig */,
 				504EC3061FED79650016851F /* App */,
 				504EC3051FED79650016851F /* Products */,
+				458AA21419E3BAD1FF2553E3 /* Frameworks */,
+				E748A72BDD1B0D77FA1C0447 /* Watch */,
+				C1EEE76E109922EC5735F78E /* WatchWidget */,
 			);
 			sourceTree = "<group>";
 		};
@@ -55,6 +136,8 @@
 			isa = PBXGroup;
 			children = (
 				504EC3041FED79650016851F /* App.app */,
+				CB4E78437C03E7CB87D33215 /* NutukSalonuWatch.app */,
+				1322C259B5B57D68AEF8EC4D /* NutukSalonuKomplikasyon.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -74,6 +157,34 @@
 			path = App;
 			sourceTree = "<group>";
 		};
+		C1EEE76E109922EC5735F78E /* WatchWidget */ = {
+			isa = PBXGroup;
+			children = (
+				A79001D5BB2193BCB04B53E7 /* Komplikasyon.swift */,
+				D549FA776266828D2EC83B22 /* Info.plist */,
+			);
+			name = WatchWidget;
+			path = WatchWidget;
+			sourceTree = "<group>";
+		};
+		C6AA98C2F7EC29138DA89A71 /* watchOS */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = watchOS;
+			sourceTree = "<group>";
+		};
+		E748A72BDD1B0D77FA1C0447 /* Watch */ = {
+			isa = PBXGroup;
+			children = (
+				3BAAEB444F4AC3BA516EDED6 /* NutukSaatApp.swift */,
+				ACFFEB133DDD620843FDCB82 /* MilliTakvim.swift */,
+				20DF10FC8F5F80EF1B221BF8 /* Assets.xcassets */,
+			);
+			name = Watch;
+			path = Watch;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -84,10 +195,12 @@
 				504EC3001FED79650016851F /* Sources */,
 				504EC3011FED79650016851F /* Frameworks */,
 				504EC3021FED79650016851F /* Resources */,
+				A62DE6148E0E1A8E4D1A9D57 /* Embed Watch Content */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				66EC0FD1B5060C0973D30EA9 /* PBXTargetDependency */,
 			);
 			name = App;
 			packageProductDependencies = (
@@ -96,6 +209,42 @@
 			productName = App;
 			productReference = 504EC3041FED79650016851F /* App.app */;
 			productType = "com.apple.product-type.application";
+		};
+		974F52B6C9B667DB0F11C180 /* NutukSalonuWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AAB6CCEB534C6EE09D7516B5 /* Build configuration list for PBXNativeTarget "NutukSalonuWatch" */;
+			buildPhases = (
+				34D9D9AD3E4D72271B57A594 /* Sources */,
+				6C9E945CD3A6CE3E3500049C /* Frameworks */,
+				D660E8D3DDD2F5B2F24352FE /* Resources */,
+				9AE8521EE519725497C49397 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				2A8908AB82B06286A016A53F /* PBXTargetDependency */,
+			);
+			name = NutukSalonuWatch;
+			productName = NutukSalonuWatch;
+			productReference = CB4E78437C03E7CB87D33215 /* NutukSalonuWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
+		E28D515AC96E60BB5C768E13 /* NutukSalonuKomplikasyon */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7E5097D47151F793CF399857 /* Build configuration list for PBXNativeTarget "NutukSalonuKomplikasyon" */;
+			buildPhases = (
+				098D0474300E73003441E54A /* Sources */,
+				03143213F237CDDCCCDD5E13 /* Frameworks */,
+				268C347B6FC7EEA3564AA2DC /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = NutukSalonuKomplikasyon;
+			productName = NutukSalonuKomplikasyon;
+			productReference = 1322C259B5B57D68AEF8EC4D /* NutukSalonuKomplikasyon.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -130,11 +279,20 @@
 			projectRoot = "";
 			targets = (
 				504EC3031FED79650016851F /* App */,
+				974F52B6C9B667DB0F11C180 /* NutukSalonuWatch */,
+				E28D515AC96E60BB5C768E13 /* NutukSalonuKomplikasyon */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		268C347B6FC7EEA3564AA2DC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		504EC3021FED79650016851F /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -148,9 +306,35 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		D660E8D3DDD2F5B2F24352FE /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5CB5F36BA8353D409FA54169 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		098D0474300E73003441E54A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5EEC3F4507D8B793BF638027 /* Komplikasyon.swift in Sources */,
+				83334A90587E2BC8C395CA6B /* MilliTakvim.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		34D9D9AD3E4D72271B57A594 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				79A5DE72A5A28919980F8F59 /* NutukSaatApp.swift in Sources */,
+				1CE4C9F2CB04EFCC68823408 /* MilliTakvim.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		504EC3001FED79650016851F /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -160,6 +344,21 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		2A8908AB82B06286A016A53F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = NutukSalonuKomplikasyon;
+			target = E28D515AC96E60BB5C768E13 /* NutukSalonuKomplikasyon */;
+			targetProxy = 9995B5A584AFD5B82128B41C /* PBXContainerItemProxy */;
+		};
+		66EC0FD1B5060C0973D30EA9 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = NutukSalonuWatch;
+			target = 974F52B6C9B667DB0F11C180 /* NutukSalonuWatch */;
+			targetProxy = C8E96A5FD25749BDBD5E3426 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin PBXVariantGroup section */
 		504EC30B1FED79650016851F /* Main.storyboard */ = {
@@ -181,6 +380,53 @@
 /* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
+		087640C100DB7084E58FFDAD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_FILE = WatchWidget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.anduv.nutukakisi.watchkitapp.komplikasyon;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
+		3480D34F78FB005EABDA0074 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_FILE = WatchWidget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.anduv.nutukakisi.watchkitapp.komplikasyon;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				VALIDATE_PRODUCT = YES;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
 		504EC3141FED79650016851F /* Debug */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 958DCC722DB07C7200EA8C5F /* debug.xcconfig */;
@@ -295,6 +541,7 @@
 			baseConfigurationReference = 958DCC722DB07C7200EA8C5F /* debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				INFOPLIST_FILE = App/Info.plist;
@@ -306,7 +553,6 @@
 				MARKETING_VERSION = 1.1.0;
 				OTHER_SWIFT_FLAGS = "$(inherited) \"-D\" \"COCOAPODS\" \"-DDEBUG\"";
 				PRODUCT_BUNDLE_IDENTIFIER = com.anduv.nutukakisi;
-				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_VERSION = 5.0;
@@ -318,6 +564,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				INFOPLIST_FILE = App/Info.plist;
@@ -328,11 +575,61 @@
 				);
 				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.anduv.nutukakisi;
-				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		7A23CC5083B966B134370A76 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Nutuk Salonu";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.anduv.nutukakisi;
+				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.anduv.nutukakisi.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
+		BC83AD9C43DF388EF68A6DCE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Nutuk Salonu";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.anduv.nutukakisi;
+				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.anduv.nutukakisi.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				VALIDATE_PRODUCT = YES;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
 			};
 			name = Release;
 		};
@@ -353,6 +650,24 @@
 			buildConfigurations = (
 				504EC3171FED79650016851F /* Debug */,
 				504EC3181FED79650016851F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		7E5097D47151F793CF399857 /* Build configuration list for PBXNativeTarget "NutukSalonuKomplikasyon" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3480D34F78FB005EABDA0074 /* Release */,
+				087640C100DB7084E58FFDAD /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AAB6CCEB534C6EE09D7516B5 /* Build configuration list for PBXNativeTarget "NutukSalonuWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BC83AD9C43DF388EF68A6DCE /* Release */,
+				7A23CC5083B966B134370A76 /* Debug */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

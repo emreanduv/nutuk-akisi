@@ -1,0 +1,33 @@
+name: Saat ve widget derleme denetimi
+# Yalnız derler; imzalamaz, mağazaya ya da TestFlight'a hiçbir şey göndermez, sır kullanmaz.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["ios/App/Watch/**", "ios/App/WatchWidget/**", "ios/App/App.xcodeproj/**", ".github/workflows/saat-derleme.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  derle:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Xcode 26 seç
+        run: |
+          X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
+          if [ -n "$X" ]; then sudo xcode-select -s "$X"; fi
+      - run: npm ci
+      - run: npx cap sync ios
+      - run: sed -i '' 's/\.iOS(\.v1[0-4])/.iOS(.v15)/' ios/App/CapApp-SPM/Package.swift
+      - name: Saat uygulaması ve komplikasyon (watchOS)
+        working-directory: ios/App
+        run: |
+          xcodebuild -project App.xcodeproj -target NutukSalonuWatch -sdk watchsimulator -configuration Release \
+            CODE_SIGNING_ALLOWED=NO build > $RUNNER_TEMP/w.log 2>&1 || { grep -E 'error:' $RUNNER_TEMP/w.log | sort -u | head -20; tail -20 $RUNNER_TEMP/w.log; exit 1; }
+      - name: Telefon uygulaması saatle birlikte (gömme denetimi)
+        working-directory: ios/App
+        run: |
+          xcodebuild -project App.xcodeproj -scheme App -destination 'generic/platform=iOS Simulator' -configuration Release \
+            CODE_SIGNING_ALLOWED=NO build > $RUNNER_TEMP/a.log 2>&1 || { grep -E 'error:' $RUNNER_TEMP/a.log | sort -u | head -20; tail -20 $RUNNER_TEMP/a.log; exit 1; }
