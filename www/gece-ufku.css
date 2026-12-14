@@ -58,3 +58,35 @@ html[data-bayram-tur="anma"] .crest{filter:saturate(.35)}
 html[data-tema="gece"] .made{color:#A9B3CC}
 html[data-tema="gece"] .rh-ana button{background:#182241;color:#F2F4F8;box-shadow:0 0 0 1px #2E3F72}
 html[data-tema="gece"] .rh-sat{background:#182241;color:#F2F4F8}
+
+/* Gece modunda okunmayan yüzeyler (14 Aralık 2026, Emre'nin TestFlight ekranı): açık zeminde kalan kartlar
+   ile koyu zeminde kalan koyu yazılar. Denetim: kontrast ≥ 4.5 (Playwright, gece + bütün sekmeler). */
+html[data-tema="gece"] .tb-app>div,
+html[data-tema="gece"] .devs>div,
+html[data-tema="gece"] .hakkinda,
+html[data-tema="gece"] .ay-grup,
+html[data-tema="gece"] .ay-sat{background:#182241;color:var(--ink);box-shadow:0 0 0 1px #2E3F72}
+html[data-tema="gece"] .tb-app>div span,
+html[data-tema="gece"] .devs>div span,
+html[data-tema="gece"] .devs>div p,
+html[data-tema="gece"] .ay-sat small,
+html[data-tema="gece"] .ay-grup .note,
+html[data-tema="gece"] .hakkinda p,
+html[data-tema="gece"] .hakkinda .made,
+html[data-tema="gece"] .myth p,
+html[data-tema="gece"] .tl li span{color:#C9D1E3}
+html[data-tema="gece"] .tb-app>div b,
+html[data-tema="gece"] .tm-b summary em,
+html[data-tema="gece"] .ep summary b,
+html[data-tema="gece"] .know b,
+html[data-tema="gece"] .tl li em,
+html[data-tema="gece"] .devs>div p small{color:#FF8A96}
+html[data-tema="gece"] .myth .mh{color:#121A33}
+html[data-tema="gece"] .myth p b,
+html[data-tema="gece"] .devs>div p b,
+html[data-tema="gece"] .ay-sat b{color:#FFFFFF}
+html[data-tema="gece"] .ay-sat i,
+html[data-tema="gece"] .hakkinda a,
+html[data-tema="gece"] .ay-grup .note a{color:#5FD3E8}
+html[data-tema="gece"] .sh-body dl dt{color:#A9B3CC}
+html[data-tema="gece"] .myth .mh{background:#FFCC00}
