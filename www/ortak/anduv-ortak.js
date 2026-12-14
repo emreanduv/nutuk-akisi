@@ -1,6 +1,6 @@
 /* Mr. Anduv! ortak modül — açılış mührü, dil sorusu, imza ve bayram modu.
    Tek dosya, bağımlılık yok. Kullanım:
-     <link rel="stylesheet" href="anduv-ortak.css"><script src="anduv-ortak.js"></script>
+     <link rel="stylesheet" href="anduv-ortak.css"> + <script src="anduv-ortak.js"> (betik etiketi)
      AnduvOrtak.acilis({ diller: ["tr","en"] }).then(dil => oyunuBaslat(dil));
      AnduvOrtak.imza(document.querySelector("#ana-ekran"));
      const b = AnduvOrtak.bayram(); // { anahtar, ad, tur } ya da null
@@ -18,11 +18,11 @@
 
   var MUHUR = '<svg viewBox="0 0 256 256" width="128" height="128" aria-hidden="true"><defs>' +
     '<radialGradient id="ao-bg" cx=".3" cy=".25" r=".9"><stop offset="0" stop-color="#2E3F72"/><stop offset=".6" stop-color="#1E2A4F"/><stop offset="1" stop-color="#0E1428"/></radialGradient>' +
-    '<radialGradient id="ao-gl" cx=".85" cy=".9" r=".6"><stop offset="0" stop-color="#E30613" stop-opacity=".55"/><stop offset="1" stop-color="#E30613" stop-opacity="0"/></radialGradient>' +
-    '<mask id="ao-h"><circle cx="112" cy="112" r="58" fill="#fff"/><circle cx="126.5" cy="112" r="46.4" fill="#000"/></mask></defs>' +
+    '<radialGradient id="ao-gl" cx=".85" cy=".9" r=".6"><stop offset="0" stop-color="#E30A17" stop-opacity=".55"/><stop offset="1" stop-color="#E30A17" stop-opacity="0"/></radialGradient>' +
+    '<mask id="ao-h"><circle cx="108.2" cy="112" r="50" fill="#fff"/><circle cx="120.7" cy="112" r="40" fill="#000"/></mask></defs>' +
     '<rect width="256" height="256" rx="56" fill="url(#ao-bg)"/><rect width="256" height="256" rx="56" fill="url(#ao-gl)"/>' +
-    '<circle class="ao-hilal" cx="112" cy="112" r="58" fill="#E30613" mask="url(#ao-h)"/>' +
-    '<polygon points="148.0,107.5 151.4,117.4 161.8,117.6 153.5,123.9 156.5,133.9 148.0,127.9 139.5,133.9 142.5,123.9 134.2,117.6 144.6,117.4" fill="#fff" transform="translate(0,-10)"/>' +
+    '<circle class="ao-hilal" cx="108.2" cy="112" r="50" fill="#E30A17" mask="url(#ao-h)"/>' +
+    '<polygon points="147.8,112.0 165.1,106.4 165.1,88.2 175.7,102.9 193.0,97.3 182.3,112.0 193.0,126.7 175.7,121.1 165.1,135.8 165.1,117.6" fill="#fff"/>' +
     '<text x="128" y="222" text-anchor="middle" font-family="\'Barlow Condensed\',\'Arial Narrow\',sans-serif" font-weight="700" font-size="40" letter-spacing="6" fill="#FFCC00">1923</text></svg>';
 
   function el(html) { var d = document.createElement("div"); d.innerHTML = html; return d.firstChild; }
@@ -68,6 +68,9 @@
 
   // ---- Bayram takvimi ----
   var MILLI = {
+    "03-12": { anahtar: "12-mart", tur: "anma", ad: { tr: "İstiklal Marşı'nın Kabulü", en: "Adoption of the National Anthem" } },
+    "03-18": { anahtar: "18-mart", tur: "anma", ad: { tr: "Çanakkale Zaferi ve Şehitleri Anma Günü", en: "Çanakkale Victory and Martyrs' Day" } },
+    "07-15": { anahtar: "15-temmuz", tur: "anma", ad: { tr: "Demokrasi ve Millî Birlik Günü", en: "Democracy and National Unity Day" } },
     "04-23": { anahtar: "23-nisan", ad: { tr: "Ulusal Egemenlik ve Çocuk Bayramı", en: "National Sovereignty and Children's Day" } },
     "05-19": { anahtar: "19-mayis", ad: { tr: "Atatürk'ü Anma, Gençlik ve Spor Bayramı", en: "Commemoration of Atatürk, Youth and Sports Day" } },
     "08-30": { anahtar: "30-agustos", ad: { tr: "Zafer Bayramı", en: "Victory Day" } },
@@ -98,7 +101,7 @@
     if (y.ay === 9 && y.gun === 27) return { anahtar: "kadir-gecesi", ad: { tr: "Kadir Gecesi", en: "Laylat al-Qadr" } };
     // Regaib: Recep ayının ilk cumasından önceki perşembe gecesi
     if (y.ay === 7 && y.gun <= 7 && gunEkle(t, 1).getDay() === 5) return { anahtar: "regaib-kandili", ad: { tr: "Regaib Kandili", en: "Raghaib night" } };
-    if (h.ay === 9) return { anahtar: "ramazan", tur: "ay", ad: { tr: "Ramazan", en: "Ramadan" } };
+    if (h.ay === 9) return { anahtar: "ramazan", tur: "ay", gun: h.gun, ad: { tr: "Ramazan'ın " + h.gun + ". günü", en: "Ramadan, day " + h.gun } };
     return null;
   }
   function ikiHane(n) { return (n < 10 ? "0" : "") + n; }
@@ -121,6 +124,12 @@
     else { h.removeAttribute("data-bayram"); h.removeAttribute("data-bayram-tur"); }
     return b;
   }
+  /** 10 Kasım 09:05–09:06 (Türkiye saati): saygı duruşu dakikası. Oyunlar bu dakikada sesi kısar, animasyonu durdurur. */
+  function saygiDurusu(t) {
+    t = t || new Date();
+    var ist = new Date(t.toLocaleString("en-US", { timeZone: "Europe/Istanbul" }));
+    return ist.getMonth() === 10 && ist.getDate() === 10 && ist.getHours() === 9 && ist.getMinutes() === 5;
+  }
   /** 29 Ekim'e kalan gün (bugün 29 Ekim ise 0). */
   function bayramaKalanGun(t) {
     t = t || new Date();
@@ -131,6 +140,6 @@
     return Math.round((hedef - bugun) / 86400000);
   }
 
-  var api = { acilis: acilis, imza: imza, bayram: bayram, bayramModu: bayramModu, bayramaKalanGun: bayramaKalanGun, diller: DILLER, surum: "1.0.0" };
+  var api = { acilis: acilis, imza: imza, bayram: bayram, bayramModu: bayramModu, bayramaKalanGun: bayramaKalanGun, saygiDurusu: saygiDurusu, diller: DILLER, surum: "1.1.0" };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else kok.AnduvOrtak = api;
 })(typeof window !== "undefined" ? window : globalThis);
