@@ -122,57 +122,48 @@ def liste_yaz():
 def gecmisten_al():
     """Daha önce üretilmiş ama kaydedilememiş okumaları ElevenLabs geçmişinden indirir (kredi harcanmaz).
     Anahtarda 'History: Read' izni gerekir. Metin birebir aynıysa eşleşir."""
-    diller = [d.strip() for d in os.environ.get('DILLER', 'tr,en').split(',') if d.strip()]
+    sesler = ses_sec()
+    idler = {i.strip() for i in os.environ.get('IDLER', '').split(',') if i.strip()}
+    bas, son = (os.environ.get('GECMIS_PENCERE') or ',').split(',')
+    bas, son = int(bas or 0), int(son or 0)
     beklenen = {}
-    for dil in diller:
-        corpus = json.load(open(os.path.join(KOK, 'www/data', 'corpus.json' if dil == 'tr' else f'corpus-{dil}.json'), encoding='utf-8'))
-        for m in corpus['metinler']:
-            beklenen[metin_yap(m, dil)] = (dil, m['id'])
+    for dil, ses in sesler.items():
+        dosya = 'corpus.json' if dil == 'tr' else 'corpus-en.json'
+        with open(os.path.join(KOK, 'www/data', dosya), encoding='utf-8') as f:
+            for m in json.load(f)['metinler']:
+                if idler and m['id'] not in idler:
+                    continue
+                anahtar = (ses, metin_yap(m, dil))
+                if anahtar in beklenen:
+                    sys.exit('Aynı ses ve metin birden fazla kayda ait.')
+                beklenen[anahtar] = (dil, m['id'])
     bulunan, sonra = {}, None
     for _ in range(40):
         q = '/history?page_size=1000' + (f'&start_after_history_item_id={sonra}' if sonra else '')
         d = istek(q)
-        H = d.get('history', [])
-        for h in H:
-            k = beklenen.get(h.get('text')) or beklenen.get((h.get('text') or '').strip())
-            if not k:
-                t0 = (h.get('text') or '').replace(ETIKET, '').strip()[:120]
-                k = next((v for x, v in beklenen.items() if x.replace(ETIKET, '').strip()[:120] == t0), None)
-            if k and k not in bulunan:  # en yeni önce gelir
+        for h in d.get('history', []):
+            zaman = h.get('date_unix') or 0
+            if (bas and zaman < bas) or (son and (not zaman or zaman > son)):
+                continue
+            k = beklenen.get((h.get('voice_id'), h.get('text')))
+            if k and k not in bulunan:
                 bulunan[k] = h['history_item_id']
-        if not d.get('has_more'):
+        if len(bulunan) == len(beklenen) or not d.get('has_more'):
             break
         sonra = d.get('last_history_item_id')
-    _p = (os.environ.get('GECMIS_PENCERE') or ',').split(',')
-    bas, son = int(_p[0] or 0), int(_p[1] or 0)
-    if not bulunan and bas and son:
-        # Metin geçmişte boş dönüyor: üretim penceresindeki kayıtlar üretim sırasıyla eşleştirilir (önce tr, sonra en).
-        hepsi, sonra = [], None
-        for _ in range(40):
-            d = istek('/history?page_size=1000' + (f'&start_after_history_item_id={sonra}' if sonra else ''))
-            hepsi += d.get('history', [])
-            if not d.get('has_more'): break
-            sonra = d.get('last_history_item_id')
-        P = sorted((h for h in hepsi if bas <= (h.get('date_unix') or 0) <= son), key=lambda h: h['date_unix'])
-        print('pencere içindeki kayıt:', len(P), 'alanlar:', sorted(P[0].keys()) if P else [])
-        sira = list(beklenen.values())  # corpus sırası: tr hepsi, sonra en hepsi
-        metinler = list(beklenen.keys())
-        if len(P) != len(sira):
-            sys.exit(f'pencerede {len(P)} kayıt var, {len(sira)} bekleniyordu; eşleştirme yapılmadı.')
-        for h, k, t in zip(P, sira, metinler):
-            c = (h.get('character_count_change_to') or 0) - (h.get('character_count_change_from') or 0)
-            print(f'  {k[0]}/{k[1]}: beklenen {len(t)} karakter, kayıt {c}')
-            bulunan[k] = h['history_item_id']
+        if not sonra:
+            break
+    if not beklenen or len(bulunan) != len(beklenen):
+        sys.exit(f'Tam metin ve ses eşleşmesi {len(bulunan)}/{len(beklenen)}. Sıraya göre kayıt alınmadı.')
     print(f'geçmişte bulunan: {len(bulunan)} / {len(beklenen)}')
     for (dil, i), hid in sorted(bulunan.items()):
         klasor = os.path.join(KOK, 'www/ses' if dil == 'tr' else f'www/ses/{dil}')
         os.makedirs(klasor, exist_ok=True)
-        r = urllib.request.Request(f'{API}/history/{hid}/audio', headers={'xi-api-key': ANAHTAR})
-        with urllib.request.urlopen(r, timeout=300) as y:
-            esitle(y.read(), os.path.join(klasor, i + '.mp3'))
+        hedef = os.path.join(klasor, i + '.mp3')
+        if os.path.exists(hedef) and os.environ.get('ZORLA') != '1':
+            continue
+        esitle(istek(f'/history/{hid}/audio', ham=True), hedef)
         print(f'✓ geçmişten {dil}/{i}', flush=True)
-    eksik = [f'{d}/{i}' for (d, i) in beklenen.values() if (d, i) not in bulunan]
-    print('geçmişte olmayan:', eksik)
 
 
 def main():
