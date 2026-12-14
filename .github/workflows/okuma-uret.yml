@@ -10,6 +10,9 @@ on:
       voice_tr: { description: "Türkçe ses kimliği (boş: kendiliğinden)", required: false, default: "" }
       voice_en: { description: "İngilizce ses kimliği (boş: kendiliğinden)", required: false, default: "" }
       zorla: { description: "Var olanları yeniden üret (1/0)", default: "0" }
+      stabilite: { description: "v4 stability (0-1; yüksek = daha oturaklı)", default: "0.75" }
+      etiket: { description: "Ton etiketi (v4 ses etiketi)", default: "[Solemn, measured documentary narration; deep, steady and serious]" }
+      deneme_ek: { description: "Deneme kaydı eki (doluysa deneme-ses/ klasörüne yazar, uygulamaya girmez)", required: false, default: "" }
 permissions:
   contents: write
 concurrency: { group: okuma-uret, cancel-in-progress: false }
@@ -29,12 +32,15 @@ jobs:
           VOICE_TR: ${{ inputs.voice_tr }}
           VOICE_EN: ${{ inputs.voice_en }}
           ZORLA: ${{ inputs.zorla }}
+          STABILITE: ${{ inputs.stabilite }}
+          ETIKET: ${{ inputs.etiket }}
+          DENEME_EK: ${{ inputs.deneme_ek }}
         run: python3 araclar/okuma_uret.py
       - name: main'e işle
         if: always()
         run: |
           git config user.name "github-actions" && git config user.email "actions@github.com"
-          git add www/ses okuma-rapor.json 2>/dev/null || true
+          git add www/ses deneme-ses okuma-rapor.json 2>/dev/null || true
           git diff --cached --quiet && { echo "değişiklik yok"; exit 0; }
           git commit -qm "Sesli okuma: ElevenLabs ile üretilen kayıtlar (yapımcının kendi sesi)"
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done

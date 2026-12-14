@@ -73,8 +73,23 @@ def ses_sec():
     return {'tr': tr, 'en': en}
 
 
+AYLAR = {'tr': ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'],
+         'en': ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']}
+ETIKET = os.environ.get('ETIKET', '[Solemn, measured documentary narration; deep, steady and serious]').strip()
+
+
+def tarih_yaz(t, dil):
+    try:
+        y, a, g = (int(x) for x in str(t).split('-')[:3])
+        return f'{g} {AYLAR[dil][a - 1]} {y}'
+    except Exception:
+        return ''
+
+
 def metin_yap(m, dil):
-    parca = [m['baslik'].strip().rstrip('.') + '.']
+    bas = m['baslik'].strip().rstrip('.') + '.'
+    alt = ', '.join(x for x in ((m.get('yer') or '').strip(), tarih_yaz(m.get('tarih'), dil)) if x)
+    parca = [bas + (' ' + alt + '.' if alt else ''), '…']
     for s in m['satirlar']:
         if isinstance(s, str):
             parca.append(s.strip()); continue
@@ -84,7 +99,10 @@ def metin_yap(m, dil):
             if sd and sd != o: parca.append(sd)
         else:
             parca.append(sd or o)
-    return '\n\n'.join(p for p in parca if p)
+    parca = [p for p in parca if p]
+    if ETIKET:  # v4 ses etiketi: tonu başta kurar, uzun metinde her 6 paragrafta bir tazelenir
+        parca = [(ETIKET + ' ' + p) if i % 6 == 0 else p for i, p in enumerate(parca)]
+    return '\n\n'.join(parca)
 
 
 def esitle(ham_mp3, hedef):
@@ -109,11 +127,14 @@ def main():
         for m in corpus['metinler']:
             if idler and m['id'] not in idler:
                 continue
-            hedef = os.path.join(klasor, m['id'] + '.mp3')
+            ek = os.environ.get('DENEME_EK', '').strip()
+            hedef = os.path.join(KOK, 'deneme-ses', f"{dil}-{m['id']}-{ek}.mp3") if ek else os.path.join(klasor, m['id'] + '.mp3')
+            os.makedirs(os.path.dirname(hedef), exist_ok=True)
             if os.path.exists(hedef) and not zorla:
                 rapor['atlanan'].append(f'{dil}/{m["id"]}'); continue
             yazi = metin_yap(m, dil)
-            ayar = {'stability': 0.5, 'similarity_boost': 0.85} if 'v4' in model else {'stability': 0.5, 'similarity_boost': 0.85, 'style': 0.15, 'use_speaker_boost': True}
+            STAB = float(os.environ.get('STABILITE') or 0.75)
+            ayar = {'stability': STAB, 'similarity_boost': 0.85} if 'v4' in model else {'stability': 0.5, 'similarity_boost': 0.85, 'style': 0.15, 'use_speaker_boost': True}
             govde = {'text': yazi, 'model_id': model, 'voice_settings': ayar, 'language_code': dil}
             try:
                 b = istek(f'/text-to-speech/{sesler[dil]}?output_format=mp3_44100_128', govde, ham=True)
