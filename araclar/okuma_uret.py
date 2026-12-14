@@ -134,8 +134,16 @@ def gecmisten_al():
     for _ in range(40):
         q = '/history?page_size=1000' + (f'&start_after_history_item_id={sonra}' if sonra else '')
         d = istek(q)
-        for h in d.get('history', []):
-            k = beklenen.get(h.get('text'))
+        H = d.get('history', [])
+        if not sonra:
+            print('geçmiş öğesi (ilk sayfa):', len(H))
+            for h in H[:4]:
+                print('  örnek:', h.get('voice_id'), h.get('model_id'), h.get('date_unix'), repr((h.get('text') or '')[:90]), len(h.get('text') or ''))
+        for h in H:
+            k = beklenen.get(h.get('text')) or beklenen.get((h.get('text') or '').strip())
+            if not k:
+                t0 = (h.get('text') or '').replace(ETIKET, '').strip()[:120]
+                k = next((v for x, v in beklenen.items() if x.replace(ETIKET, '').strip()[:120] == t0), None)
             if k and k not in bulunan:  # en yeni önce gelir
                 bulunan[k] = h['history_item_id']
         if not d.get('has_more'):
