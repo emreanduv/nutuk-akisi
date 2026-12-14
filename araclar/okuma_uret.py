@@ -53,7 +53,7 @@ def model_sec():
         if aday in ids:
             return aday
     v4 = [i for i in ids if 'v4' in i]
-    return v4[0] if v4 else 'eleven_multilingual_v2'
+    return v4[0] if v4 else 'eleven_v4'  # model listesi okunamazsa (izin yok) v4 varsayılır
 
 
 def ses_sec():
@@ -66,7 +66,8 @@ def ses_sec():
         return (L.get('language') or (v.get('verified_languages') or [{}])[0].get('language') or '').lower()
     tr = os.environ.get('VOICE_TR') or next((v['voice_id'] for v in benim if dil_of(v).startswith('tr') and 'standard' in json.dumps(v.get('labels') or {}).lower()), None) \
         or next((v['voice_id'] for v in benim if dil_of(v).startswith('tr')), None)
-    en = os.environ.get('VOICE_EN') or next((v['voice_id'] for v in benim if dil_of(v).startswith('en')), None) or tr
+    en = os.environ.get('VOICE_EN') or next((v['voice_id'] for v in benim if dil_of(v).startswith('en') and v.get('category') == 'professional' and 'turkish' in json.dumps(v.get('labels') or {}).lower()), None) \
+        or next((v['voice_id'] for v in benim if dil_of(v).startswith('en') and v.get('category') == 'professional'), None) or tr
     if not tr:
         sys.exit('Emre Anduv Türkçe ses klonu bulunamadı; VOICE_TR verin.')
     return {'tr': tr, 'en': en}
@@ -112,7 +113,7 @@ def main():
             if os.path.exists(hedef) and not zorla:
                 rapor['atlanan'].append(f'{dil}/{m["id"]}'); continue
             yazi = metin_yap(m, dil)
-            ayar = {'stability': 0.5, 'similarity_boost': 0.85, 'style': 0.15, 'use_speaker_boost': True}
+            ayar = {'stability': 0.5, 'similarity_boost': 0.85} if 'v4' in model else {'stability': 0.5, 'similarity_boost': 0.85, 'style': 0.15, 'use_speaker_boost': True}
             govde = {'text': yazi, 'model_id': model, 'voice_settings': ayar, 'language_code': dil}
             try:
                 b = istek(f'/text-to-speech/{sesler[dil]}?output_format=mp3_44100_128', govde, ham=True)
