@@ -56,6 +56,7 @@
         <p><b>Başlamak için:</b> 📜 Metinler'de günün metnine dokun ya da ara. Nutuk'u baştan okumak için 📖 Tam Metin. Her gün bir bölüm için ✨ Keşfet'teki Nutuk Dizisi.</p>
         <div class="rh-liste">${liste}</div>
         <div class="sh-actions"><button data-rh="bastan">↺ Rehberi baştan göster</button><button data-rh="oner">📣 Arkadaşına öner</button><button data-rh="yaz">✉️ Bize yaz</button></div>
+        <p style="text-align:center;margin:10px 0 0"><a href="https://emreanduv.github.io/turkiye-yuzyil/" target="_blank" rel="noopener">☾ Gece Ufku'nu bilgisayarına kur</a></p>
         <p class="made">Bir Mr. Anduv! yapımıdır.</p>
       </div>`;
     const d = $('#sheet'); if(!d.open) d.showModal(); d.scrollTop = 0;

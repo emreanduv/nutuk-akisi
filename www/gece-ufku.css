@@ -1,0 +1,60 @@
+/* Nutuk Salonu × Mr. Anduv! 1923 "Gece Ufku" — ortak lacivert uyumu, gece okuma modu, bayram modu.
+   Renkler: emreanduv/turkiye-yuzyil mr-anduv-1923/belirtecler/tokens.json */
+:root{--deep:#0E1428;--ink:#1E2A4F}
+.gece-btn{border:0;background:#ffffff1a;color:#fff;width:34px;height:34px;border-radius:50%;font-size:17px;line-height:1;display:grid;place-items:center;margin-right:8px;cursor:pointer}
+.gece-btn:focus-visible{outline:2px solid #27AFD9;outline-offset:2px}
+.band-right{display:flex;align-items:center}
+
+/* ── Gece okuma modu ── */
+html[data-tema="gece"]{--deep:#F2F4F8;--paper:#0E1428;--paper2:#22305A;--line:#2E3F72;--ink:#F2F4F8;--muted:#A9B3CC;--teal:#27AFD9;--gold:#FFCC00;color-scheme:dark}
+html[data-tema="gece"] body{background:radial-gradient(ellipse at 85% 100%,#3a1b33 0,transparent 55%),var(--paper) fixed}
+html[data-tema="gece"] .gece-btn{background:#FFCC00;color:#121A33}
+html[data-tema="gece"] .search input,
+html[data-tema="gece"] .chips button,
+html[data-tema="gece"] .tcard,
+html[data-tema="gece"] .art,
+html[data-tema="gece"] .know,
+html[data-tema="gece"] .en,
+html[data-tema="gece"] .kf-name,
+html[data-tema="gece"] .ep,
+html[data-tema="gece"] .sky-p,
+html[data-tema="gece"] .myth,
+html[data-tema="gece"] .terms div,
+html[data-tema="gece"] .tm-b{background:#182241;color:var(--ink)}
+/* okuma yüzeyleri: kâğıt yerine gece paneli */
+html[data-tema="gece"] .reader,
+html[data-tema="gece"] .tm-oku,
+html[data-tema="gece"] .rh-kart{background:linear-gradient(#1b2648,#162040);color:#E6EAF2;box-shadow:inset 0 0 0 1px #2E3F72,0 12px 34px #0008}
+html[data-tema="gece"] .rh-kart{box-shadow:inset 5px 0 0 #E30613,0 12px 34px #0008}
+html[data-tema="gece"] .reader li.o{color:#FFFFFF}
+html[data-tema="gece"] .reader li.a,html[data-tema="gece"] .rh-kart p{color:#C9D1E3}
+html[data-tema="gece"] .reader li .sd{color:#5FD3C4}
+html[data-tema="gece"] .reader li::marker,html[data-tema="gece"] .tm-oku h2 em{color:#E0B04A}
+html[data-tema="gece"] .rh-kart small{color:#FFCC00}
+html[data-tema="gece"] .rh-d button,html[data-tema="gece"] .tm-bar-ust button,html[data-tema="gece"] .tm-alt button{background:#22305A;color:#F2F4F8;box-shadow:0 0 0 1px #2E3F72}
+html[data-tema="gece"] .rh-d .ana{background:linear-gradient(#ff6b7a,#c8102e);color:#fff}
+html[data-tema="gece"] .tm-bar{background:#ffffff22}
+/* kâğıt kalan kartlar (günün metni, kelime kartı): içlerinde koyu yazı kalsın */
+html[data-tema="gece"] .daily,html[data-tema="gece"] .kf-tab{--deep:#0E1428;--ink:#1E2A4F}
+html[data-tema="gece"] .chips button{color:#A9B3CC}
+html[data-tema="gece"] .tc-l,
+html[data-tema="gece"] .art p,
+html[data-tema="gece"] .sh-ne,
+html[data-tema="gece"] .en,
+html[data-tema="gece"] .wk p{color:#C9D1E3}
+html[data-tema="gece"] .kf-name input{background:#0E1428;color:var(--ink)}
+html[data-tema="gece"] .sheet .x{background:#182241d9;color:#F2F4F8}
+html[data-tema="gece"] .toast{background:#F2F4F8;color:#121A33}
+html[data-tema="gece"] .ticker{background:#0E1428}
+
+/* ── Bayram modu (23 Nisan, 19 Mayıs, 30 Ağustos, 29 Ekim; 10 Kasım anma) ── */
+.bayram-serit{display:none}
+html[data-bayram-tur="milli"] .bayram-serit,html[data-bayram-tur="anma"] .bayram-serit{display:flex;align-items:center;justify-content:center;gap:10px;padding:7px 14px;font:800 13px/1.2 'DM Sans',system-ui,sans-serif;letter-spacing:.3px}
+html[data-bayram-tur="milli"] .bayram-serit{background:linear-gradient(90deg,#A11E2F,#E30613 50%,#A11E2F);color:#fff;box-shadow:inset 0 -2px 0 #FFCC00}
+html[data-bayram-tur="milli"] .band{box-shadow:inset 0 -3px 0 #FFCC00}
+html[data-bayram-tur="milli"] .crest{box-shadow:0 0 0 2px #FFCC00,0 0 18px 4px #ffcc0066}
+html[data-bayram-tur="anma"] .bayram-serit{background:#121A33;color:#C9D1E3;box-shadow:inset 0 -1px 0 #2E3F72}
+html[data-bayram-tur="anma"] .crest{filter:saturate(.35)}
+html[data-tema="gece"] .made{color:#A9B3CC}
+html[data-tema="gece"] .rh-ana button{background:#182241;color:#F2F4F8;box-shadow:0 0 0 1px #2E3F72}
+html[data-tema="gece"] .rh-sat{background:#182241;color:#F2F4F8}
