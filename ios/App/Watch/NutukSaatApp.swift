@@ -65,7 +65,8 @@ struct AnaEkran: View {
         return ScrollView {
             VStack(spacing: 6) {
                 HStack {
-                    Text(an, format: .dateTime.day().month(.wide).locale(Locale(identifier: tr ? "tr_TR" : "en_GB")))
+                    // Text(_:format:) cihazın dilini kullanır; seçilen dil için metin olarak biçimlenir.
+                    Text(an.formatted(Date.FormatStyle(locale: Locale(identifier: tr ? "tr_TR" : "en_GB")).day().month(.wide)))
                         .foregroundStyle(Renk.soluk)
                     Spacer()
                     Text("1923").foregroundStyle(Renk.altin)

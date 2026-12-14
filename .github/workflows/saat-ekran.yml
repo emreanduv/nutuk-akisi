@@ -4,7 +4,7 @@ name: Apple Watch ekran görüntüleri (simülatör) ve App Store'a yükleme
 on:
   push:
     branches: ["claude/saat-ekran"]
-    paths: [".github/workflows/saat-ekran.yml", "araclar/saat_ekran_yukle.py"]
+    paths: [".github/workflows/saat-ekran.yml", "araclar/saat_ekran_yukle.py", "ios/App/Watch/**"]
 permissions:
   contents: read
 env:
