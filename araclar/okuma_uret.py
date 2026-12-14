@@ -133,7 +133,7 @@ def main():
             if os.path.exists(hedef) and not zorla:
                 rapor['atlanan'].append(f'{dil}/{m["id"]}'); continue
             yazi = metin_yap(m, dil)
-            STAB = float(os.environ.get('STABILITE') or 0.75)
+            STAB = float(os.environ.get('STABILITE') or 0.9)
             ayar = {'stability': STAB, 'similarity_boost': 0.85} if 'v4' in model else {'stability': 0.5, 'similarity_boost': 0.85, 'style': 0.15, 'use_speaker_boost': True}
             govde = {'text': yazi, 'model_id': model, 'voice_settings': ayar, 'language_code': dil}
             try:
