@@ -1,0 +1,79 @@
+name: Apple Watch ekran görüntüleri (simülatör) ve App Store'a yükleme
+# Ekran görüntüsü için uygulama yalnız simülatörde, dil sorusu atlanarak derlenir (kaynak dosya iş akışının içinde
+# geçici değişir, commit edilmez). Mağazaya giden derleme değişmez.
+on:
+  push:
+    branches: ["claude/saat-ekran"]
+    paths: [".github/workflows/saat-ekran.yml", "araclar/saat_ekran_yukle.py", "ios/App/Watch/**"]
+permissions:
+  contents: read
+env:
+  ASC_KEY_ID: DJSHKK6T3P
+  ASC_ISSUER_ID: f4943ef8-df6f-42c8-a561-58554097ea35
+jobs:
+  ekran:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Xcode 26 seç
+        run: |
+          X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
+          if [ -n "$X" ]; then sudo xcode-select -s "$X"; fi
+          xcodebuild -version
+      - run: npm ci
+      - run: npx cap sync ios
+      - run: sed -i '' 's/\.iOS(\.v1[0-4])/.iOS(.v15)/' ios/App/CapApp-SPM/Package.swift
+      - name: Ekran için dil sorusu atlanır (yalnız simülatör derlemesi)
+        run: |
+          sed -i '' 's/@State private var secildi = false/@State private var secildi = ProcessInfo.processInfo.arguments.contains("-ekran")/' ios/App/Watch/NutukSaatApp.swift
+          grep -n "secildi =" ios/App/Watch/NutukSaatApp.swift
+      - name: watchOS simülatör çalışma ortamı
+        run: |
+          xcrun simctl list runtimes | grep -i watch || xcodebuild -downloadPlatform watchOS
+          xcrun simctl list runtimes | grep -i watch
+          xcrun simctl list devicetypes | grep -i watch
+      - name: Derle (watchsimulator)
+        working-directory: ios/App
+        run: |
+          xcodebuild -project App.xcodeproj -target NutukSalonuWatch -sdk watchsimulator -configuration Release \
+            CODE_SIGNING_ALLOWED=NO build SYMROOT=$RUNNER_TEMP/b > $RUNNER_TEMP/w.log 2>&1 || { grep -E 'error:' $RUNNER_TEMP/w.log | sort -u | head; tail -20 $RUNNER_TEMP/w.log; exit 1; }
+          find $RUNNER_TEMP/b -maxdepth 3 -name "*.app"
+      - name: Simülatörde aç ve görüntü al
+        run: |
+          APP=$(find $RUNNER_TEMP/b -maxdepth 3 -name "*.app" -path "*watchsimulator*" | head -1)
+          BID=$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$APP/Info.plist"); echo "$APP $BID"
+          RT=$(xcrun simctl list runtimes -j | python3 -c "import json,sys;print([r['identifier'] for r in json.load(sys.stdin)['runtimes'] if 'watchOS' in r['name'] and r['isAvailable']][-1])")
+          DT=$(xcrun simctl list devicetypes -j | python3 -c "
+          import json,sys
+          d=[t['identifier'] for t in json.load(sys.stdin)['devicetypes'] if 'Apple Watch' in t['name']]
+          for k in ('Series-11-46mm','Series-10-46mm','Ultra-3-49mm','Ultra-2-49mm'):
+              m=[x for x in d if x.endswith(k)]
+              if m: print(m[0]); break")
+          echo "$RT $DT"
+          U=$(xcrun simctl create saat "$DT" "$RT"); xcrun simctl boot "$U"; xcrun simctl bootstatus "$U" -b
+          xcrun simctl status_bar "$U" override --time "09:41" || true
+          xcrun simctl install "$U" "$APP"
+          mkdir -p store/appstore/ekran
+          for L in tr en; do
+            xcrun simctl terminate "$U" "$BID" || true
+            xcrun simctl spawn "$U" defaults write "$BID" dil "$L"
+            xcrun simctl launch "$U" "$BID"; sleep 8
+            xcrun simctl io "$U" screenshot "store/appstore/ekran/saat-$L-1-dil.png"
+            xcrun simctl terminate "$U" "$BID"
+            xcrun simctl launch "$U" "$BID" -ekran; sleep 8
+            xcrun simctl io "$U" screenshot "store/appstore/ekran/saat-$L-2-sayac.png"
+          done
+          sips -g pixelWidth -g pixelHeight store/appstore/ekran/saat-*.png
+          W=$(sips -g pixelWidth store/appstore/ekran/saat-tr-2-sayac.png | awk '/pixelWidth/{print $2}')
+          case $W in 416) T=APP_WATCH_SERIES_10;; 422|410) T=APP_WATCH_ULTRA;; 396) T=APP_WATCH_SERIES_7;; 368) T=APP_WATCH_SERIES_4;; *) echo "bilinmeyen boy $W"; exit 1;; esac
+          echo "SAAT_TIPI=$T" >> $GITHUB_ENV
+      - uses: actions/upload-artifact@v4
+        with: { name: saat-ekran, path: store/appstore/ekran/saat-*.png }
+      - name: Anahtar
+        env: { P8: "${{ secrets.ASC_KEY_P8 }}" }
+        run: mkdir -p ~/private_keys && printf '%s' "$P8" > ~/private_keys/AuthKey_${ASC_KEY_ID}.p8
+      - run: pip3 install --quiet --break-system-packages pyjwt cryptography || pip3 install --quiet pyjwt cryptography
+      - name: App Store'a yükle
+        run: python3 araclar/saat_ekran_yukle.py
