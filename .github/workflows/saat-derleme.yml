@@ -26,3 +26,8 @@ jobs:
         run: |
           xcodebuild -project App.xcodeproj -target NutukSalonuWatch -sdk watchsimulator -configuration Debug \
             CODE_SIGNING_ALLOWED=NO build > $RUNNER_TEMP/w.log 2>&1 || { grep -E 'error:' $RUNNER_TEMP/w.log | sort -u | head -20; tail -20 $RUNNER_TEMP/w.log; exit 1; }
+      - name: Telefon uygulaması saatle birlikte (gömme denetimi)
+        working-directory: ios/App
+        run: |
+          xcodebuild -project App.xcodeproj -scheme App -destination 'generic/platform=iOS Simulator' -configuration Debug \
+            CODE_SIGNING_ALLOWED=NO build > $RUNNER_TEMP/a.log 2>&1 || { grep -E 'error:' $RUNNER_TEMP/a.log | sort -u | head -20; tail -20 $RUNNER_TEMP/a.log; exit 1; }
