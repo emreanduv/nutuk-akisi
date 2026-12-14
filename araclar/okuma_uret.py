@@ -149,6 +149,26 @@ def gecmisten_al():
         if not d.get('has_more'):
             break
         sonra = d.get('last_history_item_id')
+    _p = (os.environ.get('GECMIS_PENCERE') or ',').split(',')
+    bas, son = int(_p[0] or 0), int(_p[1] or 0)
+    if not bulunan and bas and son:
+        # Metin geçmişte boş dönüyor: üretim penceresindeki kayıtlar üretim sırasıyla eşleştirilir (önce tr, sonra en).
+        hepsi, sonra = [], None
+        for _ in range(40):
+            d = istek('/history?page_size=1000' + (f'&start_after_history_item_id={sonra}' if sonra else ''))
+            hepsi += d.get('history', [])
+            if not d.get('has_more'): break
+            sonra = d.get('last_history_item_id')
+        P = sorted((h for h in hepsi if bas <= (h.get('date_unix') or 0) <= son), key=lambda h: h['date_unix'])
+        print('pencere içindeki kayıt:', len(P), 'alanlar:', sorted(P[0].keys()) if P else [])
+        sira = list(beklenen.values())  # corpus sırası: tr hepsi, sonra en hepsi
+        metinler = list(beklenen.keys())
+        if len(P) != len(sira):
+            sys.exit(f'pencerede {len(P)} kayıt var, {len(sira)} bekleniyordu; eşleştirme yapılmadı.')
+        for h, k, t in zip(P, sira, metinler):
+            c = (h.get('character_count_change_to') or 0) - (h.get('character_count_change_from') or 0)
+            print(f'  {k[0]}/{k[1]}: beklenen {len(t)} karakter, kayıt {c}')
+            bulunan[k] = h['history_item_id']
     print(f'geçmişte bulunan: {len(bulunan)} / {len(beklenen)}')
     for (dil, i), hid in sorted(bulunan.items()):
         klasor = os.path.join(KOK, 'www/ses' if dil == 'tr' else f'www/ses/{dil}')

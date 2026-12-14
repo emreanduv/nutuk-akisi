@@ -13,6 +13,7 @@ on:
       stabilite: { description: "v4 stability (0-1; yüksek = daha oturaklı)", default: "0.9" }
       etiket: { description: "Ton etiketi (v4 ses etiketi)", default: "[Solemn, measured documentary narration; deep, steady and serious]" }
       gecmisten: { description: "1: üretmeden ElevenLabs geçmişinden indir (kredi harcamaz)", default: "0" }
+      gecmis_pencere: { description: "Geçmişten alırken üretim penceresi: bas,son (unix)", required: false, default: "" }
       deneme_ek: { description: "Deneme kaydı eki (doluysa deneme-ses/ klasörüne yazar, uygulamaya girmez)", required: false, default: "" }
 permissions:
   contents: write
@@ -37,6 +38,7 @@ jobs:
           ETIKET: ${{ inputs.etiket }}
           DENEME_EK: ${{ inputs.deneme_ek }}
           GECMISTEN: ${{ inputs.gecmisten }}
+          GECMIS_PENCERE: ${{ inputs.gecmis_pencere }}
         run: python3 araclar/okuma_uret.py
       - name: main'e işle
         if: always()
