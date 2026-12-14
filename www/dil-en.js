@@ -68,6 +68,7 @@ window.DIL_EN = {
 "Telefonun paylaşım menüsüyle": "With your phone's share menu",
 "Görüş ve öneri": "Feedback",
 "Bize yaz": "Write to us",
+"☾ Gece Ufku'nu bilgisayarına kur": "☾ Get Gece Ufku for your computer",
 "emreanduvart@gmail.com · sürüm ve cihaz bilgisi hazır gelir": "emreanduvart@gmail.com · version and device info included",
 "Verilerin": "Your data",
 "Verilerimi sil": "Delete my data",
