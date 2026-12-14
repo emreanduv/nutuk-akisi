@@ -61,3 +61,4 @@ Vikikaynak'ta olmayan (karşılaştırılamayan) özgün satırlar: Onuncu Yıl 
 - Emre'nin onayıyla PR #1 (Gece Ufku: gece okuma, bayram modu, "Gece Ufku'nu bilgisayarına kur") ve PR #4 (Apple Watch: 29 Ekim sayacı, millî günler, 10 Kasım saygı duruşu, kadran parçası) main'e birleşti.
 - iOS 1.2.6 (derleme 14) TestFlight'ta, dahili grupta (VALID, IN_BETA_TESTING). Android 1.2.6 AAB derlendi.
 - App Store gönderimi Emre'nin telefon + saatte denemesinden sonra; incelemedeki sürüme dokunulmaz.
+- 14 Aralık akşam (Emre: "tastamam teslimat"): PR #5 (denetim düzeltmeleri: bayrak yıldızı Tüzük m.4/G, ortak modül 1.3.0) ve PR #6 (Dinle sekmesi, gece modu okunurluğu) main'de. iOS 1.2.6 TestFlight'ta. Google Play: kapalı test 1.2.5 onaylanmıştı (10 Aralık); kapalı test - Alpha'ya 1.2.6 (9) yüklendi ve Google incelemesine gönderildi (hızlı kontroller + inceleme). App Store gönderimi Emre'nin telefon + saat denemesinden sonra.
