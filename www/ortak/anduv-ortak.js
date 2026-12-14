@@ -177,6 +177,6 @@
     return Math.round((hedef - bugun) / 86400000);
   }
 
-  var api = { acilis: acilis, imza: imza, bayram: bayram, bayramModu: bayramModu, bayramaKalanGun: bayramaKalanGun, saygiDurusu: saygiDurusu, diller: DILLER, surum: "1.2.0" };
+  var api = { acilis: acilis, imza: imza, bayram: bayram, bayramModu: bayramModu, bayramaKalanGun: bayramaKalanGun, saygiDurusu: saygiDurusu, diller: DILLER, surum: "1.3.0" };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else kok.AnduvOrtak = api;
 })(typeof window !== "undefined" ? window : globalThis);
