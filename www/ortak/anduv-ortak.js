@@ -99,7 +99,10 @@
         "05-17": ["kurban-bayrami", "Kurban Bayramı", "Eid al-Adha"],
         "05-18": ["kurban-bayrami", "Kurban Bayramı", "Eid al-Adha"],
         "05-19": ["kurban-bayrami", "Kurban Bayramı", "Eid al-Adha"],
+        "06-06": ["hicri-yilbasi", "Hicri Yılbaşı", "Islamic New Year"],
+        "06-15": ["asure", "Aşure Günü", "Day of Ashura"],
         "08-13": ["mevlid-kandili", "Mevlid Kandili", "Mawlid night"],
+        "11-29": ["uc-aylar", "Üç Ayların Başlangıcı", "Start of the three holy months"],
         "12-02": ["regaib-kandili", "Regaib Kandili", "Raghaib night"],
         "12-24": ["mirac-kandili", "Miraç Kandili", "Isra and Mi'raj night"]
       }
@@ -129,6 +132,9 @@
     if (y.ay === 9 && y.gun === 27) return { anahtar: "kadir-gecesi", ad: { tr: "Kadir Gecesi", en: "Laylat al-Qadr" } };
     // Regaib: Recep ayının ilk cumasından önceki perşembe gecesi
     if (y.ay === 7 && y.gun <= 7 && gunEkle(t, 1).getDay() === 5) return { anahtar: "regaib-kandili", ad: { tr: "Regaib Kandili", en: "Raghaib night" } };
+    if (h.ay === 1 && h.gun === 1) return { anahtar: "hicri-yilbasi", ad: { tr: "Hicri Yılbaşı", en: "Islamic New Year" } };
+    if (h.ay === 1 && h.gun === 10) return { anahtar: "asure", ad: { tr: "Aşure Günü", en: "Day of Ashura" } };
+    if (h.ay === 7 && h.gun === 1) return { anahtar: "uc-aylar", ad: { tr: "Üç Ayların Başlangıcı", en: "Start of the three holy months" } };
     if (h.ay === 9) return { anahtar: "ramazan", tur: "ay", gun: h.gun, ad: { tr: "Ramazan'ın " + h.gun + ". günü", en: "Ramadan, day " + h.gun } };
     return null;
   }
@@ -141,8 +147,11 @@
     t = t || new Date(); secenek = secenek || {};
     var ist = new Date(t.toLocaleString("en-US", { timeZone: "Europe/Istanbul" }));
     var m = MILLI[ikiHane(ist.getMonth() + 1) + "-" + ikiHane(ist.getDate())];
+    var d = secenek.dini ? dini(t) : null;
+    // Aynı gün millî ve dinî gün (ör. 19 Mayıs 2027 = Kurban Bayramı 4. günü): iki ad birlikte, dinî kural (müzik/kampanya yok) geçerli.
+    if (m && d && d.tur !== "ay") return { anahtar: d.anahtar, ad: { tr: m.ad.tr + " · " + d.ad.tr, en: m.ad.en + " · " + d.ad.en }, tur: "dini", milli: m.anahtar };
     if (m) return { anahtar: m.anahtar, ad: m.ad, tur: m.tur || "milli" };
-    if (secenek.dini) { var d = dini(t); if (d) return { anahtar: d.anahtar, ad: d.ad, tur: d.tur || "dini" }; }
+    if (d) return { anahtar: d.anahtar, ad: d.ad, tur: d.tur || "dini" };
     return null;
   }
   /** <html data-bayram="anahtar" data-bayram-tur="milli|dini|anma|ay"> koyar; CSS vurguları anduv-ortak.css'te. */
@@ -168,6 +177,6 @@
     return Math.round((hedef - bugun) / 86400000);
   }
 
-  var api = { acilis: acilis, imza: imza, bayram: bayram, bayramModu: bayramModu, bayramaKalanGun: bayramaKalanGun, saygiDurusu: saygiDurusu, diller: DILLER, surum: "1.2.0" };
+  var api = { acilis: acilis, imza: imza, bayram: bayram, bayramModu: bayramModu, bayramaKalanGun: bayramaKalanGun, saygiDurusu: saygiDurusu, diller: DILLER, surum: "1.3.0" };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else kok.AnduvOrtak = api;
 })(typeof window !== "undefined" ? window : globalThis);

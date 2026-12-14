@@ -18,10 +18,11 @@ enum Renk {
 }
 
 /// Resmî Türk Bayrağı oranları (2893 sayılı Kanun ve Tüzüğü), R = dış çember yarıçapı:
-/// iç çember 0.8R ve 0.25R kaymış; yıldızın çevrel çemberi 0.5R, merkezi 1.2917R uzakta, bir ucu hilale bakar.
+/// iç çember 0.8R ve 0.25R kaymış; yıldızın çevrel çemberi 0.5R, bir ucu hilale bakar; iç çemberin ekseni direk tarafında
+/// kestiği noktadan bu uca G/3 (Tüzük m.4/G) → yıldız merkezi 1.2833R uzakta.
 enum AyYildizOran {
-    static let icYaricap = 0.8, icKayma = 0.25, yildizKayma = 1.2917, yildizYaricap = 0.5
-    static let genislik = 2.7917, ortaKayma = 0.3958
+    static let icYaricap = 0.8, icKayma = 0.25, yildizKayma = 1.28333, yildizYaricap = 0.5
+    static let genislik = 2.78333, ortaKayma = 0.391667
 }
 
 struct Hilal: Shape {
