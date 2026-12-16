@@ -1,4 +1,13 @@
-# Nutuk Akışı 🇹🇷
+# Nutuk Salonu
+
+<!-- mr-anduv:bas -->
+> **Nutuk'un tamamı, altında bugünün Türkçesiyle. iOS, Android ve Meta Quest.**
+>
+> [App Store](https://apps.apple.com/tr/app/id6828892980) · [Gizlilik](https://emreanduv.github.io/nutuk-salonu/gizlilik.html) · [Bütün oyunlarımız](https://emreanduv.github.io/)
+>
+> Tamamen ücretsiz, reklamsız. *Bir Mr. Anduv! yapımıdır.*
+<!-- mr-anduv:son -->
+
 
 Fırsat, Borsa, Futbol ve Sümer Akışı'nın kardeşi: **Nutuk**, **Gençliğe Hitabe**, söylevler, telgraflar ve emirler için **FM2010 menajer modu** yayın ekranı ve telefon uyumlu uygulama.
 Metinler "gelen kutusuna" mesaj olarak düşer. Her metin açıldığında önce **"GAZİ KÜRSÜDE"**, **"TELGRAF GELDİ!"** ya da **"EMİR!"** alarmı çıkar.
