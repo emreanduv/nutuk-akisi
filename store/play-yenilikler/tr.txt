@@ -1,0 +1,3 @@
+- Kendi sesinle dinle: başka bir uygulamadan ses çalarken uygulama onu durdurmaz.
+- Sesli okuma başlayınca öncelik ona geçer, bitince öbür ses kaldığı yerden sürer.
+- Küçük düzeltmeler ve iyileştirmeler.

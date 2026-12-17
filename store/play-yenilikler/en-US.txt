@@ -1,0 +1,3 @@
+- Works alongside your own audio: the app no longer stops sound playing from another app.
+- When a narration starts it takes priority; the other audio resumes afterwards.
+- Small fixes and improvements.
