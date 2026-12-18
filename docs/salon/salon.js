@@ -97,14 +97,17 @@ function duvarDokusu(){
   return c;
 }
 function bayrak(dikey){
-  // Türk bayrağı oranları (G = yükseklik): ay dış daire merkezi 0.53125G r 0.25G, iç daire 0.59375G r 0.2G, yıldız merkezi 0.8542G r 0.125G
+  // Türk bayrağı, 2893 sayılı Kanun eki cetvel (G = en, uçkurluksuz): boy 1,5G; dış daire merkezi gönderden ½G, çapı ½G;
+  // iç daire merkezi 1/16 G ileride, çapı 0,4G; iç dairenin gönder yanı kenarından yıldız çevrel dairesine ⅓G; yıldız çevrel dairesi ¼G, bir ucu göndere bakar.
+  // Sağlama: yıldızın gönder yanı ucu hilal uçlarını birleştiren çizgiyi 0,0154G geçer. (Kervan Yolu turkBayragi() ile aynı; 18 Ara 2026)
   const G = 512, L = 768, [c, x] = tuval(dikey ? G : L, dikey ? L : G);
   x.save(); if(dikey){ x.translate(G, 0); x.rotate(Math.PI / 2); }
   x.fillStyle = '#e30a17'; x.fillRect(0, 0, L, G);
-  x.fillStyle = '#fff'; x.beginPath(); x.arc(0.53125 * G, G / 2, 0.25 * G, 0, Math.PI * 2); x.fill();
-  x.fillStyle = '#e30a17'; x.beginPath(); x.arc(0.59375 * G, G / 2, 0.2 * G, 0, Math.PI * 2); x.fill();
-  const cx = 0.8542 * G, cy = G / 2, R = 0.125 * G; x.fillStyle = '#fff'; x.beginPath();
-  for(let i = 0; i < 10; i++){ const r = i % 2 ? R * 0.382 : R, a = Math.PI + i * Math.PI / 5; x.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r); }
+  const ox = G / 2, ix = ox + G / 16, cy = G / 2;
+  x.fillStyle = '#fff'; x.beginPath(); x.arc(ox, cy, G / 4, 0, Math.PI * 2); x.fill();
+  x.fillStyle = '#e30a17'; x.beginPath(); x.arc(ix, cy, 0.2 * G, 0, Math.PI * 2); x.fill();
+  const R = G / 8, cx = ix - 0.2 * G + G / 3 + R, ri = R * Math.sin(Math.PI / 10) / Math.sin(Math.PI * 0.7); x.fillStyle = '#fff'; x.beginPath();
+  for(let i = 0; i < 10; i++){ const r = i % 2 ? ri : R, a = Math.PI + i * Math.PI / 5; x.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r); }
   x.closePath(); x.fill(); x.restore();
   return c;
 }
