@@ -1,3 +1,3 @@
+- The Turkish flag in the Hall now matches the exact proportions of the Turkish Flag Law.
 - Works alongside your own audio: the app no longer stops sound playing from another app.
-- When a narration starts it takes priority; the other audio resumes afterwards.
 - Small fixes and improvements.
