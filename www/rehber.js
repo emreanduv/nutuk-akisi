@@ -5,7 +5,7 @@
 // Hiçbir veri toplanmaz: puan ve paylaşım telefonun/mağazanın kendi ekranlarıyla yapılır. Bir Mr. Anduv! yapımıdır.
 (function(){
   if(NA.qs.get('yayin') === '1') return;
-  const SURUM = '1.2.9';
+  const SURUM = '1.2.10';
   const $ = (s) => document.querySelector(s), esc = NA.esc;
   const Prefs = NA.plugin('Preferences'), ShareP = NA.plugin('Share'), Notif = NA.plugin('LocalNotifications');
   const platform = () => { try { const p = window.Capacitor && window.Capacitor.getPlatform && window.Capacitor.getPlatform(); if(p && p !== 'web') return p; } catch(e){} return 'web'; };
@@ -123,6 +123,8 @@
     el.innerHTML = `
       <div class="ay-grup"><h4>Dil · Language</h4>
         <button class="ay-sat" data-rh="dil"><i>🌐</i><span><b>${window.DIL ? DIL.ad() : 'Türkçe'}</b><small>Türkçe · English</small></span></button></div>
+      <div class="ay-grup"><h4>Ses</h4>
+        <button class="ay-sat" data-rh="konusma"><i>🔊</i><span><b>Sesli okuma: ${!window.SesAyar || SesAyar.konusma() ? 'Açık' : 'Kapalı'}</b><small>Akışta metinler sesli okunur; kapalıyken yalnız yazı (Dinle sekmesi yine çalar)</small></span></button></div>
       <div class="ay-grup"><h4>Rehber</h4>
         <button class="ay-sat" data-rh="nasil"><i>❓</i><span><b>Nasıl kullanılır</b><small>Bütün ipuçları, görmediklerin vurgulu</small></span></button>
         <button class="ay-sat" data-rh="bastan"><i>↺</i><span><b>Rehberi baştan göster</b><small>İpucu kartları sekmeleri ilk açışındaki gibi yeniden çıkar</small></span></button></div>
@@ -147,6 +149,7 @@
     if(a === 'tamam'){ const k = kartEl && kartEl.dataset.ekran; if(k){ D.gor[k] = 1; yaz(ANAHTAR, D); } kartKapat(); setTimeout(sonraki, 400); }
     else if(a === 'rhkapat'){ const k = kartEl && kartEl.dataset.ekran; if(k) D.gor[k] = 1; D.kapali = true; yaz(ANAHTAR, D); bekleyen = []; kartKapat(); }
     else if(a === 'dil'){ if(window.DIL) DIL.degistir(); }
+    else if(a === 'konusma'){ if(window.SesAyar){ SesAyar.ayarla('konusma', !SesAyar.konusma()); ayarlar(); } }   // G150: Ayarlar › Sesli okuma aç/kapa
     else if(a === 'nasil') nasil();
     else if(a === 'bastan'){ D = { gor:{}, kapali:false }; yaz(ANAHTAR, D); bekleyen = []; kartKapat(); const d = $('#sheet'); if(d.open) d.close(); toast('↺ Rehber baştan başladı'); const on = document.querySelector('#tabs button.on'); setTimeout(() => ipucu(on ? on.dataset.tab : 'metin'), 300); }
     else if(a === 'oner') paylas();
