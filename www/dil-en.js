@@ -433,6 +433,8 @@ window.DIL_EN = {
 "Ses": "Sound",
 "Sesli okuma: Açık": "Audio reading: On",
 "Sesli okuma: Kapalı": "Audio reading: Off",
+"Görüntü": "Display",
+"Otomatik cihaza göre seçer; Düşük pil ve ısı için hafif çizer": "Auto picks for your device; Low draws lighter for battery and heat",
 "Akışta metinler sesli okunur; kapalıyken yalnız yazı (Dinle sekmesi yine çalar)": "Texts in the feed are read aloud; when off, text only (the Listen tab still plays)",
 "🎧 o bölümün okumasını başlatır, ❚❚ durdurur. Başka bölüme geçince okuma da o bölüme geçer. Seslendiren bir anlatıcıdır, Atatürk'ün sesi değildir.": "🎧 starts the reading of that chapter, ❚❚ stops it. When you move to another chapter, the reading moves with you. It is read by a narrator, not Atatürk's own voice.",
 "Perdenin altındaki 🎧 düğmesine nişan alıp tetikle: o bölümün okuması başlar, bir daha tetiklersen durur. Seslendiren bir anlatıcıdır, Atatürk'ün sesi değildir.": "Aim at the 🎧 button under the screen and pull the trigger: the reading of that chapter starts; pull again to stop. It is read by a narrator, not Atatürk's own voice.",

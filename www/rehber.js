@@ -109,6 +109,7 @@
   // ── verilerimi sil: kaydedilenler, okuma yeri, bildirim, rehber; bu cihazdan ──
   async function verileriSil(){
     try { for(const k of Object.keys(localStorage)) if(/^(na_|nr\.|ns\.)/.test(k)) localStorage.removeItem(k); } catch(e){}
+    try { window.GrafikAyar && GrafikAyar.ayarla('oto'); } catch(e){}
     try { sessionStorage.clear(); } catch(e){}
     if(Prefs){ for(const key of ['na_saved', 'na_tam', 'na_bildirim']) { try { await Prefs.remove({ key }); } catch(e){} } }
     if(Notif){ try { const p = await Notif.getPending(); if(p && p.notifications && p.notifications.length) await Notif.cancel({ notifications:p.notifications.map(n => ({ id:n.id })) }); } catch(e){} }
@@ -125,6 +126,8 @@
         <button class="ay-sat" data-rh="dil"><i>🌐</i><span><b>${window.DIL ? DIL.ad() : 'Türkçe'}</b><small>Türkçe · English</small></span></button></div>
       <div class="ay-grup"><h4>Ses</h4>
         <button class="ay-sat" data-rh="konusma"><i>🔊</i><span><b>Sesli okuma: ${!window.SesAyar || SesAyar.konusma() ? 'Açık' : 'Kapalı'}</b><small>Akışta metinler sesli okunur; kapalıyken yalnız yazı (Dinle sekmesi yine çalar)</small></span></button></div>
+      ${window.GrafikAyar ? `<div class="ay-grup"><h4>Görüntü</h4>
+        <button class="ay-sat" data-rh="grafik"><i>🖼</i><span><b>${GrafikAyar.etiket()}</b><small>Otomatik cihaza göre seçer; Düşük pil ve ısı için hafif çizer</small></span></button></div>` : ''}
       <div class="ay-grup"><h4>Rehber</h4>
         <button class="ay-sat" data-rh="nasil"><i>❓</i><span><b>Nasıl kullanılır</b><small>Bütün ipuçları, görmediklerin vurgulu</small></span></button>
         <button class="ay-sat" data-rh="bastan"><i>↺</i><span><b>Rehberi baştan göster</b><small>İpucu kartları sekmeleri ilk açışındaki gibi yeniden çıkar</small></span></button></div>
@@ -149,6 +152,7 @@
     if(a === 'tamam'){ const k = kartEl && kartEl.dataset.ekran; if(k){ D.gor[k] = 1; yaz(ANAHTAR, D); } kartKapat(); setTimeout(sonraki, 400); }
     else if(a === 'rhkapat'){ const k = kartEl && kartEl.dataset.ekran; if(k) D.gor[k] = 1; D.kapali = true; yaz(ANAHTAR, D); bekleyen = []; kartKapat(); }
     else if(a === 'dil'){ if(window.DIL) DIL.degistir(); }
+    else if(a === 'grafik'){ if(window.GrafikAyar){ GrafikAyar.dongu(); ayarlar(); } }   // G152: Otomatik / Düşük / Orta / Yüksek
     else if(a === 'konusma'){ if(window.SesAyar){ SesAyar.ayarla('konusma', !SesAyar.konusma()); ayarlar(); } }   // G150: Ayarlar › Sesli okuma aç/kapa
     else if(a === 'nasil') nasil();
     else if(a === 'bastan'){ D = { gor:{}, kapali:false }; yaz(ANAHTAR, D); bekleyen = []; kartKapat(); const d = $('#sheet'); if(d.open) d.close(); toast('↺ Rehber baştan başladı'); const on = document.querySelector('#tabs button.on'); setTimeout(() => ipucu(on ? on.dataset.tab : 'metin'), 300); }
