@@ -56,3 +56,9 @@ Vikikaynak'ta olmayan (karşılaştırılamayan) özgün satırlar: Onuncu Yıl 
 - App Store: 1.2.5 (derleme 12) sürümü açıldı, derleme bağlandı, 32 yeni ekran görüntüsü yüklendi (PREPARE_FOR_SUBMISSION). İncelemeye gönderim Emre'nin onayıyla: `asc-guncelle.yml`.
 
 - 10 Aralık 20:45 (Emre'nin onayıyla): App Store 1.2.5 (12) incelemeye gönderildi → WAITING_FOR_REVIEW. Google Play: 16 değişiklik (kapalı test 1.2.5 + mağaza girişi + beyanlar) incelemede.
+
+## 14 Aralık 2026 · Gece Ufku ve Apple Watch (1.2.6)
+- Emre'nin onayıyla PR #1 (Gece Ufku: gece okuma, bayram modu, "Gece Ufku'nu bilgisayarına kur") ve PR #4 (Apple Watch: 29 Ekim sayacı, millî günler, 10 Kasım saygı duruşu, kadran parçası) main'e birleşti.
+- iOS 1.2.6 (derleme 14) TestFlight'ta, dahili grupta (VALID, IN_BETA_TESTING). Android 1.2.6 AAB derlendi.
+- App Store gönderimi Emre'nin telefon + saatte denemesinden sonra; incelemedeki sürüme dokunulmaz.
+- 14 Aralık akşam (Emre: "tastamam teslimat"): PR #5 (denetim düzeltmeleri: bayrak yıldızı Tüzük m.4/G, ortak modül 1.3.0) ve PR #6 (Dinle sekmesi, gece modu okunurluğu) main'de. iOS 1.2.6 TestFlight'ta. Google Play: kapalı test 1.2.5 onaylanmıştı (10 Aralık); kapalı test - Alpha'ya 1.2.6 (9) yüklendi ve Google incelemesine gönderildi (hızlı kontroller + inceleme). App Store gönderimi Emre'nin telefon + saat denemesinden sonra.

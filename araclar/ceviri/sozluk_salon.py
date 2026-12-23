@@ -63,3 +63,12 @@ D2 = {
 '{0} · anlatım':'{0} · narration','{0} – Görüş ve öneri ({1}, {2})':'{0} – Feedback ({1}, {2})','{0}. BÖLÜM':'CHAPTER {0}','▶︎ Kaldığın yerden: {0}. bölüm · {1}':'▶︎ Where you left off: chapter {0} · {1}',
 'Merhaba, {0} ile ilgili görüşüm:\n\n\n— {1} · {2}{3}':'Hello, my feedback on {0}:\n\n\n— {1} · {2}{3}','Verilerimi sil: {0} Hiçbir veri toplanmaz. Gizlilik: emreanduv.github.io · emreanduvart@gmail.com':'Delete my data: {0} No data is collected. Privacy: emreanduv.github.io · emreanduvart@gmail.com',
 }
+
+# 14 Aralık 2026: salonda sesli okuma
+D2.update({
+"🎧 Sesli okuma": "🎧 Audio reading",
+"Sesli okuma": "Audio reading",
+"🎧 o bölümün okumasını başlatır, ❚❚ durdurur. Başka bölüme geçince okuma da o bölüme geçer. Seslendiren bir anlatıcıdır, Atatürk'ün sesi değildir.": "🎧 starts the reading of that chapter, ❚❚ stops it. When you move to another chapter, the reading moves with you. It is read by a narrator, not Atatürk's own voice.",
+"Perdenin altındaki 🎧 düğmesine nişan alıp tetikle: o bölümün okuması başlar, bir daha tetiklersen durur. Seslendiren bir anlatıcıdır, Atatürk'ün sesi değildir.": "Aim at the 🎧 button under the screen and pull the trigger: the reading of that chapter starts; pull again to stop. It is read by a narrator, not Atatürk's own voice.",
+"Tetik sonraki satıra geçer, kavrama geri alır. Perdenin altındaki ◀︎ ⏵︎ ▶︎ düğmelerine nişan alıp da tetikleyebilirsin; ⏵︎ satırları kendiliğinden akıtır, 🎧 bölümü sesli okur.": "The trigger goes to the next line, the grip goes back. You can also aim at the ◀︎ ⏵︎ ▶︎ buttons under the screen; ⏵︎ makes the lines flow by themselves, 🎧 reads the chapter aloud."
+})

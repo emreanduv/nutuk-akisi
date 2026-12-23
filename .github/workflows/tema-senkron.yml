@@ -1,0 +1,44 @@
+# Mr. Anduv! 1923 tema senkronu — oyun/uygulama reposuna `.github/workflows/tema-senkron.yml` olarak kopyalanır.
+# Her pazartesi (ve elle) emreanduv/turkiye-yuzyil'den ortak modülü ve renk belirteçlerini çeker;
+# bir şey değiştiyse "tema-senkron" dalında PR açar. main'e doğrudan yazmaz (yayın güvenliği kuralı).
+# Repo ayarı gerekir: Settings › Actions › General › "Allow GitHub Actions to create and approve pull requests".
+name: Tema senkronu (Mr. Anduv! 1923)
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+env:
+  KAYNAK: https://raw.githubusercontent.com/emreanduv/turkiye-yuzyil/main/mr-anduv-1923
+  HEDEF: www/ortak   # web kökü farklıysa değiştir
+
+jobs:
+  senkron:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ortak dosyaları indir
+        run: |
+          mkdir -p "$HEDEF"
+          for f in ortak/anduv-ortak.js ortak/anduv-ortak.css belirtecler/mr-anduv-1923.css belirtecler/mr-anduv-1923.js; do
+            curl -fsSL "$KAYNAK/$f" -o "$HEDEF/$(basename "$f")"
+          done
+      - name: Değişiklik varsa PR aç
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet && [ -z "$(git status --porcelain)" ]; then echo "Tema güncel."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B tema-senkron
+          git add "$HEDEF"
+          git commit -m "Tema senkronu: Mr. Anduv! 1923 ortak modül ve belirteçler"
+          git push -f origin tema-senkron
+          gh pr view tema-senkron >/dev/null 2>&1 || gh pr create --head tema-senkron --base main \
+            --title "Tema senkronu (Mr. Anduv! 1923)" \
+            --body "turkiye-yuzyil reposundaki ortak modül ve renk belirteçleri güncellendi. Test edip birleştir."

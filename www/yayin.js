@@ -508,7 +508,7 @@
     const secs = x ? msgSecs(x) + d : 10;
     fill(secs); clearTimeout(ixTimer); ixTimer = setTimeout(next, secs * 1000);
     const f = x && sesName(x);
-    if(f && NA.ses(f)){
+    if(f && NA.ses(f) && !(window.SesAyar && !SesAyar.konusma())){   // G150: Ayarlar › Sesli okuma kapalıysa yalnız yazı
       audio = new Audio((window.DIL?.kod === 'en' ? 'ses/en/' : 'ses/') + encodeURIComponent(f));
       root.appendChild(audio);
       $m('#mSes').hidden = false;

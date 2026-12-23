@@ -1,0 +1,5 @@
+Müzik açıkken yaşanan takılma giderildi, oyun yeniden akıcı.
+
+- Salondaki Türk bayrağı 2893 sayılı Bayrak Kanunu'nun ölçülerine birebir uyuyor.
+- Kendi sesinle dinle: başka bir uygulamadan ses çalarken uygulama onu durdurmaz.
+- Küçük düzeltmeler ve iyileştirmeler.

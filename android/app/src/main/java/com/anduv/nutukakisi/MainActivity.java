@@ -10,6 +10,7 @@ public class MainActivity extends BridgeActivity {
         getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
     }
     // SES KORUYUCU (Mr. Anduv! standardı, 22 Kas 2026): uygulamaya dönünce web sesini uyandır
+    // G140 v5.1: dış müzik bitince oyun müziği geri gelsin
     @Override
     public void onResume() {
         super.onResume();

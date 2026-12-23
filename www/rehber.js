@@ -5,7 +5,7 @@
 // Hiçbir veri toplanmaz: puan ve paylaşım telefonun/mağazanın kendi ekranlarıyla yapılır. Bir Mr. Anduv! yapımıdır.
 (function(){
   if(NA.qs.get('yayin') === '1') return;
-  const SURUM = '1.2.2';
+  const SURUM = '1.2.12';
   const $ = (s) => document.querySelector(s), esc = NA.esc;
   const Prefs = NA.plugin('Preferences'), ShareP = NA.plugin('Share'), Notif = NA.plugin('LocalNotifications');
   const platform = () => { try { const p = window.Capacitor && window.Capacitor.getPlatform && window.Capacitor.getPlatform(); if(p && p !== 'web') return p; } catch(e){} return 'web'; };
@@ -56,6 +56,7 @@
         <p><b>Başlamak için:</b> 📜 Metinler'de günün metnine dokun ya da ara. Nutuk'u baştan okumak için 📖 Tam Metin. Her gün bir bölüm için ✨ Keşfet'teki Nutuk Dizisi.</p>
         <div class="rh-liste">${liste}</div>
         <div class="sh-actions"><button data-rh="bastan">↺ Rehberi baştan göster</button><button data-rh="oner">📣 Arkadaşına öner</button><button data-rh="yaz">✉️ Bize yaz</button></div>
+        <p style="text-align:center;margin:10px 0 0"><a href="https://emreanduv.github.io/turkiye-yuzyil/" target="_blank" rel="noopener">☾ Gece Ufku'nu bilgisayarına kur</a></p>
         <p class="made">Bir Mr. Anduv! yapımıdır.</p>
       </div>`;
     const d = $('#sheet'); if(!d.open) d.showModal(); d.scrollTop = 0;
@@ -108,6 +109,7 @@
   // ── verilerimi sil: kaydedilenler, okuma yeri, bildirim, rehber; bu cihazdan ──
   async function verileriSil(){
     try { for(const k of Object.keys(localStorage)) if(/^(na_|nr\.|ns\.)/.test(k)) localStorage.removeItem(k); } catch(e){}
+    try { window.GrafikAyar && GrafikAyar.ayarla('oto'); } catch(e){}
     try { sessionStorage.clear(); } catch(e){}
     if(Prefs){ for(const key of ['na_saved', 'na_tam', 'na_bildirim']) { try { await Prefs.remove({ key }); } catch(e){} } }
     if(Notif){ try { const p = await Notif.getPending(); if(p && p.notifications && p.notifications.length) await Notif.cancel({ notifications:p.notifications.map(n => ({ id:n.id })) }); } catch(e){} }
@@ -122,6 +124,10 @@
     el.innerHTML = `
       <div class="ay-grup"><h4>Dil · Language</h4>
         <button class="ay-sat" data-rh="dil"><i>🌐</i><span><b>${window.DIL ? DIL.ad() : 'Türkçe'}</b><small>Türkçe · English</small></span></button></div>
+      <div class="ay-grup"><h4>Ses</h4>
+        <button class="ay-sat" data-rh="konusma"><i>🔊</i><span><b>Sesli okuma: ${!window.SesAyar || SesAyar.konusma() ? 'Açık' : 'Kapalı'}</b><small>Akışta metinler sesli okunur; kapalıyken yalnız yazı (Dinle sekmesi yine çalar)</small></span></button></div>
+      ${window.GrafikAyar ? `<div class="ay-grup"><h4>Görüntü</h4>
+        <button class="ay-sat" data-rh="grafik"><i>🖼</i><span><b>${GrafikAyar.etiket()}</b><small>Otomatik cihaza göre seçer; Düşük pil ve ısı için hafif çizer</small></span></button></div>` : ''}
       <div class="ay-grup"><h4>Rehber</h4>
         <button class="ay-sat" data-rh="nasil"><i>❓</i><span><b>Nasıl kullanılır</b><small>Bütün ipuçları, görmediklerin vurgulu</small></span></button>
         <button class="ay-sat" data-rh="bastan"><i>↺</i><span><b>Rehberi baştan göster</b><small>İpucu kartları sekmeleri ilk açışındaki gibi yeniden çıkar</small></span></button></div>
@@ -146,6 +152,8 @@
     if(a === 'tamam'){ const k = kartEl && kartEl.dataset.ekran; if(k){ D.gor[k] = 1; yaz(ANAHTAR, D); } kartKapat(); setTimeout(sonraki, 400); }
     else if(a === 'rhkapat'){ const k = kartEl && kartEl.dataset.ekran; if(k) D.gor[k] = 1; D.kapali = true; yaz(ANAHTAR, D); bekleyen = []; kartKapat(); }
     else if(a === 'dil'){ if(window.DIL) DIL.degistir(); }
+    else if(a === 'grafik'){ if(window.GrafikAyar){ GrafikAyar.dongu(); ayarlar(); } }   // G152: Otomatik / Düşük / Orta / Yüksek
+    else if(a === 'konusma'){ if(window.SesAyar){ SesAyar.ayarla('konusma', !SesAyar.konusma()); ayarlar(); } }   // G150: Ayarlar › Sesli okuma aç/kapa
     else if(a === 'nasil') nasil();
     else if(a === 'bastan'){ D = { gor:{}, kapali:false }; yaz(ANAHTAR, D); bekleyen = []; kartKapat(); const d = $('#sheet'); if(d.open) d.close(); toast('↺ Rehber baştan başladı'); const on = document.querySelector('#tabs button.on'); setTimeout(() => ipucu(on ? on.dataset.tab : 'metin'), 300); }
     else if(a === 'oner') paylas();

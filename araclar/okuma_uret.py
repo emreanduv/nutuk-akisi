@@ -116,6 +116,15 @@ def liste_yaz():
     for d in ('tr', 'en'):
         k = os.path.join(KOK, 'www/ses' if d == 'tr' else f'www/ses/{d}')
         liste[d] = sorted(f[:-4] for f in os.listdir(k) if f.endswith('.mp3')) if os.path.isdir(k) else []
+    liste['sure'] = {}
+    for d in ('tr', 'en'):
+        k = os.path.join(KOK, 'www/ses' if d == 'tr' else f'www/ses/{d}')
+        liste['sure'][d] = {}
+        for i in liste[d]:
+            try:
+                liste['sure'][d][i] = round(float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', os.path.join(k, i + '.mp3')])), 1)
+            except Exception:
+                pass
     json.dump(liste, open(os.path.join(KOK, 'www/ses/liste.json'), 'w'), ensure_ascii=False)
 
 

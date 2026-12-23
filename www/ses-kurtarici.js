@@ -1,5 +1,13 @@
 /*
- * ses-kurtarici.js — Mr. Anduv! oyun ve uygulamaları için ortak ses koruyucu (v3, 22 Kasım 2026)
+ * ses-kurtarici.js — Mr. Anduv! oyun ve uygulamaları için ortak ses koruyucu (v8, 22 Aralık 2026)
+ *
+ * v8 = v3 davranışı (G156). v4–v7 (16–21 Aralık: dış müzik sezme, ses oturumu türü değiştirme, zombi motor
+ * kurma) Malazgirt'te müzik açıkken oyunu iPhone'da saniyede 58 kareden 20'ye düşürdü; v3'e dönülünce
+ * (Malazgirt 2.5.10) oyun yeniden akıcı oldu. Eski API'ler (disMuzik, disMuzikAyar, sesKurtarDisSes, tani)
+ * oyunlar kırılmasın diye durur ama hiçbir şey yapmaz. Spotify dinleyen oyuncu Ayarlar › Müzik: Kapalı der;
+ * iOS oturumu zaten başka uygulamalarla karışır (mixWithOthers), Spotify durmaz.
+ * Bu dosyaya oyun sırasında çalışan yeni bir ses mantığı eklenmeden önce iPhone'da müzik açıkken ağır
+ * bölümde kare hızı ölçülür (evren kitabı / Gelişim Defteri G156).
  *
  * Sorun: Başka uygulamaya/bildirime/kilit ekranına geçip dönünce telefon, sayfanın
  * ses motorunu (AudioContext) "suspended" ya da iOS'ta "interrupted" bırakıyor;
@@ -141,8 +149,14 @@
   W.SesKurtarici = {
     yenidenKur: function (fn) { if (typeof fn === 'function') rebuildFns.push(fn); },
     uyandir: later,
-    durum: function () { return allContexts().map(function (c) { return c.state; }); }
+    durum: function () { return allContexts().map(function (c) { return c.state; }); },
+    // v8: eski API'ler etkisiz (G140 geri alındı, G156)
+    disMuzik: function () { return false; },
+    disMuzikAyar: function () { return 'el'; },
+    zombi: function () { return false; },
+    tani: function () { return { durum: allContexts().map(function (c) { return c.state; }) }; }
   };
+  W.sesKurtarDisSes = function () {};
   // iOS AppDelegate ve Android MainActivity dönüşte bunu çağırır
   W.sesKurtar = later;
   W.sesKurtarDurum = W.SesKurtarici.durum;
