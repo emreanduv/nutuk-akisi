@@ -47,6 +47,10 @@
         <div class="m-th"><span></span><span>Metin</span><span>Tür</span><span>Yer</span><span>Tarih</span></div>
         <div class="m-rows" id="mRows"></div>
       </div>
+      <div id="mSes" hidden style="position:absolute;top:262px;left:44px;z-index:31;background:var(--paper);padding:4px 10px;font-size:21px">
+        <button style="font:inherit;cursor:pointer">⏹︎ Durdur</button>
+        Seslendiren: anlatıcı. Atatürk'ün kendi sesi değildir.
+      </div>
       <div class="m-msg" id="mMsg"></div>
       <div class="m-ix" id="mIx" hidden></div>
     </div>
@@ -484,7 +488,18 @@
   }
   // Sesli okuma: www/ses/<metin-kimliği>.mp3 varsa çalar; süre sesin uzunluğuna göre uzar.
   let audio = null;
-  function stopAudio(){ if(audio){ try { audio.pause(); } catch(e){} audio = null; } }
+  function stopAudio(){
+    if(!audio) return;
+    audio.onended = audio.onerror = null;
+    audio.pause();
+    audio.removeAttribute('src');
+    audio.load();
+    audio.remove();
+    audio = null;
+    $m('#mSes').hidden = true;
+    $m('#mMsg').style.top = '';
+  }
+  $m('#mSes button').onclick = stopAudio;
   function play(fromScene){
     stopAudio();
     const x = list[idx];
@@ -494,13 +509,18 @@
     fill(secs); clearTimeout(ixTimer); ixTimer = setTimeout(next, secs * 1000);
     const f = x && sesName(x);
     if(f && NA.ses(f) && !(window.SesAyar && !SesAyar.konusma())){   // G150: Ayarlar › Sesli okuma kapalıysa yalnız yazı
-      audio = new Audio('ses/' + encodeURIComponent(f));
+      audio = new Audio((window.DIL?.kod === 'en' ? 'ses/en/' : 'ses/') + encodeURIComponent(f));
+      root.appendChild(audio);
+      $m('#mSes').hidden = false;
+      $m('#mMsg').style.top = '310px';
       const a = audio, t0 = Date.now();
       a.addEventListener('loadedmetadata', () => {
         const need = d + 1.2 + a.duration + 3, left = need - (Date.now() - t0) / 1000;
         if(a === audio && need > secs){ clearTimeout(ixTimer); ixTimer = setTimeout(next, left * 1000); fill(left); }
       });
-      setTimeout(() => { if(a === audio) a.play().catch(() => {}); }, (d + 1.2) * 1000);
+      const bitir = () => { if(a === audio) stopAudio(); };
+      a.onended = a.onerror = bitir;
+      setTimeout(() => { if(a === audio) a.play().catch(bitir); }, (d + 1.2) * 1000);
     }
   }
   function next(){

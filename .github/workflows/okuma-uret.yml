@@ -1,14 +1,12 @@
 name: Sesli okuma üret (ElevenLabs, yapımcının kendi sesi)
-# 27 metni Emre'nin kendi ElevenLabs ses klonuyla okur; www/ses/<id>.mp3 (TR) ve www/ses/en/<id>.mp3 (EN) olarak main'e işler.
-# Anahtar: secrets.ELEVENLABS_API_KEY (yalnız metinden sese + sesleri okuma izinli, kredi sınırlı).
+# Sesler yalnız inceleme dalına yazılır. Anlatıcı kimlikleri GitHub Secrets üzerinden seçilir.
+# Geçmişten geri alma ayrıca History: Read izni gerektirir.
 on:
   workflow_dispatch:
     inputs:
       diller: { description: "Diller (virgülle)", default: "tr,en" }
       idler: { description: "Yalnız bu metinler (boş: hepsi)", required: false, default: "" }
       model: { description: "Model kimliği (boş: en yeni v4)", required: false, default: "" }
-      voice_tr: { description: "Türkçe ses kimliği (boş: kendiliğinden)", required: false, default: "" }
-      voice_en: { description: "İngilizce ses kimliği (boş: kendiliğinden)", required: false, default: "" }
       zorla: { description: "Var olanları yeniden üret (1/0)", default: "0" }
       stabilite: { description: "v4 stability (0-1; yüksek = daha oturaklı)", default: "0.9" }
       etiket: { description: "Ton etiketi (v4 ses etiketi)", default: "[Solemn, measured documentary narration; deep, steady and serious]" }
@@ -20,6 +18,7 @@ permissions:
 concurrency: { group: okuma-uret, cancel-in-progress: false }
 jobs:
   uret:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -31,8 +30,8 @@ jobs:
           DILLER: ${{ inputs.diller }}
           IDLER: ${{ inputs.idler }}
           MODEL: ${{ inputs.model }}
-          VOICE_TR: ${{ inputs.voice_tr }}
-          VOICE_EN: ${{ inputs.voice_en }}
+          VOICE_TR: ${{ secrets.VOICE_TR }}
+          VOICE_EN: ${{ secrets.VOICE_EN }}
           ZORLA: ${{ inputs.zorla }}
           STABILITE: ${{ inputs.stabilite }}
           ETIKET: ${{ inputs.etiket }}
@@ -40,11 +39,17 @@ jobs:
           GECMISTEN: ${{ inputs.gecmisten }}
           GECMIS_PENCERE: ${{ inputs.gecmis_pencere }}
         run: python3 araclar/okuma_uret.py
-      - name: main'e işle
-        if: always()
+      - name: İnceleme dalına işle
         run: |
-          git config user.name "github-actions" && git config user.email "actions@github.com"
-          git add -A www/ses okuma-rapor.json; [ -d deneme-ses ] && git add -A deneme-ses
-          git diff --cached --quiet && { echo "değişiklik yok"; exit 0; }
-          git commit -qm "Sesli okuma: ElevenLabs ile üretilen kayıtlar (yapımcının kendi sesi)"
-          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+          set -euo pipefail
+          dal="chatgpt/okuma-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git switch -c "$dal"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A www/ses
+          if [ -f okuma-rapor.json ]; then git add okuma-rapor.json; fi
+          if [ -d deneme-ses ]; then git add -A deneme-ses; fi
+          if git diff --cached --quiet; then echo "değişiklik yok"; exit 0; fi
+          git commit -qm "Sesli okuma kayıtlarını incelemeye hazırla"
+          git push origin "HEAD:refs/heads/$dal"
+          echo "İnceleme için PR açılacak dal: $dal" >> "$GITHUB_STEP_SUMMARY"
