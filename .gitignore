@@ -14,3 +14,4 @@ data/ayarlar.yerel.json
 __pycache__/
 .DS_Store
 www/salon/
+store/tanitim/cikti/

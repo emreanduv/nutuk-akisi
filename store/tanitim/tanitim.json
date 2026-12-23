@@ -1,0 +1,183 @@
+{
+ "kok": "../..",
+ "cikti": "store/tanitim/cikti",
+ "tema": {
+  "arka": "radial-gradient(ellipse at 50% 0%,#8e1c22 0%,#4e0c12 55%,#22060a 100%)",
+  "baslik": "#fff4dc",
+  "metin": "#f3d9a6",
+  "imza": "#d9b67a",
+  "cerceve": "#d4a94c",
+  "golge": "#2a0508",
+  "baslikYazi": "Barlow Condensed",
+  "metinYazi": "Barlow Condensed",
+  "baslikKalin": 800
+ },
+ "yazi": [
+  [
+   "Barlow Condensed",
+   800,
+   "www/fonts/barlow-condensed-latin-800-normal.woff2"
+  ],
+  [
+   "Barlow Condensed",
+   800,
+   "www/fonts/barlow-condensed-latin-ext-800-normal.woff2"
+  ],
+  [
+   "Barlow Condensed",
+   600,
+   "www/fonts/barlow-condensed-latin-600-normal.woff2"
+  ],
+  [
+   "Barlow Condensed",
+   600,
+   "www/fonts/barlow-condensed-latin-ext-600-normal.woff2"
+  ]
+ ],
+ "kareler": [
+  {
+   "ad": "1-metinler",
+   "tr": [
+    "Gazi'nin sözleri, kaynağıyla",
+    "Söylev, demeç ve genelgeler tarih sırasıyla"
+   ],
+   "en": [
+    "Atatürk's words, with sources",
+    "Speeches, statements and circulars by date"
+   ],
+   "ham": {
+    "iphone-6.9": {
+     "tr": "store/tanitim/ham/iphone-tr-1-metinler.png",
+     "en": "store/tanitim/ham/iphone-en-1-metinler.png"
+    },
+    "ipad-13": {
+     "tr": "store/tanitim/ham/ipad-tr-1-metinler.png",
+     "en": "store/tanitim/ham/ipad-en-1-metinler.png"
+    },
+    "play": {
+     "tr": "store/tanitim/ham/1-metinler.png"
+    }
+   }
+  },
+  {
+   "ad": "2-okuyucu",
+   "tr": [
+    "Nutuk'u açıklamalarla oku",
+    "Her paragrafın altında bugünün diliyle not"
+   ],
+   "en": [
+    "Read Nutuk with notes",
+    "A plain-language note under every passage"
+   ],
+   "ham": {
+    "iphone-6.9": {
+     "tr": "store/tanitim/ham/iphone-tr-2-okuyucu.png",
+     "en": "store/tanitim/ham/iphone-en-2-okuyucu.png"
+    },
+    "ipad-13": {
+     "tr": "store/tanitim/ham/ipad-tr-2-okuyucu.png",
+     "en": "store/tanitim/ham/ipad-en-2-okuyucu.png"
+    },
+    "play": {
+     "tr": "store/tanitim/ham/2-okuyucu.png"
+    }
+   }
+  },
+  {
+   "ad": "3-salon",
+   "tr": [
+    "Meclis salonuna gir",
+    "Kürsüde satır satır Nutuk"
+   ],
+   "en": [
+    "Step into the Assembly hall",
+    "Nutuk line by line at the rostrum"
+   ],
+   "ham": {
+    "iphone-6.9": {
+     "tr": "store/tanitim/ham/iphone-tr-3-salon.png",
+     "en": "store/tanitim/ham/iphone-en-3-salon.png"
+    },
+    "ipad-13": {
+     "tr": "store/tanitim/ham/ipad-tr-3-salon.png",
+     "en": "store/tanitim/ham/ipad-en-3-salon.png"
+    },
+    "play": {
+     "tr": "store/tanitim/ham/3-salon.png"
+    }
+   }
+  },
+  {
+   "ad": "4-tam-oku",
+   "tr": [
+    "Nutuk'un tam metni",
+    "İçindekiler, bölümler ve arama"
+   ],
+   "en": [
+    "The complete text of Nutuk",
+    "Contents, chapters and search"
+   ],
+   "ham": {
+    "iphone-6.9": {
+     "tr": "store/tanitim/ham/iphone-tr-5-tam-oku.png",
+     "en": "store/tanitim/ham/iphone-en-5-tam-oku.png"
+    },
+    "ipad-13": {
+     "tr": "store/tanitim/ham/ipad-tr-5-tam-oku.png",
+     "en": "store/tanitim/ham/ipad-en-5-tam-oku.png"
+    },
+    "play": {
+     "tr": "store/tanitim/ham/4-tam-metin.png"
+    }
+   }
+  },
+  {
+   "ad": "5-kronoloji",
+   "tr": [
+    "Gün gün kronoloji",
+    "1881'den Cumhuriyet'e"
+   ],
+   "en": [
+    "A day-by-day chronology",
+    "From 1881 to the Republic"
+   ],
+   "ham": {
+    "iphone-6.9": {
+     "tr": "store/tanitim/ham/iphone-tr-7-kronoloji.png",
+     "en": "store/tanitim/ham/iphone-en-7-kronoloji.png"
+    },
+    "ipad-13": {
+     "tr": "store/tanitim/ham/ipad-tr-7-kronoloji.png",
+     "en": "store/tanitim/ham/ipad-en-7-kronoloji.png"
+    },
+    "play": {
+     "tr": "store/tanitim/ham/6-kronoloji.png"
+    }
+   }
+  },
+  {
+   "ad": "6-kadro",
+   "tr": [
+    "Kurtuluş Savaşı'nın kadrosu",
+    "Komutanlar, devlet adamları, kahramanlar"
+   ],
+   "en": [
+    "The people of the War of Independence",
+    "Commanders, statesmen and heroes"
+   ],
+   "ham": {
+    "iphone-6.9": {
+     "tr": "store/tanitim/ham/iphone-tr-8-kadro.png",
+     "en": "store/tanitim/ham/iphone-en-8-kadro.png"
+    },
+    "ipad-13": {
+     "tr": "store/tanitim/ham/ipad-tr-8-kadro.png",
+     "en": "store/tanitim/ham/ipad-en-8-kadro.png"
+    },
+    "play": {
+     "tr": "store/tanitim/ham/7-kadro.png"
+    }
+   }
+  }
+ ]
+}
