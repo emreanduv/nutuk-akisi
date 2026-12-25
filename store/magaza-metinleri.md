@@ -71,5 +71,5 @@ VR (Meta Quest) 1.1.0:
 (App Store "What's New" alanına emoji olmadan yazılır; Google Play ve Meta'da da aynısı.)
 
 ## Testçiler
-- TestFlight: emreanduv@hotmail.com, zeynepbayramcavus@icloud.com, mbayramcavus@icloud.com, mebayramcavus@icloud.com
-- Google Play: emreanduvart@gmail.com, muhammettanir1@gmail.com, melikebayramcavus@gmail.com
+- TestFlight: test ekibi (adresler depoda durmaz: App Store Connect › "Mr. Anduv! Testçileri")
+- Google Play: test ekibi (adresler depoda durmaz: Play Console › "Mr. Anduv! Testçiler" listesi)
