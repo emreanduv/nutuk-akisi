@@ -464,15 +464,15 @@ function kartAc(h){
 // Baş eğikken (pitch) kartın bir kenarı yaklaşıp genişler; hesap o en yakın köşeye göredir.
 function kartOlcek(){
   if(!hkMesh) return;
-  const vr = renderer.xr.isPresenting, t = Math.tan(camera.fov * Math.PI / 360), e = .96 * t * camera.aspect, s = Math.sin(pitch), yatay = !vr && innerHeight <= 500 && camera.aspect > 1;
+  const vr = renderer.xr.isPresenting, t = Math.tan(camera.fov * Math.PI / 360), e = .96 * t * camera.aspect, s = Math.sin(pitch), yatay = !vr && camera.aspect > 1;
   let boy = vr ? 1 : Math.min(1, e * (1.5 * Math.cos(pitch) - .1 * s) / (.8 + e * .5625 * Math.abs(s))), kay = 0;
-  if(yatay){   // yan tutulan telefon: kart üst bant ile kumanda çubuğunun arasına sığar (çubuğun gerçek yeri ölçülür, güvenli alan içinde)
+  if(yatay){   // yatay ekran (yan tutulan telefon, bilgisayar): kart üst bant ile kumanda çubuğunun arasına sığar (çubuğun gerçek yeri ölçülür, güvenli alan içinde)
     const c = $('.alt').getBoundingClientRect(), ust = $('.band').getBoundingClientRect().bottom + 6, alt = (c.height ? c.top : innerHeight) - 6;
     const yer = (px) => 1.5 * Math.tan(Math.max(-1.4, Math.min(1.4, pitch + Math.atan((1 - 2 * px / innerHeight) * t)))) + .1;   // ekrandaki piksel → kart düzlemindeki yükseklik (kartın olağan ortasına göre)
     const a = yer(alt), u = yer(ust); boy = Math.min(boy, (u - a) / 1.125); kay = Math.min(Math.max(0, a + .5625 * boy), u - .5625 * boy);
   }
   hkMesh.scale.setScalar(boy); if(acikKart) hkMesh.position.y = kartY + kay;
-  document.body.classList.toggle('kart-yatay', yatay && !!acikKart);
+  document.body.classList.toggle('kart-yatay', yatay && innerHeight <= 500 && !!acikKart);
 }
 renderer.xr.addEventListener('sessionstart', kartOlcek); renderer.xr.addEventListener('sessionend', kartOlcek);
 function kartKapat(){ acikKart = null; document.body.classList.remove('kart-yatay'); if(hkMesh) hkMesh.visible = false; }
