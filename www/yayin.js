@@ -12,7 +12,7 @@
   const LINE = Math.min(9, Math.max(1.5, Number(qs.get('sayfa')) || 5));   // satır başına saniye (sakin okuma)
   const HOLD = 10;                                                           // son satırdan sonra bekleme
   const IX_SECS = 22;
-  const { esc, kindChip, kindColor, kindIcon, dateLabel, num } = NA;
+  const { esc, kindChip, kindColor, kindIcon, dateLabel, num, T } = NA;
 
   const CREST = `<img src="icon.svg" alt="">`;
   const OPERATOR = `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M22 92c2-18 13-27 28-27s26 9 28 27z" fill="#1f4fa0" stroke="#0c1830" stroke-width="3.5"/><circle cx="50" cy="44" r="22" fill="#f1c9a0" stroke="#0c1830" stroke-width="3.5"/><path d="M28 36q22-22 44 0" fill="none" stroke="#0c1830" stroke-width="6" stroke-linecap="round"/><rect x="19" y="36" width="11" height="18" rx="4" fill="#c8102e" stroke="#0c1830" stroke-width="3"/><rect x="70" y="36" width="11" height="18" rx="4" fill="#c8102e" stroke="#0c1830" stroke-width="3"/><path d="M27 52q-2 12 12 14" fill="none" stroke="#0c1830" stroke-width="3" stroke-linecap="round"/><circle cx="41" cy="66" r="3.5" fill="#0c1830"/><circle cx="42" cy="44" r="3" fill="#0c1830"/><circle cx="58" cy="44" r="3" fill="#0c1830"/><path d="M42 54q8 6 16 0" fill="none" stroke="#0c1830" stroke-width="3" stroke-linecap="round"/></svg>`;
@@ -102,25 +102,25 @@
     idx = at >= 0 ? at : 0;
   }
   const kindOf = (x) => x.type === 'news' ? 'Gündem' : x.type === 'esle' ? 'Bugün ve Gazi' : x.type === 'dizi' ? 'Dizi' : x.t.tur;
-  const titleOf = (x) => x.type === 'news' ? x.n.title : x.type === 'esle' ? x.e.haber.title : x.type === 'dizi' ? `Nutuk Dizisi · Bölüm ${x.t.bolum}: ${x.t.baslik}` : x.t.baslik;
+  const titleOf = (x) => x.type === 'news' ? x.n.title : x.type === 'esle' ? x.e.haber.title : x.type === 'dizi' ? T('Nutuk Dizisi · Bölüm {0}: {1}', x.t.bolum, x.t.baslik) : x.t.baslik;
 
   // ───────────── takvim şeridi ─────────────
   let calPage = 0;
   setInterval(() => { calPage++; renderCal(); }, 8000);
   function renderCal(){
     const n = NA.ist(), clock = `${NA.two(n.getHours())}:${NA.two(n.getMinutes())}`;
-    const cells = [`<div class="m-day today"><span>📅</span><b>${n.getDate()} ${NA.MONTHS[n.getMonth()]} ${NA.DAYS[n.getDay()]}</b><span class="m-sess calm" title="Cumhuriyet'in kaçıncı yılı">🇹🇷 ${NA.cumhuriyetYili()}. yıl</span><time>${clock}</time></div>`];
+    const cells = [`<div class="m-day today"><span>📅</span><b>${n.getDate()} ${T(NA.MONTHS[n.getMonth()])} ${T(NA.DAYS[n.getDay()])}</b><span class="m-sess calm" title="Cumhuriyet'in kaçıncı yılı">🇹🇷 ${NA.cumhuriyetYili()}. yıl</span><time>${clock}</time></div>`];
     if(calPage % 2 === 1 && list.length > 1){
       for(let k = 1; k <= 4; k++){
         const x = list[(idx + k) % list.length]; if(!x) break;
-        const title = titleOf(x).replace(/^Nutuk Dizisi · /, '');
+        const title = titleOf(x).replace(/^Nutuk (Dizisi|Series) · /, '');
         cells.push(`<div class="m-day m-mk"><small>Sırada · ${k}</small><span><em style="color:${kindColor(kindOf(x))}">${kindIcon(kindOf(x))}</em><b class="m-mk-t">${esc(title.split(':')[0])}</b></span></div>`);
       }
     } else {
-      const S = NA.siradakiGun(), T = NA.metinler(), O = T.reduce((s, m) => s + NA.originals(m).length, 0), TB = NA.tarihteBugun();
+      const S = NA.siradakiGun(), M = NA.metinler(), O = M.reduce((s, m) => s + NA.originals(m).length, 0), TB = NA.tarihteBugun();
       cells.push(`<div class="m-day m-mk"><small>Sıradaki millî gün</small><span><b>🎉 ${S ? esc(S.ad) : '—'}</b><em>${S ? (S.gun === 0 ? 'BUGÜN' : S.gun + ' gün') : ''}</em></span></div>`);
       cells.push(`<div class="m-day m-mk"><small>Nutuk'tan bu yana</small><span><b>🎙️ ${NA.ist().getFullYear() - 1927} yıl</b></span></div>`);
-      cells.push(`<div class="m-day m-mk"><small>Metin arşivi</small><span><b>📜 ${T.length} metin</b><em>${O} söz</em></span></div>`);
+      cells.push(`<div class="m-day m-mk"><small>Metin arşivi</small><span><b>📜 ${M.length} metin</b><em>${O} söz</em></span></div>`);
       cells.push(`<div class="m-day m-mk"><small>Tarihte bugün</small><span><b>📌 ${TB.items.length ? esc(String(TB.items[0].yil)) + ' · ' + esc(TB.items[0].metin.split(':')[0]) : TB.yakin[0] ? esc(dateLabel(TB.yakin[0].tarih, true).replace(/ \d{4}$/, '')) + ' · ' + esc(TB.yakin[0].b) : '—'}</b></span></div>`);
     }
     $m('#mCal').innerHTML = cells.join('') + `<div class="m-day m-arrows">${[0, 1].map(i => i === calPage % 2 ? '●' : '○').join(' ')}</div>`;
@@ -147,7 +147,7 @@
     $m('#mRows').innerHTML = list.slice(start, start + 4).map((x, i) => {
       const cur = start + i === idx, unr = !seen.has(x.id) && !cur;
       const place = x.type === 'news' ? x.n.source : x.type === 'esle' ? `${x.e.haber.source} ↔ ${x.e.kaynak}` : x.t.yer;
-      const when = x.type === 'news' ? NA.ago(x.n.time) : x.type === 'esle' ? `Bugün ↔ ${x.e.yil || ''}` : dateLabel(x.t.tarih);
+      const when = x.type === 'news' ? NA.ago(x.n.time) : x.type === 'esle' ? T('Bugün ↔ {0}', x.e.yil || '') : dateLabel(x.t.tarih);
       return `<div class="m-row ${cur ? 'cur' : ''} ${unr ? 'unread' : ''}"><span class="m-env">${unr ? '✉️' : '📨'}${x.type !== 'metin' || x.secim ? '<i class="m-dot"></i>' : ''}</span><span class="m-h">${esc(titleOf(x))}</span><span>${kindChip(kindOf(x), 'm-kind')}</span><span>${esc(place)}</span><span>${esc(when)}</span></div>`;
     }).join('');
     const k = list[idx] ? kindOf(list[idx]) : '';
@@ -220,17 +220,17 @@
     seen.add(x.id);
     if(x.type === 'esle'){
       const e = x.e, h = e.haber, yil = e.yil || 1927, fark = NA.ist().getFullYear() - yil;
-      typeSearch('bugün ↔ ' + yil);
+      typeSearch(T('bugün ↔ {0}', yil));
       markNow(yil + .5);
       $m('#mMsg').innerHTML = `<article class="m-article">
         <div class="m-kick">${kindChip('Bugün ve Gazi', 'm-kind')}<span class="m-author">${esc(h.source)}</span><span>· ${esc(NA.ago(h.time))}</span><span>↔ ${esc(e.kaynak)}, ${yil}</span></div>
         <h2>${esc(e.kopru || 'Bugün ve Gazi')}</h2>
         <div class="bo">
-          <div class="bo-l"><small>📰 BUGÜN · ${esc(h.source)}</small><b>${esc(h.title)}</b></div>
+          <div class="bo-l"><small>${T('📰 BUGÜN · {0}', esc(h.source))}</small><b>${esc(h.title)}</b></div>
           <div class="bo-mid"><span>${fark}<br>yıl</span></div>
-          <div class="bo-r"><small>🇹🇷 GAZİ · ${yil} · ${esc(e.kaynak)}</small><b>“${esc(e.soz)}”</b></div>
+          <div class="bo-r"><small>${T('🇹🇷 GAZİ · {0} · {1}', yil, esc(e.kaynak))}</small><b>“${esc(e.soz)}”</b></div>
         </div>
-        <div class="m-coach"><div class="m-coach-face">${OPERATOR}</div><div class="m-bubble"><b>Telgrafçı:</b> Haberin başlığı bugünden, söz ${fark} yıl öncesinden. Aynı konu, aynı ülke.</div></div>
+        <div class="m-coach"><div class="m-coach-face">${OPERATOR}</div><div class="m-bubble"><b>Telgrafçı:</b> ${T('Haberin başlığı bugünden, söz {0} yıl öncesinden. Aynı konu, aynı ülke.', fark)}</div></div>
         <div class="m-src">Haber: <b>${esc(h.source)}</b> · başlık ve bağlantı yayıncısına aittir · Söz: belgeli kaynağıyla</div>
       </article>${x.t ? metinCard(x.t) : newsCard()}`;
       return;
@@ -258,7 +258,7 @@
         <h2>${esc(t.baslik)}</h2>
         <div class="m-lines v-${voice}" id="mLines"><div class="m-voice"><b>${voiceLabel[voice]}</b><span>${esc(t.yer.split('·')[0].trim())} · ${esc(dateLabel(t.tarih))}</span><i class="m-vu"><u></u><u></u><u></u><u></u><u></u><u></u><u></u></i></div><div class="m-lines-in" id="mLinesIn"></div><div class="m-ray"></div></div>
         <div class="m-coach"><div class="m-coach-face">${OPERATOR}</div><div class="m-bubble"><b>Biliyor muydun?</b> ${esc(t.bilgi || t.ne)}</div></div>
-        <div class="m-src">${O ? `<b>${esc(t.eser)}</b> · özgün söz <span class="m-o-key">Atatürk</span> ve altında <span class="m-s-key">bugünün Türkçesiyle</span>${O < t.satirlar.length ? ' · düz satırlar günümüz Türkçesiyle anlatım' : ''}` : `<b>${esc(t.eser)}</b> · günümüz Türkçesiyle anlatım · ${esc(t.ne)}`}${v && v.ok ? ` · ✓ ${v.esles}/${v.toplam} özgün satır Vikikaynak'taki tam metinle eşleşti` : ''}</div>
+        <div class="m-src">${O ? `<b>${esc(t.eser)}</b> · özgün söz <span class="m-o-key">Atatürk</span> ve altında <span class="m-s-key">bugünün Türkçesiyle</span>${O < t.satirlar.length ? ' ' + T('· düz satırlar günümüz Türkçesiyle anlatım') : ''}` : `<b>${esc(t.eser)}</b> ${T('· günümüz Türkçesiyle anlatım · {0}', esc(t.ne))}`}${v && v.ok ? ' ' + T(`· ✓ {0}/{1} özgün satır Vikikaynak'taki tam metinle eşleşti`, v.esles, v.toplam) : ''}</div>
       </article>${dz ? diziCard(t) : metinCard(t)}`;
     runLines(t.satirlar, delay, voice);
   }
@@ -300,8 +300,8 @@
       el.innerHTML = `<div class="gl rev dig"><div class="rev-cu">📰 ${esc(NA.morse('gundem', 8))}</div><div class="gl-word">GÜNDEMDE!</div>
         <div class="gl-body">${kindChip('Gündem', 'gl-kind')}<b class="gl-t">${esc(x.n.title)}</b></div><div class="gl-who">${esc(x.n.source)} · ${esc(NA.ago(x.n.time))}</div></div>`;
     } else if(x.type === 'dizi'){
-      el.innerHTML = `<div class="gl rev"><div class="rev-cu">${esc(NA.morse('nutuk', 6))}</div><div class="gl-word">NUTUK · BÖLÜM ${x.t.bolum}</div>
-        <div class="gl-body">${kindChip('Dizi', 'gl-kind')}<b class="gl-t">${esc(x.t.baslik)}</b></div><div class="gl-who">📺 Bugünün bölümü · 📍 ${esc(x.t.yer)} · ${esc(dateLabel(x.t.tarih))}</div></div>`;
+      el.innerHTML = `<div class="gl rev"><div class="rev-cu">${esc(NA.morse('nutuk', 6))}</div><div class="gl-word">${T('NUTUK · BÖLÜM {0}', x.t.bolum)}</div>
+        <div class="gl-body">${kindChip('Dizi', 'gl-kind')}<b class="gl-t">${esc(x.t.baslik)}</b></div><div class="gl-who">${T('📺 Bugünün bölümü')} · 📍 ${esc(x.t.yer)} · ${esc(dateLabel(x.t.tarih))}</div></div>`;
     } else if(x.type === 'metin'){
       const t = x.t, anma = t.tur === 'Anma';
       el.innerHTML = `<div class="gl rev ${anma ? 'calm' : ''}"><div class="rev-cu">${esc(NA.voiceOf(t.tur) === 'mors' ? NA.morse(t.baslik, 10) : NA.wave(30))}</div><div class="gl-word">${x.secim ? '🗳️ İZLEYİCİLER SEÇTİ' : ALARM[t.tur] || '🎙️ GAZİ KÜRSÜDE'}</div>
@@ -340,7 +340,7 @@
   const SCENES = ['dogrumu', 'harita', 'bugun', 'isim', 'kadro', 'oylama', 'vecize', 'sayfa', 'dogrumu', 'kronoloji', 'isim', 'terimler', 'devrimler', 'oylama', 'gundem', 'bugun', 'abone'];
   const SCENE_SECS = { dogrumu:34, harita:30, isim:22, oylama:26, sayfa:32, bugun:26 };
   let sceneIdx = 0, ixTimer = null, dgIdx = 0, curScene = '';
-  const HUKUM = { belgesiz:['❌', 'BELGESİ YOK', '#c0262d'], tartismali:['🟡', 'TARTIŞMALI', '#c98a12'], belgeli:['✅', 'BELGELİ', '#1f8a4c'] };
+  const HUKUM = { belgesiz:['❌', 'BELGESİ YOK', '#c0262d'], tartismali:['🟡', 'TARTIŞMALI', '#946300'], belgeli:['✅', 'BELGELİ', '#1c7f46'] };
   function pollOptions(){
     const used = new Set(list.slice(Math.max(0, idx - 3), idx + 3).map(x => x.id));
     const C = list.filter(x => x.type === 'metin' && !used.has(x.id) && ['Nutuk', 'Söylev', 'Hitabe', 'Emir', 'Telgraf'].includes(x.t.tur));
@@ -365,12 +365,12 @@
     curScene = name;
     if(name === 'dogrumu'){
       const F = NA.dogrumu(); if(!F.length) return scene('harita');
-      const f = F[dgIdx++ % F.length], H = HUKUM[f.hukum] || HUKUM.tartismali, T = SCENE_SECS.dogrumu;
+      const f = F[dgIdx++ % F.length], H = HUKUM[f.hukum] || HUKUM.tartismali, SN = SCENE_SECS.dogrumu;
       return proc('🔍 Doğru mu, Uydurma mı? · Atatürk\'e mal edilen sözler', 'Belgeler taranıyor', `<div class="ef">
-        <div class="ef-q"><small>SÖZ · ${esc(f.nerede)}</small><b>“${esc(f.soz)}”</b></div>
+        <div class="ef-q"><small>${T('SÖZ · {0}', esc(f.nerede))}</small><b>“${esc(f.soz)}”</b></div>
         <div class="ef-c" style="--i:0"><h4>📜 Belgeler ne diyor?</h4><p>${esc(f.kanit)}</p></div>
         <div class="ef-c" style="--i:1"><h4>🎓 Tarihçinin notu</h4><p>${esc(f.tarihci)}</p></div>
-        <div class="ef-v" style="--d:${(T * .58).toFixed(1)}s;--h:${H[2]}"><span class="ef-cd">Hüküm geliyor…</span><div class="ef-stamp">${H[0]} ${H[1]}</div><em>${esc(f.kisaca)}</em></div></div>`, 'genel');
+        <div class="ef-v" style="--d:${(SN * .58).toFixed(1)}s;--h:${H[2]}"><span class="ef-cd">Hüküm geliyor…</span><div class="ef-stamp">${H[0]} ${H[1]}</div><em>${esc(f.kisaca)}</em></div></div>`, 'genel');
     }
     if(name === 'harita'){
       const S = E.harita || [], SN = E.sinir || {};
@@ -384,8 +384,8 @@
         <defs><pattern id="steppe" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" fill="#d9c49a"/></pattern></defs>
         <rect width="${W}" height="${Hh}" fill="#9fc0e2"/>
         ${['trakya', 'anadolu'].filter(k => SN[k]).map(k => `<path d="${poly(SN[k])}" class="mp-land"/><path d="${poly(SN[k])}" fill="url(#steppe)"/>`).join('')}
-        <text class="mp-sl" x="${P(42.0, 34.5)[0]}" y="${P(42.0, 34.5)[1]}">Karadeniz</text><text class="mp-sl" x="${P(36.0, 31)[0]}" y="${P(36.0, 31)[1]}">Akdeniz</text><text class="mp-sl" x="${P(38.6, 25.9)[0]}" y="${P(38.6, 25.9)[1]}">Ege</text>
         <path d="${sea}" class="mp-sea"/><path d="${route}" class="mp-route"/>
+        <text class="mp-sl" x="${P(42.0, 34.5)[0]}" y="${P(42.0, 34.5)[1]}">Karadeniz</text><text class="mp-sl" x="${P(36.0, 31)[0]}" y="${P(36.0, 31)[1]}">Akdeniz</text><text class="mp-sl" style="text-anchor:start" x="6" y="${P(38.6, 25.9)[1]}">Ege</text>
         ${S.map((c, i) => { const [x, y] = P(c.lat, c.lon); return `<g class="mp-c" style="--i:${i}"><circle cx="${x}" cy="${y}" r="9"/><text x="${x}" y="${y}" dx="${c.yon === 'sol' ? -13 : 13}" dy="7" text-anchor="${c.yon === 'sol' ? 'end' : 'start'}">${esc(c.ad)}</text></g>`; }).join('')}
       </svg>`;
       return proc('🗺️ Kurtuluş Yolu · Samsun\'dan Akdeniz\'e', 'Rota çiziliyor', `<div class="mp-wrap">${svg}</div><div class="mp-list">${S.map((c, i) => `<div class="mp-r" style="--i:${i}"><b>${esc(c.ad)}</b><span>${esc(dateLabel(c.tarih))}</span><small>${esc(c.not)}</small></div>`).join('')}</div>`, 'harita');
@@ -393,19 +393,19 @@
     if(name === 'bugun'){
       const TB = NA.tarihteBugun(), n = NA.ist();
       const rows = TB.items.slice(0, 7), yakin = TB.yakin;
-      return proc(`📌 Tarihte Bugün · ${esc(TB.gun)}`, 'Arşiv takvimi açılıyor', `<div class="tb">
+      return proc(T('📌 Tarihte Bugün · {0}', esc(T(TB.gun))), 'Arşiv takvimi açılıyor', `<div class="tb">
         <div class="tb-leaf"><small>${NA.DAYS_LONG[n.getDay()]}</small><b>${n.getDate()}</b><span>${NA.MONTHS_LONG[n.getMonth()]}</span><em>${n.getFullYear()}</em></div>
         <div class="tb-list">${rows.length ? rows.map((r, i) => `<div class="tb-r ${r.ozel ? 'ozel' : ''}" style="--i:${i}"><b>${r.yil}</b><span>${esc(r.metin)}</span><small>${r.yerel ? 'Nutuk Akışı arşivi' : r.tur === 'dogum' ? 'Doğum' : r.tur === 'olum' ? 'Ölüm' : 'Wikipedia'}</small></div>`).join('')
           : `<div class="tb-r" style="--i:0"><b>—</b><span>Bugünün tarihinde arşivde kayıtlı bir olay yok. Yaklaşan yıl dönümleri:</span></div>`}
           ${!rows.length || rows.length < 3 ? yakin.map((k, i) => `<div class="tb-r yakin" style="--i:${i + 1}"><b>${esc(dateLabel(k.tarih, true))}</b><span>${esc(k.b)}: ${esc(k.m)}</span><small>yaklaşıyor</small></div>`).join('') : ''}
-        </div></div><small class="tb-src">Kaynak: Türkçe Vikipedi'nin "${esc(TB.gun)}" sayfası (1881–1953 olayları) + yerel kronoloji</small>`, 'kron');
+        </div></div><small class="tb-src">${T(`Kaynak: Türkçe Vikipedi'nin "{0}" sayfası (1881–1953 olayları) + yerel kronoloji`, esc(T(TB.gun)))}</small>`, 'kron');
     }
     if(name === 'isim'){
       const L = ((NA.state.canli && NA.state.canli.isimler) || []).slice(-8).reverse();
       const demo = !L.length, N = demo ? ['Emre', 'Ayşe', 'Mehmet', 'Zeynep'].map(ad => ({ ad, demo:true })) : L;
       return proc('✍️ Adını eski harflerle yaz · 1928\'den önceki yazıyla', 'Hattat yazıyor', `<div class="nm">
         <div class="nm-how"><b>Sohbete yaz:</b><span class="nm-cmd">!isim Adın</span><em>Adın 1 Kasım 1928'den önce kullanılan harflerle yazılsın${demo ? ' · aşağıdakiler örnek' : ''}</em></div>
-        <div class="nm-g">${N.map((n, i) => `<div class="nm-t ${i === 0 && !demo ? 'big' : ''}" style="--i:${i}"><b class="osm" dir="rtl" lang="ota">${esc(NA.eskiHarf(n.ad))}</b><em>${esc(n.ad)}${n.demo ? ' · örnek' : ''}</em><span>${esc(NA.morse(n.ad, 8))}</span></div>`).join('')}</div>
+        <div class="nm-g">${N.map((n, i) => `<div class="nm-t ${i === 0 && !demo ? 'big' : ''}" style="--i:${i}"><b class="osm" dir="rtl" lang="ota">${esc(NA.eskiHarf(n.ad))}</b><em>${esc(n.ad)}${n.demo ? ' · ' + T('örnek') : ''}</em><span>${esc(NA.morse(n.ad, 8))}</span></div>`).join('')}</div>
         <small class="nm-not">Harf harf, yaklaşık yazım: Osmanlıca imlada bazı ünlüler yazılmaz, bazı adların geleneksel yazılışı farklıdır. Altındaki satır adın Mors kodu.</small></div>`, 'genel');
     }
     if(name === 'oylama'){
@@ -429,7 +429,7 @@
       const K = NA.kadro().slice(0, 12);
       if(!K.length) return scene('kronoloji');
       const count = (k) => NA.metinler().filter(m => (m.kisiler || []).some(p => p.includes(k.ad.split(' ')[0]))).length;
-      return proc('🎖️ Millî Mücadele Kadrosu · Silah ve kalem arkadaşları', 'Kadro açıklanıyor', `<div class="pn">${K.map((k, i) => `<div class="pn-c" style="--i:${i};--g:${k.renk}"><b class="pn-s">${esc(k.simge)}</b><h4>${esc(k.ad)}</h4><p>${esc(k.katki)}</p><div class="pn-f"><span>🎖 ${esc(k.rol)}</span></div>${count(k) ? `<em class="pn-n">${count(k)} metinde</em>` : ''}</div>`).join('')}</div>`, 'kadro');
+      return proc('🎖️ Millî Mücadele Kadrosu · Silah ve kalem arkadaşları', 'Kadro açıklanıyor', `<div class="pn">${K.map((k, i) => `<div class="pn-c" style="--i:${i};--g:${NA.zemin(k.renk)}"><b class="pn-s">${esc(k.simge)}</b><h4>${esc(k.ad)}</h4><p>${esc(k.katki)}</p><div class="pn-f"><span>🎖 ${esc(k.rol)}</span></div>${count(k) ? `<em class="pn-n">${count(k)} metinde</em>` : ''}</div>`).join('')}</div>`, 'kadro');
     }
     if(name === 'kronoloji'){
       const K = NA.kronoloji().filter(k => NA.parts(k.tarih).y <= 1938);

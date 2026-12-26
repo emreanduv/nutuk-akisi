@@ -233,17 +233,22 @@ TUVAL = """(() => { const P = CanvasRenderingContext2D.prototype, asil = P.fillT
   }; })();"""
 
 
-def sayfa(o, b, yol="/index.html", saat="2026-12-24T14:10:00+03:00", dil=True, kabuk=True, ipucu=False, tuval=False):
+DURGUN = "*, *::before, *::after { transition: none !important; animation: none !important }"   # yarı saydam geçişteyken ölçülmesin
+SONHAL = "*, *::before, *::after { transition: none !important; animation-duration: 0s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important } #mRev .gl, #mName .nt { animation: none !important }"   # yazı canlandırmayla beliriyorsa: son hâli
+
+
+def sayfa(o, b, yol="/index.html", saat="2026-12-24T14:10:00+03:00", dil=True, kabuk=True, ipucu=False, tuval=False, calar=True, stil=DURGUN):
     ctx = b.new_context(viewport={"width": o.boy[0], "height": o.boy[1]}, locale="tr-TR" if o.dil == "tr" else "en-GB", timezone_id="Europe/Istanbul", service_workers="block")
     ctx.route("**/*", lambda r: r.continue_() if r.request.url.startswith((ADRES, "data:", "blob:")) else r.abort())
     ctx.add_init_script("if (!localStorage.na_tema) { localStorage.na_tema = '%s'; %s %s }" % (o.tema, f"localStorage['mranduv.dil'] = '{o.dil}';" if dil else "", "" if ipucu else "localStorage['nr.rehber'] = JSON.stringify({ gor: { metin: 1 }, kapali: true });"))
-    ctx.add_init_script(CALAR); ctx.add_init_script(DURDUR)
+    ctx.add_init_script(DURDUR)
+    if calar: ctx.add_init_script(CALAR)
     if kabuk: ctx.add_init_script(KABUK)
     if tuval: ctx.add_init_script(TUVAL)
     pg = ctx.new_page(); pg.clock.install(time=saat)
     pg.on("pageerror", lambda e: o.ekle("sayfa hatası", str(e)[:200], ""))
     pg.goto(ADRES + yol)
-    pg.add_style_tag(content="*, *::before, *::after { transition: none !important; animation: none !important }")   # yarı saydam geçişteyken ölçülmesin
+    pg.add_style_tag(content=stil)
     return ctx, pg, lambda s: (pg.evaluate("async () => { " + s + " }"), pg.wait_for_timeout(150))
 
 
@@ -304,6 +309,44 @@ def digerleri(o, b):
     m("web, gündem", 80, "#news .art"); js("document.querySelector('#tabs [data-tab=kesfet]').click()"); m("web, bugün ve Gazi", 60, "#esleList .tcard"); ctx.close()
 
 
+def yayin(o, b):   # OBS görünümü (?yayin=1) hep 1920x1080 çizilir; saat durdurulur ki mesaj ölçülürken değişmesin. Yanında yayın paneli.
+    boy, o.boy = o.boy, (1920, 1080)
+    try:
+        ctx, pg, js = sayfa(o, b, "/index.html?yayin=1&sayfa=1.5", kabuk=False, calar=False, stil=SONHAL); m = lambda ad, n, sart, kok=None: (js("document.querySelectorAll('html, body, #mgr, #mgr *').forEach((e) => { if (e.scrollLeft) e.scrollLeft = 0; })"), o.olc(pg, "yayın, " + ad, n, sart, kok))
+        pg.wait_for_selector("#mgr .m-article"); pg.evaluate("document.fonts.ready"); pg.clock.pause_at("2026-12-24T15:00:00+03:00")
+        gonder = lambda x: js("window.__k = (window.__k || 0) + 1; __veri(); NA.state.canli = { isimler: [], ...(%s) }; NA.state.listeners.forEach((f) => f(NA.state))" % x)
+        komut = lambda ad: gonder("{ komut: { id: __k, ad: '%s' } }" % ad)
+        js("""window.__veri = () => { const C = NA.state.corpus, t = Date.now() / 1000 - 900; Object.assign(C, { demo: true, esle: [{ id: 'e1', haber: { source: 'Kaynak', time: t, title: 'Deneme başlık' }, soz: 'Deneme', kaynak: 'Nutuk', yil: 1927, kopru: 'Deneme' }],
+          sayfa: [{ title: 'Nutuk', para: 'Deneme cümlesi. İkinci deneme cümlesi.', url: 'https://example.com' }],
+          dogrumu: ['belgesiz', 'tartismali', 'belgeli'].map((h) => ({ soz: 'Deneme', nerede: 'Deneme', kanit: 'Deneme', tarihci: 'Deneme', kisaca: 'Deneme', hukum: h })) });
+          for (const x of C.metinler) x.live = { vk: { ok: true, esles: 1, toplam: 2 }, wiki: { thumb: 'icon.svg' } }; NA.state.news = { items: [{ id: 'n1', source: 'Kaynak', time: t, title: 'Deneme haber', summary: 'Özet', link: 'https://example.com', key: 'deneme' }], health: [] }; }""")   # dakikada bir yenilenen arşivin üstüne deneme verisi
+        gonder("{}"); komut("yok"); gorulen = set()
+        for _ in range(60):   # her mesaj türü bir kez: alarm perdesi, sonra bütün satırları inmiş mesaj ve kartı
+            tur = pg.evaluate("document.querySelector('#mgr').classList.contains('ix-on') ? '' : document.querySelector('.m-row.cur .m-kind').textContent.trim()")
+            if tur and tur not in gorulen:
+                gorulen.add(tur); komut("alarm")
+                if pg.locator("#mRev .gl").is_visible(): m(f"alarm {tur}", 3, "#mRev .gl", "#mRev")
+                for _ in range(150):
+                    pg.clock.run_for(1000)
+                    if pg.evaluate("!document.querySelector('#mLines') || document.querySelector('#mLines').classList.contains('end')"): break
+                m(f"mesaj {tur}", 60, "#mMsg .m-article")
+            komut("sonraki")
+        if len(gorulen) < 13: o.ekle("yayın", "MESAJ TÜRÜ EKSİK", f"{len(gorulen)} tür: {', '.join(sorted(gorulen))}")
+        pg.clock.run_for(8000); m("takvim şeridi", 8, "#mCal .m-mk", "#mCal"); js("document.querySelector('#mSes').hidden = false"); m("seslendiren notu", 1, "#mSes", "#mSes"); js("document.querySelector('#mSes').hidden = true")
+        for ad in ("dogrumu", "dogrumu", "dogrumu", "harita", "bugun", "isim", "kadro", "oylama", "vecize", "sayfa", "kronoloji", "terimler", "devrimler", "gundem", "abone"):
+            komut("sahne:" + ad); kart = {"dogrumu": ".ef", "harita": ".mp", "bugun": ".tb", "isim": ".nm", "kadro": ".pn", "oylama": ".pl", "vecize": ".as", "sayfa": ".sy", "kronoloji": ".kr", "terimler": ".is", "devrimler": ".il", "gundem": ".nw", "abone": ".ab"}[ad]
+            m("sahne " + ad + (" " + pg.evaluate("document.querySelector('.ef-stamp').textContent") if ad == "dogrumu" else ""), 5, "#mIx " + kart, "#mIx")
+        gonder("{ isimler: [{ id: 5, ad: 'Ayşe' }], oylama: { id: 1, kalan: 100, oy: [2, 1], kazanan: null, secenekler: NA.metinler().slice(0, 2).map((x) => x.id) } }"); m("isim kartı", 3, "#mName .nt", "#mName"); komut("sonraki")
+        gonder("{ oylama: { id: 1, kalan: 100, oy: [2, 1], kazanan: null, secenekler: NA.metinler().slice(0, 2).map((x) => x.id) } }"); m("oylama şeridi", 4, "#mPoll", "#mPoll")
+        komut("sahne:isim"); js("NA.state.corpus = null; NA.state.listeners.forEach((f) => f(NA.state))"); m("yükleniyor notu", 1, "#mNote.stale", "#mNote"); ctx.close()
+    finally: o.boy = boy
+    ctx, pg, js = sayfa(o, b, "/panel.html", kabuk=False); pg.wait_for_selector("#o1 option", state="attached"); pg.clock.pause_at("2026-12-24T15:00:00+03:00")
+    for i, d in enumerate(("bağlı", "hata", "bekliyor")):
+        js("NA.state.canli = { yt: { durum: '%s', not: 'Deneme' }, isimler: [{ id: 1, ad: 'Ayşe', kaynak: 'panel' }], oylama: { id: 1, kalan: %d, oy: [2, 1], kazanan: 0, secenekler: NA.metinler().slice(0, 2).map((x) => x.id) } }; NA.state.listeners.forEach((f) => f(NA.state)); document.querySelector('#adMsg').textContent = 'Deneme'" % (d, 100 if i else 0))
+        o.olc(pg, f"yayın paneli, {d}", 30, ".nm button")
+    ctx.close()
+
+
 def tuval_topla(o, pg, ekran, en_az):
     t = pg.evaluate("() => { const t = window.__tuval, r = { say: t.say, sorun: Object.values(t.sorun) }; t.say = 0; t.sorun = {}; return r; }"); o.say[ekran] += t["say"]
     if t["say"] < en_az: o.ekle(ekran, "TUVAL ÖLÇÜLEMEDİ", f"{t['say']} yazı")
@@ -318,7 +361,14 @@ def salon(o, b):
     for ad, i, n in (("başlık", 0, 0), ("özgün söz", 0, 3), ("bölüm 9", 8, 2), ("son bölüm", 17, 4)): js(f"__salon.bolumAc({i}); __salon.ileri({n})"); tuval_topla(o, pg, "salon tuvali, " + ad, 4); m("bölüm " + ad, 8, "#bolum")
     js("document.querySelector('#oto').click(); document.querySelector('#dinle').click()"); m("oto ve dinle açık", 8, "#oto.on"); js("document.querySelector('#oto').click(); document.querySelector('#dinle').click(); const v = document.querySelector('#vr'); v.disabled = false; v.textContent = '🥽 VR\\'a gir'"); m("VR düğmesi açık", 8, "#vr:enabled")
     for i in range(5):
-        js(f"__salon.kart({i})"); tuval_topla(o, pg, f"salon tuvali, hikâye {i + 1}", 8)
+        js("window.__yazi = []; const P = CanvasRenderingContext2D.prototype; window.__asil = P.fillText; P.fillText = function (...a) { __yazi.push(a[0]); return __asil.apply(this, a); }")
+        js(f"__salon.kart({i})"); js("CanvasRenderingContext2D.prototype.fillText = __asil")
+        if i == 1 and "HÂKİMİYET BİLÂKAYDÜŞART MİLLETİNDİR" not in pg.evaluate("__yazi"): o.ekle("salon, levha kartı", "ÖZGÜN SÖZÜN BÜYÜK HARFİ BOZUK", str(pg.evaluate("__yazi"))[:200])
+        if i == 1:   # kart her iki yönde de ekrana sığar; açıkken döndürülünce de
+            for en, boy in (o.boy, o.boy[::-1], o.boy):
+                pg.set_viewport_size({"width": en, "height": boy}); pg.wait_for_function(f"innerWidth === {en}"); pg.wait_for_timeout(300); kart = pg.evaluate("__salon.kartEn()")
+                if kart > 1: o.ekle("salon, hikâye kartı", "KART EKRANDAN TAŞIYOR", f"{en}x{boy}: {kart:.2f}")
+        tuval_topla(o, pg, f"salon tuvali, hikâye {i + 1}", 8)
         if os.environ.get("KARE"): m(f"hikâye {i + 1}", 5, "#bolum")
         js("__salon.kapat()")
     js("__salon.bilek()"); tuval_topla(o, pg, "salon tuvali, bilek panosu", 5)
@@ -338,7 +388,7 @@ def kos(is_):
     o = Olcum(*is_)
     with sync_playwright() as p:
         yol = os.environ.get("CHROMIUM", "/opt/pw-browsers/chromium"); b = p.chromium.launch(args=["--no-proxy-server", "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1", "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"], **({"executable_path": yol} if os.path.isfile(yol) else {}))
-        for bolum in (uygulama, digerleri, uygulamada_salon) + ((salon,) if o.tema == TEMALAR[0] else ()):   # salonun kendisinin gece/gündüz teması yok, tek geçiş yeter
+        for bolum in (uygulama, digerleri, uygulamada_salon) + ((salon,) if o.tema == TEMALAR[0] else ()) + ((yayin,) if o.boy == (390, 844) else ()):   # salonun kendisinin gece/gündüz teması yok, tek geçiş yeter; yayın görünümü ekran boyuna bağlı değil
             try: bolum(o, b)
             except Exception as e: o.ekle(bolum.__name__, "GEZİNTİ YARIDA KALDI", str(e)[:300])
         b.close()

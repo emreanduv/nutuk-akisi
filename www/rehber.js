@@ -123,7 +123,7 @@
   function ayarlar(){
     const el = $('#ayarIc'); if(!el) return;
     el.innerHTML = `
-      <div class="ay-grup"><h4>Dil · Language</h4>
+      <div class="ay-grup"><h4 lang="tr">Dil · Language</h4>
         <button class="ay-sat" data-rh="dil"><i>🌐</i><span><b>${window.DIL ? DIL.ad() : 'Türkçe'}</b><small>Türkçe · English</small></span></button></div>
       <div class="ay-grup"><h4>Ses</h4>
         <button class="ay-sat" data-rh="konusma"><i>🔊</i><span><b>Sesli okuma: ${!window.SesAyar || SesAyar.konusma() ? 'Açık' : 'Kapalı'}</b><small>Akışta metinler sesli okunur; kapalıyken yalnız yazı (Dinle sekmesi yine çalar)</small></span></button></div>

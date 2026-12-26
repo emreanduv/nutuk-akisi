@@ -3,6 +3,7 @@
 // VR'da sağ el ışınla dokunur, sol el tetiği sonraki sayfa, kavrama önceki; bilgisayarda fare ve klavye, telefonda dokunuş. Bir Mr. Anduv! yapımıdır.
 export function tamKur(o){
   const { THREE, scene, camera, renderer, tiklanir, doku, tuval, yuvarlak, sar, RENK } = o;
+  const EN = !!(window.DIL && DIL.kod === 'en'), CEV = (s) => window.DIL ? DIL.t(s) : s, BL = (r) => EN ? `CHAPTER ${r}` : `${r}. BÖLÜM`;
   const Wc = 1600, Hc = 1200, PW = 1.8, PH = 1.35, SATIR = 15, KAYIT = 'ns.tam';
   const [c, x] = tuval(Wc, Hc); const tx = doku(c);
   const mesh = new THREE.Mesh(new THREE.PlaneGeometry(PW, PH), new THREE.MeshBasicMaterial({ map:tx, transparent:true, toneMapped:false, depthTest:false }));
@@ -11,7 +12,7 @@ export function tamKur(o){
   const T = Object.assign({ g:'liste', b:0, ks:0, k:0, s:0, q:'', sonuc:[], ss:0, kaldi:null }, (() => { try { const k = JSON.parse(localStorage.getItem(KAYIT) || 'null'); return k ? { kaldi:k } : {}; } catch(e){ return {}; } })());
   const kaydet = () => { try { localStorage.setItem(KAYIT, JSON.stringify({ b:T.b, k:T.k, s:T.s })); T.kaldi = { b:T.b, k:T.k, s:T.s }; } catch(e){} };
   const kisaltilmis = (t, gen) => { if(x.measureText(t).width <= gen) return t; while(t.length > 1 && x.measureText(t + '…').width > gen) t = t.slice(0, -1); return t + '…'; };
-  const kucuk = (s) => s.toLocaleLowerCase('tr');
+  const kucuk = (s) => { const k = s.toLocaleLowerCase('tr'); return EN ? k.replace(/ı/g, 'i') : k; };   // İngilizce metinde I harfi i ile eşleşir; uzunluk değişmez
 
   function yukle(){
     if(veri || yukleniyor) return yukleniyor;
@@ -40,7 +41,7 @@ export function tamKur(o){
     for(let i = 0; i < Wc; i += 100){ x.fillStyle = i / 100 % 2 ? RENK.navy2 : RENK.navy; x.fillRect(i, 0, 100, 120); }
     x.fillStyle = RENK.red; x.fillRect(0, 120, Wc, 8); x.restore();
     x.strokeStyle = '#c8bc9a'; x.lineWidth = 4; yuvarlak(x, 6, 6, Wc - 12, Hc - 12, 30); x.stroke();
-    x.fillStyle = '#f2c870'; x.font = "900 48px 'DM Sans'"; x.fillText('📖 ' + baslik, 44, 80);
+    x.fillStyle = '#f2c870'; x.font = "900 48px 'DM Sans'"; x.fillText('📖 ' + CEV(baslik), 44, 80);
     if(alt){ x.fillStyle = '#d3def3'; x.font = "700 30px 'DM Sans'"; x.fillText(kisaltilmis(alt, 760), 44, 112 - 2); }
     dugme(Wc - 140, 22, 110, 76, '✕', kapat, 'koyu');
     if(T.g !== 'ara') dugme(Wc - 330, 22, 175, 76, '🔍 Ara', () => { T.g = 'ara'; ciz(); }, 'koyu');
@@ -64,7 +65,7 @@ export function tamKur(o){
     if(T.g === 'liste'){
       cerceve('NUTUK · TAM METİN', `${B.length} bölüm · vesikalar dahil · 1927`);
       let y = 150;
-      if(T.kaldi && B[T.kaldi.b] && B[T.kaldi.b].kisimlar[T.kaldi.k]){ const K = B[T.kaldi.b].kisimlar[T.kaldi.k]; dugme(60, y, Wc - 120, 70, `▶︎ Kaldığın yerden: ${B[T.kaldi.b].romen}. bölüm · ${kisaltilmis(K.baslik, 900)}`, () => { Object.assign(T, { g:'oku', b:T.kaldi.b, k:T.kaldi.k, s:T.kaldi.s || 0 }); ciz(); }, 'ana'); y += 86; }
+      if(T.kaldi && B[T.kaldi.b] && B[T.kaldi.b].kisimlar[T.kaldi.k]){ const K = B[T.kaldi.b].kisimlar[T.kaldi.k]; dugme(60, y, Wc - 120, 70, `▶︎ ${EN ? `Where you left off: chapter ${B[T.kaldi.b].romen}` : `Kaldığın yerden: ${B[T.kaldi.b].romen}. bölüm`} · ${kisaltilmis(K.baslik, 900)}`, () => { Object.assign(T, { g:'oku', b:T.kaldi.b, k:T.kaldi.k, s:T.kaldi.s || 0 }); ciz(); }, 'ana'); y += 86; }
       const yar = Math.ceil(B.length / 2), gen = (Wc - 140) / 2, boy = Math.min(80, (Hc - 170 - y) / yar);
       B.forEach((b, i) => { const sx = 60 + (i < yar ? 0 : gen + 20), sy = y + (i % yar) * boy;
         yuvarlak(x, sx, sy, gen, boy - 8, 12); x.fillStyle = '#fff'; x.fill(); x.strokeStyle = '#e2d8c6'; x.lineWidth = 2; x.stroke();
@@ -73,13 +74,13 @@ export function tamKur(o){
         bolgeler.push({ x:sx, y:sy, w:gen, h:boy - 8, fn:() => { Object.assign(T, { g:'kisim', b:i, ks:0 }); ciz(); } }); });
     } else if(T.g === 'kisim'){
       const b = B[T.b], K = b.kisimlar, n = 10, top = Math.max(1, Math.ceil(K.length / n));
-      cerceve(`${b.romen}. BÖLÜM`, b.baslik); dugme(60, 145, 200, 66, '‹ Bölümler', () => { T.g = 'liste'; ciz(); });
+      cerceve(BL(b.romen), b.baslik); dugme(60, 145, 200, 66, '‹ Bölümler', () => { T.g = 'liste'; ciz(); });
       x.fillStyle = RENK.muted; x.font = "700 30px 'DM Sans'"; x.fillText(`${K.length} kısım`, 290, 188);
       K.slice(T.ks * n, T.ks * n + n).forEach((k, i) => { const ki = T.ks * n + i; satir(230 + i * 84, k.harf || String(ki + 1), k.baslik, () => { Object.assign(T, { g:'oku', k:ki, s:0 }); ciz(); }, T.kaldi && T.kaldi.b === T.b && T.kaldi.k === ki); });
       sayfaAlt(T.ks + 1, top, () => { T.ks = Math.max(0, T.ks - 1); ciz(); }, () => { T.ks = Math.min(top - 1, T.ks + 1); ciz(); });
     } else if(T.g === 'oku'){
       const b = B[T.b], K = b.kisimlar[T.k], S = sayfalar(T.b, T.k); T.s = Math.min(T.s, S.length - 1);
-      cerceve(`${b.romen}. BÖLÜM · ${K.harf || ''}`, K.baslik); dugme(60, 140, 190, 62, '‹ Kısımlar', () => { T.g = 'kisim'; T.ks = Math.floor(T.k / 10); ciz(); });
+      cerceve(`${BL(b.romen)} · ${K.harf || ''}`, K.baslik); dugme(60, 140, 190, 62, '‹ Kısımlar', () => { T.g = 'kisim'; T.ks = Math.floor(T.k / 10); ciz(); });
       x.fillStyle = RENK.deep; x.font = "800 36px 'DM Sans'"; x.fillText(kisaltilmis(K.baslik, Wc - 330), 280, 184);
       x.fillStyle = '#1a1a2e'; x.font = "500 38px 'DM Sans'"; let y = 262;
       const vurgu = T.q && T.vurgu != null ? T.vurgu : -1;
@@ -140,7 +141,7 @@ export function tamKur(o){
     if(e.key === 'Escape'){ kapat(); return true; }
     if(T.g === 'oku' && (e.key === 'ArrowRight' || e.key === ' ')){ e.preventDefault(); cevir(1); return true; }
     if(T.g === 'oku' && e.key === 'ArrowLeft'){ cevir(-1); return true; }
-    if(T.g === 'ara' && veri){ if(e.key === 'Backspace'){ T.q = T.q.slice(0, -1); ara(); return true; } if(e.key.length === 1 && /[\p{L} ]/u.test(e.key)){ yaz(e.key.toLocaleUpperCase('tr')); return true; } }
+    if(T.g === 'ara' && veri){ if(e.key === 'Backspace'){ T.q = T.q.slice(0, -1); ara(); return true; } if(e.key.length === 1 && /[\p{L} ]/u.test(e.key)){ yaz(e.key.toLocaleUpperCase(EN ? 'en' : 'tr')); return true; } }
     return true; // açıkken salonun yürüme tuşları çalışmasın
   }
   const dokunPx = (px, py) => dokun(mesh.localToWorld(new THREE.Vector3((px / Wc - .5) * PW, (.5 - py / Hc) * PH, 0))); // test/çekim için

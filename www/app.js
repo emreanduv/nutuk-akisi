@@ -210,7 +210,7 @@
   }
   function renderMyths(){
     const H = { belgesiz:['❌ Belgesi yok', '#c0262d'], tartismali:['🟡 Tartışmalı', '#946300'], belgeli:['✅ Belgeli', '#1c7f46'] };
-    $('#mythList').innerHTML = NA.dogrumu().map(f => `<details class="myth" style="--h:${(H[f.hukum] || H.tartismali)[1]}"><summary><b>“${esc(f.soz)}”</b><span class="mh">${(H[f.hukum] || H.tartismali)[0]}</span></summary><p><b>📜 Belgeler:</b> ${esc(f.kanit)}</p><p><b>🎓 Not:</b> ${esc(f.tarihci)}</p><p class="mk">${esc(f.kisaca)}</p><small class="tc-n">Nerede görülür: ${esc(f.nerede)}</small></details>`).join('');
+    $('#mythList').innerHTML = NA.dogrumu().map(f => `<details class="myth" style="--h:${(H[f.hukum] || H.tartismali)[1]}"><summary><b>“${esc(f.soz)}”</b><span class="mh">${(H[f.hukum] || H.tartismali)[0]}</span></summary><p><b>📜 Belgeler:</b> ${esc(f.kanit)}</p><p><b>🎓 Not:</b> ${esc(f.tarihci)}</p><p class="mk">${esc(f.kisaca)}</p><small class="tc-n">${NA.T('Nerede görülür: {0}', esc(f.nerede))}</small></details>`).join('');
   }
   function renderTerms(){
     const E = NA.ekler();

@@ -264,6 +264,7 @@ mark{background:var(--isaret);color:inherit;border-radius:3px;padding:0 2px}
 .rh-sat{padding:10px 12px;border-radius:12px;background:var(--yuz);box-shadow:0 0 0 1px var(--line)}
 .rh-sat.yeni{box-shadow:0 0 0 2px var(--gold);background:#fff8e6}
 .rh-sat.yeni b::after{content:' · YENİ';font-size:11px;letter-spacing:.6px;color:var(--altin-yazi)}
+html[lang=en] .rh-sat.yeni b::after{content:' · NEW'}
 .rh-sat b{display:block;font-weight:900}.rh-sat p{margin:3px 0 0;font-size:14px;color:var(--metin2)}
 .ayarlar{max-width:680px;margin:0 auto}
 .ay-grup{margin:0 0 14px;border-radius:14px;overflow:hidden;background:var(--yuz);box-shadow:0 0 0 1px var(--line),0 3px 0 #0000000d}
