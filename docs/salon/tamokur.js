@@ -145,5 +145,5 @@ export function tamKur(o){
     return true; // açıkken salonun yürüme tuşları çalışmasın
   }
   const dokunPx = (px, py) => dokun(mesh.localToWorld(new THREE.Vector3((px / Wc - .5) * PW, (.5 - py / Hc) * PH, 0))); // test/çekim için
-  return { ac, kapat, dokun, dokunPx, tus, cevir, acik:() => mesh.visible, okuyorMu:() => mesh.visible && T.g === 'oku', mesh };
+  return { sonuc:() => T.sonuc.length, ac, kapat, dokun, dokunPx, tus, cevir, acik:() => mesh.visible, okuyorMu:() => mesh.visible && T.g === 'oku', mesh };
 }

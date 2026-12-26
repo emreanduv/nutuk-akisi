@@ -365,16 +365,24 @@ def salon(o, b):
         js(f"__salon.kart({i})"); js("CanvasRenderingContext2D.prototype.fillText = __asil")
         if i == 1 and "HÂKİMİYET BİLÂKAYDÜŞART MİLLETİNDİR" not in pg.evaluate("__yazi"): o.ekle("salon, levha kartı", "ÖZGÜN SÖZÜN BÜYÜK HARFİ BOZUK", str(pg.evaluate("__yazi"))[:200])
         if i == 1:   # kart her iki yönde de ekrana sığar; açıkken döndürülünce de
-            for en, boy in (o.boy, o.boy[::-1], o.boy):
-                pg.set_viewport_size({"width": en, "height": boy}); pg.wait_for_function(f"innerWidth === {en}"); pg.wait_for_timeout(300); kart = pg.evaluate("__salon.kartEn()")
-                if kart > 1: o.ekle("salon, hikâye kartı", "KART EKRANDAN TAŞIYOR", f"{en}x{boy}: {kart:.2f}")
+            for en, boy, guvenli in ((*o.boy, 0), (*o.boy[::-1], 0), (844, 390, 0), (844, 390, 21), (667, 375, 0), (*o.boy, 0)):   # guvenli: iPhone'un alt çizgisi
+                js("document.querySelector('.alt').style.bottom = %s" % (f"'{12 + guvenli}px'" if guvenli else "''"))
+                pg.set_viewport_size({"width": en, "height": boy}); pg.wait_for_function(f"innerWidth === {en}"); pg.wait_for_timeout(300); js("dispatchEvent(new Event('resize'))"); kart = pg.evaluate("__salon.kartEn()")
+                if os.environ.get("KARE"): print(en, boy, guvenli, {a: round(v, 3) for a, v in kart.items()}); pg.screenshot(path=os.path.join(os.environ["KARE"], f"{o.dil}-kart-{en}x{boy}-{guvenli}.png"))
+                if kart["en"] > 1: o.ekle("salon, hikâye kartı", "KART EKRANDAN TAŞIYOR", f"{en}x{boy}: {kart['en']:.2f}")
+                if boy <= 500 and (kart["alt"] > kart["cubuk"] or kart["ust"] < kart["bant"]): o.ekle("salon, hikâye kartı", "KART BANDIN YA DA ÇUBUĞUN ALTINDA", f"{en}x{boy}+{guvenli}: kart {kart['ust']:.0f}-{kart['alt']:.0f}, boş yer {kart['bant']:.0f}-{kart['cubuk']:.0f}")
         tuval_topla(o, pg, f"salon tuvali, hikâye {i + 1}", 8)
         if os.environ.get("KARE"): m(f"hikâye {i + 1}", 5, "#bolum")
         js("__salon.kapat()")
     js("__salon.bilek()"); tuval_topla(o, pg, "salon tuvali, bilek panosu", 5)
     js("__salon.tam()"); pg.wait_for_function("window.__tuval.say > 40", timeout=60000); tuval_topla(o, pg, "salon tuvali, tam metin", 40); m("tam metin açık", 3, "body.tam-acik #vr")
     for ad, xy in (("kısımlar", (300, 250)), ("okuma", (300, 270))): js(f"__salon.tamPx({xy[0]}, {xy[1]})"); tuval_topla(o, pg, "salon tuvali, tam metin " + ad, 12); m("tam metin " + ad, 3, "body.tam-acik #vr")
-    js("__salon.tamPx(1350, 60); for (const h of '%s') __salon.tamTus(h)" % ARANAN[o.dil].upper()); tuval_topla(o, pg, "salon tuvali, tam metin arama", 40); m("tam metin arama", 3, "body.tam-acik #vr"); js("__salon.tamPx(300, 500)"); tuval_topla(o, pg, "salon tuvali, tam metin aranan yer", 12); ctx.close()
+    js("__salon.tamPx(1350, 60); for (const h of '%s') __salon.tamTus(h)" % ARANAN[o.dil].upper())
+    if o.dil == "en":   # I, i, ı ve İ hangi klavyeyle yazılırsa yazılsın aynı yeri bulur
+        say = {h: pg.evaluate("(h) => { for (let i = 0; i < 28; i++) __salon.tamTus('Backspace'); for (const k of 's' + h + 'vas') __salon.tamTus(k); return __salon.tamSonuc(); }", h) for h in "iIıİ"}
+        if not say["i"] or len(set(say.values())) > 1: o.ekle("salon, tam metin arama", "I/i/ı/İ AYNI SONUCU VERMİYOR", str(say))
+        js("for (let i = 0; i < 28; i++) __salon.tamTus('Backspace'); for (const h of '%s') __salon.tamTus(h)" % ARANAN["en"].upper())
+    tuval_topla(o, pg, "salon tuvali, tam metin arama", 40); m("tam metin arama", 3, "body.tam-acik #vr"); js("__salon.tamPx(300, 500)"); tuval_topla(o, pg, "salon tuvali, tam metin aranan yer", 12); ctx.close()
 
 
 def uygulamada_salon(o, b):   # uygulamanın içindeki salon (iframe) ve temayla değişen "Uygulamaya dön" düğmesi

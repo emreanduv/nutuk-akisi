@@ -432,7 +432,7 @@ const HIKAYE = [
     metin:"Nutuk, okunduğu yıl Arap harfleriyle basıldı. Konuşmanın yanında Vesikalar adlı ikinci bir cilt vardı: Paşa'nın konuşmada dayandığı telgraf ve belgeler. Masadaki kırmızı kitaba dokun: bütün metin, vesikalar dahil, okuyucuda açılır.",
     not:"Kürsüdeki perde 18 bölümlük özeti satır satır anlatır; kitap ise 1927 metninin tamamıdır." },
 ];
-const noktalar = []; let acikKart = null, hkT, hkMesh;
+const noktalar = []; let acikKart = null, hkT, hkMesh, kartY = 0;
 const [hkC, hkX] = tuval(1280, 900);
 function hikayeNoktalari(){
   const [ic, ix] = tuval(128, 128); const g = ix.createRadialGradient(64, 64, 4, 64, 64, 62); g.addColorStop(0, 'rgba(255,240,180,1)'); g.addColorStop(.35, 'rgba(224,176,74,.92)'); g.addColorStop(1, 'rgba(224,176,74,0)');
@@ -458,17 +458,24 @@ function kartAc(h){
   x.textAlign = 'right'; x.fillStyle = '#6b6352'; x.font = "700 28px 'DM Sans'"; x.fillText('kapatmak için karta dokun · Bir Mr. Anduv! yapımıdır.', Wc - 40, Hc - 34); x.textAlign = 'left';
   hkT.needsUpdate = true;
   const kafa = new THREE.Vector3(), yon = new THREE.Vector3(); camera.getWorldPosition(kafa); camera.getWorldDirection(yon); yon.y = 0; yon.normalize();
-  hkMesh.position.copy(kafa).addScaledVector(yon, 1.5); hkMesh.position.y = kafa.y - .1; hkMesh.lookAt(kafa.x, hkMesh.position.y, kafa.z); kartOlcek(); hkMesh.visible = true;
+  hkMesh.position.copy(kafa).addScaledVector(yon, 1.5); kartY = hkMesh.position.y = kafa.y - .1; hkMesh.lookAt(kafa.x, hkMesh.position.y, kafa.z); kartOlcek(); hkMesh.visible = true;
 }
 // Dik telefonda görüş dar: kart ekranın eni kadar küçülür (VR'da gerçek boy)
 // Baş eğikken (pitch) kartın bir kenarı yaklaşıp genişler; hesap o en yakın köşeye göredir.
 function kartOlcek(){
   if(!hkMesh) return;
-  const e = .96 * Math.tan(camera.fov * Math.PI / 360) * camera.aspect, s = Math.sin(pitch);
-  hkMesh.scale.setScalar(renderer.xr.isPresenting ? 1 : Math.min(1, e * (1.5 * Math.cos(pitch) - .1 * s) / (.8 + e * .5625 * Math.abs(s))));
+  const vr = renderer.xr.isPresenting, t = Math.tan(camera.fov * Math.PI / 360), e = .96 * t * camera.aspect, s = Math.sin(pitch), yatay = !vr && innerHeight <= 500 && camera.aspect > 1;
+  let boy = vr ? 1 : Math.min(1, e * (1.5 * Math.cos(pitch) - .1 * s) / (.8 + e * .5625 * Math.abs(s))), kay = 0;
+  if(yatay){   // yan tutulan telefon: kart üst bant ile kumanda çubuğunun arasına sığar (çubuğun gerçek yeri ölçülür, güvenli alan içinde)
+    const c = $('.alt').getBoundingClientRect(), ust = $('.band').getBoundingClientRect().bottom + 6, alt = (c.height ? c.top : innerHeight) - 6;
+    const yer = (px) => 1.5 * Math.tan(Math.max(-1.4, Math.min(1.4, pitch + Math.atan((1 - 2 * px / innerHeight) * t)))) + .1;   // ekrandaki piksel → kart düzlemindeki yükseklik (kartın olağan ortasına göre)
+    const a = yer(alt), u = yer(ust); boy = Math.min(boy, (u - a) / 1.125); kay = Math.min(Math.max(0, a + .5625 * boy), u - .5625 * boy);
+  }
+  hkMesh.scale.setScalar(boy); if(acikKart) hkMesh.position.y = kartY + kay;
+  document.body.classList.toggle('kart-yatay', yatay && !!acikKart);
 }
 renderer.xr.addEventListener('sessionstart', kartOlcek); renderer.xr.addEventListener('sessionend', kartOlcek);
-function kartKapat(){ acikKart = null; if(hkMesh) hkMesh.visible = false; }
+function kartKapat(){ acikKart = null; document.body.classList.remove('kart-yatay'); if(hkMesh) hkMesh.visible = false; }
 
 // ── sol bilek panosu: bölüm, ilerleme, Ankara saati ──
 const [bkC, bkX] = tuval(768, 384); let bkT = null;
@@ -612,7 +619,7 @@ function boyut(){ camera.aspect = innerWidth / innerHeight; camera.fov = camera.
 addEventListener('resize', boyut); boyut();
 
 // mağaza görselleri için kamera kancası (?cekim=1)
-if(new URLSearchParams(location.search).has('cekim')) window.__salon = { bak:(y, p) => { yaw = y; pitch = p; }, git:(x, z) => { rig.position.set(x, 0, z); }, bolumAc:(i) => bolumAc(i), ileri:(n) => { for(let k = 0; k < n; k++) git(1); }, fov:(f) => { camera.fov = f; camera.updateProjectionMatrix(); }, kart:(i) => kartAc(HIKAYE[i]), tam:() => tamAc(), tamPx:(x, y) => TAM.dokunPx(x, y), tamTus:(k) => TAM.tus({ key:k, preventDefault(){} }), kapat:() => kartKapat(), kartEn:() => { camera.updateMatrixWorld(true); hkMesh.updateMatrixWorld(true); return Math.max(...[[-.8, -.5625], [.8, -.5625], [-.8, .5625], [.8, .5625]].flatMap(([x, y]) => { const p = new THREE.Vector3(x, y, 0).applyMatrix4(hkMesh.matrixWorld).project(camera); return [Math.abs(p.x), Math.abs(p.y)]; })); }, durum:() => ({ ...durum }), bugun:() => bugunSatiri(), dilim:() => DILIM_AD[dilimBul()], bilek:() => { if(!bkT) bilekModeli(); bilekCiz(); return bkC.toDataURL(); } };
+if(new URLSearchParams(location.search).has('cekim')) window.__salon = { bak:(y, p) => { yaw = y; pitch = p; }, git:(x, z) => { rig.position.set(x, 0, z); }, bolumAc:(i) => bolumAc(i), ileri:(n) => { for(let k = 0; k < n; k++) git(1); }, fov:(f) => { camera.fov = f; camera.updateProjectionMatrix(); }, kart:(i) => kartAc(HIKAYE[i]), tam:() => tamAc(), tamPx:(x, y) => TAM.dokunPx(x, y), tamTus:(k) => TAM.tus({ key:k, preventDefault(){} }), kapat:() => kartKapat(), kartEn:() => { camera.updateMatrixWorld(true); hkMesh.updateMatrixWorld(true); const K = [[-.8, -.5625], [.8, -.5625], [-.8, .5625], [.8, .5625]].map(([x, y]) => new THREE.Vector3(x, y, 0).applyMatrix4(hkMesh.matrixWorld).project(camera)), Y = K.map(p => (1 - p.y) / 2 * innerHeight); return { en:Math.max(...K.flatMap(p => [Math.abs(p.x), Math.abs(p.y)])), ust:Math.min(...Y), alt:Math.max(...Y), boy:hkMesh.scale.x, kay:hkMesh.position.y - kartY, bant:$('.band').getBoundingClientRect().bottom, cubuk:$('.alt').getBoundingClientRect().top }; }, tamSonuc:() => TAM.sonuc(), durum:() => ({ ...durum }), bugun:() => bugunSatiri(), dilim:() => DILIM_AD[dilimBul()], bilek:() => { if(!bkT) bilekModeli(); bilekCiz(); return bkC.toDataURL(); } };
 
 // ── VR düğmesi ──
 async function vrHazirla(){
