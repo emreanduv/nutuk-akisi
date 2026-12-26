@@ -72,3 +72,14 @@ D2.update({
 "Perdenin altındaki 🎧 düğmesine nişan alıp tetikle: o bölümün okuması başlar, bir daha tetiklersen durur. Seslendiren bir anlatıcıdır, Atatürk'ün sesi değildir.": "Aim at the 🎧 button under the screen and pull the trigger: the reading of that chapter starts; pull again to stop. It is read by a narrator, not Atatürk's own voice.",
 "Tetik sonraki satıra geçer, kavrama geri alır. Perdenin altındaki ◀︎ ⏵︎ ▶︎ düğmelerine nişan alıp da tetikleyebilirsin; ⏵︎ satırları kendiliğinden akıtır, 🎧 bölümü sesli okur.": "The trigger goes to the next line, the grip goes back. You can also aim at the ◀︎ ⏵︎ ▶︎ buttons under the screen; ⏵︎ makes the lines flow by themselves, 🎧 reads the chapter aloud."
 })
+
+# 26 Aralık 2026: salon kartı ve Tam Metin okuyucusu
+D2.update({
+"BİLİYOR MUYDUN?": "DID YOU KNOW?",
+"NUTUK · TAM METİN": "NUTUK · FULL TEXT",
+"boşluk": "space",
+"temizle": "clear",
+"gece": "night",
+"sabah": "morning",
+"ikindi": "afternoon",
+})

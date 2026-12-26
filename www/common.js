@@ -23,6 +23,8 @@ window.NA = (function(){
     if(s < 86400) return `${Math.round(s / 3600)} saat önce`;
     return `${Math.round(s / 86400)} gün önce`;
   }
+  // Kalıplı çeviri: içine İngilizce içerik (başlık, eser adı) giren cümlede sözlük kalıbı eşleşmez; önce kalıp çevrilir, sonra değer konur
+  const T = (s, ...v) => (window.DIL ? DIL.t(s) : s).replace(/\{(\d)\}/g, (_, i) => v[i] ?? '');
   const num = (n) => Number(n).toLocaleString('tr-TR');
 
   // ───────── tarihler: "1919-05-19" · "1919-05" · "1919" ─────────
@@ -186,7 +188,7 @@ window.NA = (function(){
   }
   function cumhuriyetYili(){ const n = ist(), y = n.getFullYear(), done = (n.getMonth() > 9 || (n.getMonth() === 9 && n.getDate() >= 29)) ? y - 1923 : y - 1924; return done + 1; }
 
-  return { API_BASE, NATIVE, OFFLINE, plugin, qs, esc, two, ist, hm, ago, num, DAYS, DAYS_LONG, MONTHS, MONTHS_LONG, parts, dateLabel, decYear, mmdd, yas, yilOnce,
+  return { API_BASE, NATIVE, OFFLINE, plugin, qs, esc, two, ist, hm, ago, T, num, DAYS, DAYS_LONG, MONTHS, MONTHS_LONG, parts, dateLabel, decYear, mmdd, yas, yilOnce,
            KIND, kindColor, zemin, kindIcon, kindChip, voiceOf, line, lineText, originals, morse, wave, eskiHarf,
            state, start, onUpdate, loadCorpus, loadNews, loadCanli, post, metinler, metin, kadro, ekler, news, esle, sayfa, dogrumu, ses, kronoloji,
            daily, dizi, diziBugun, tarihteBugun, siradakiGun, cumhuriyetYili };

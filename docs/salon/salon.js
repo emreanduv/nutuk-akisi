@@ -5,7 +5,7 @@ import { yardimKur } from './yardim.js';
 import { tamKur } from './tamokur.js';
 
 const $ = (s) => document.querySelector(s);
-const EN_DIL = !!(window.DIL && DIL.kod === 'en');
+const EN_DIL = !!(window.DIL && DIL.kod === 'en'), CEV = (s) => window.DIL ? DIL.t(s) : s;
 const AY = EN_DIL ? ['January','February','March','April','May','June','July','August','September','October','November','December'] : ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
 const tarihYaz = (t) => { const [y, m, d] = String(t).split('-').map(Number); return d ? `${d} ${AY[m - 1]} ${y}` : m ? `${AY[m - 1]} ${y}` : String(y); };
 const RENK = { ink:'#1c2a44', deep:'#101c33', red:'#c8102e', gold:'#e0b04a', paper:'#fbf7ef', paper2:'#f1eadc', teal:'#0f766e', navy:'#132545', navy2:'#162b52', muted:'#5b6270' };
@@ -139,7 +139,7 @@ function perdeCiz(){
     boy += 6; x.fillStyle = '#1a1a2e'; let y = 300 + boy; for(const l of O){ x.fillText(l, L + 70, y); y += boy * 1.18; }
     if(s.s){ x.font = `italic 600 ${Math.max(38, boy * 0.62) | 0}px 'DM Sans'`; x.fillStyle = RENK.teal; y += 24; const SS = sar(x, '≈ ' + s.s, GEN - 70); for(const l of SS.slice(0, 4)){ x.fillText(l, L + 70, y); y += Math.max(38, boy * 0.62) * 1.25; } }
   } else { // anlatım
-    x.fillStyle = '#5a6476'; x.font = "800 40px 'DM Sans'"; x.fillText(M.baslik + ' · anlatım', L, 240);
+    x.fillStyle = '#5a6476'; x.font = "800 40px 'DM Sans'"; x.fillText(M.baslik + (EN_DIL ? ' · narration' : ' · anlatım'), L, 240);
     let boy = 86, A; do { x.font = `600 ${boy}px 'DM Sans'`; A = sar(x, s.a, GEN); boy -= 4; } while(A.length * boy * 1.3 > 620 && boy > 40);
     boy += 4; x.fillStyle = '#3c4a5e'; let y = 330 + boy * 0.4; for(const l of A){ x.fillText(l, L, y); y += boy * 1.3; }
   }
@@ -449,11 +449,11 @@ function kartAc(h){
   x.clearRect(0, 0, Wc, Hc); yuvarlak(x, 4, 4, Wc - 8, Hc - 8, 18); x.fillStyle = RENK.paper; x.fill();
   x.save(); yuvarlak(x, 4, 4, Wc - 8, Hc - 8, 18); x.clip(); for(let i = 0; i < Wc; i += 80){ x.fillStyle = i / 80 % 2 ? RENK.navy2 : RENK.navy; x.fillRect(i, 0, 80, 110); } x.fillStyle = RENK.red; x.fillRect(0, 110, Wc, 8); x.restore();
   x.strokeStyle = '#c8bc9a'; x.lineWidth = 4; yuvarlak(x, 4, 4, Wc - 8, Hc - 8, 18); x.stroke();
-  x.fillStyle = '#f2c870'; let bb = 46; do { x.font = `900 ${bb}px 'DM Sans'`; bb -= 2; } while(x.measureText(h.baslik.toLocaleUpperCase('tr')).width > 760 && bb > 26); x.fillText(h.baslik.toLocaleUpperCase('tr'), 40, 72);
+  x.fillStyle = '#f2c870'; let bb = 46; do { x.font = `900 ${bb}px 'DM Sans'`; bb -= 2; } while(x.measureText(CEV(h.baslik).toLocaleUpperCase(EN_DIL ? 'en' : 'tr')).width > 760 && bb > 26); x.fillText(CEV(h.baslik).toLocaleUpperCase(EN_DIL ? 'en' : 'tr'), 40, 72);
   x.textAlign = 'right'; x.fillStyle = '#d3def3'; x.font = "700 32px 'DM Sans'"; x.fillText(h.alt, Wc - 40, 70); x.textAlign = 'left';
-  x.fillStyle = RENK.ink; x.font = "500 42px 'DM Sans'"; let y = 190; for(const l of sar(x, h.metin, 1190).slice(0, 9)){ x.fillText(l, 46, y); y += 56; }
+  x.fillStyle = RENK.ink; x.font = "500 42px 'DM Sans'"; let y = 190; for(const l of sar(x, CEV(h.metin), 1190).slice(0, 9)){ x.fillText(l, 46, y); y += 56; }
   x.fillStyle = RENK.gold; x.fillRect(40, y + 2, 1200, 4); y += 58; x.fillStyle = RENK.teal; x.font = "800 32px 'DM Sans'"; x.fillText('BİLİYOR MUYDUN?', 46, y); y += 48;
-  x.fillStyle = '#3c4a5e'; x.font = "italic 500 36px 'DM Sans'"; for(const l of sar(x, h.not, 1190).slice(0, 3)){ x.fillText(l, 46, y); y += 48; }
+  x.fillStyle = '#3c4a5e'; x.font = "italic 500 36px 'DM Sans'"; for(const l of sar(x, CEV(h.not), 1190).slice(0, 3)){ x.fillText(l, 46, y); y += 48; }
   x.textAlign = 'right'; x.fillStyle = '#6b6352'; x.font = "700 28px 'DM Sans'"; x.fillText('kapatmak için karta dokun · Bir Mr. Anduv! yapımıdır.', Wc - 40, Hc - 34); x.textAlign = 'left';
   hkT.needsUpdate = true;
   const kafa = new THREE.Vector3(), yon = new THREE.Vector3(); camera.getWorldPosition(kafa); camera.getWorldDirection(yon); yon.y = 0; yon.normalize();
