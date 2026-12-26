@@ -552,6 +552,7 @@ function secFare(e, tur){
 }
 // uygulamanın içinde Esc salondan çıkarır; önce açık olan pencere (tam metin panosu, yardım) kapanır
 const pencereAcik = () => TAM.acik() || [...document.querySelectorAll('button')].some((d) => /^[✕×]\uFE0E?$/.test(d.textContent.trim()) && d.getClientRects().length);
+if(UYG) addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('a[href*="gizlilik"]'); if(a && a.host === location.host) a.href = 'https://emreanduv.github.io/nutuk-akisi/gizlilik.html'; }, true); // uygulamanın içinde bu sayfa yok
 if(UYG) addEventListener('keydown', (e) => { if(e.key === 'Escape' && !e.repeat && !pencereAcik()) setTimeout(() => { if(!e.defaultPrevented) window.parent.postMessage('ns-kapat', location.origin); }); }, true);
 addEventListener('keydown', (e) => { sonKaynak = null; sesHazir(); if(TAM.acik() && TAM.tus(e)) return; if(e.key === 'ArrowRight' || e.key === ' '){ e.preventDefault(); git(1); } if(e.key === 'ArrowLeft') git(-1);
   const hiz = 0.25, ileri = new THREE.Vector3(-Math.sin(yaw), 0, -Math.cos(yaw)), sag = new THREE.Vector3(Math.cos(yaw), 0, -Math.sin(yaw));
