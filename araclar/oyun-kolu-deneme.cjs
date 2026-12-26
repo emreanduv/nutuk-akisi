@@ -47,6 +47,13 @@ let hata = 0; const h = (ok, m) => { console.log((ok ? 'tamam  ' : 'HATA   ') + 
   if (await sec('[data-salon]:not(button)', 'Salon kartına basıldı')) {
     await bekle(6000); const c = s.frames().find((f) => /\/salon\//.test(f.url())); h(!!c && !!(await c.$('.kol-odak')), 'kol 3B salonun düğmelerinde geziyor'); await foto('4-salon');
     await bas('b'); await bekle(500); h(await s.evaluate(() => document.querySelector('#salonKatman').hidden), 'B salondan çıktı');
+    const kapali = () => s.evaluate(() => document.querySelector('#salonKatman').hidden), ac = async () => { await s.evaluate(() => NA.salonAc()); await bekle(700); };
+    const yardimAcik = () => c.evaluate(() => { const e = document.elementFromPoint(innerWidth / 2, 160); return !!e && /1927'deki Meclis salonudur|Nasıl kullanılır/.test(e.closest('div').parentElement.innerText); });
+    await ac(); await s.evaluate(() => { document.querySelector('#salonCerceve').blur(); window.focus(); }); h(await s.evaluate(() => document.activeElement === document.body), 'odak uygulamada'); await s.keyboard.press('Escape'); await bekle(300); h(await kapali(), 'Esc salondan çıktı (odak uygulamada)');
+    await ac(); h(await s.evaluate(() => document.activeElement.id === 'salonCerceve'), 'odak salonun içinde');
+    await c.evaluate(() => dispatchEvent(new KeyboardEvent('keydown', { key: '?' }))); await bekle(300); h(await yardimAcik(), 'salonda yardım açıldı'); await foto('5-salon-yardim');
+    await s.keyboard.press('Escape'); await bekle(300); h(!(await kapali()), 'Esc önce yardımı kapattı, salon açık kaldı'); await foto('6-salon');
+    await s.keyboard.press('Escape'); await bekle(300); h(await kapali(), 'Esc salondan çıktı (odak salonun içinde)');
   }
   h(ph.length === 0, 'sayfa hatasız ' + ph.slice(0, 3).join(' | '));
   await b.close(); console.log('oyun-kolu-deneme hata=' + hata); process.exit(hata ? 1 : 0);
