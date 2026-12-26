@@ -12,7 +12,7 @@ export function tamKur(o){
   const T = Object.assign({ g:'liste', b:0, ks:0, k:0, s:0, q:'', sonuc:[], ss:0, kaldi:null }, (() => { try { const k = JSON.parse(localStorage.getItem(KAYIT) || 'null'); return k ? { kaldi:k } : {}; } catch(e){ return {}; } })());
   const kaydet = () => { try { localStorage.setItem(KAYIT, JSON.stringify({ b:T.b, k:T.k, s:T.s })); T.kaldi = { b:T.b, k:T.k, s:T.s }; } catch(e){} };
   const kisaltilmis = (t, gen) => { if(x.measureText(t).width <= gen) return t; while(t.length > 1 && x.measureText(t + '…').width > gen) t = t.slice(0, -1); return t + '…'; };
-  const kucuk = (s) => s.toLocaleLowerCase('tr');
+  const kucuk = (s) => { const k = s.toLocaleLowerCase('tr'); return EN ? k.replace(/ı/g, 'i') : k; };   // İngilizce metinde I harfi i ile eşleşir; uzunluk değişmez
 
   function yukle(){
     if(veri || yukleniyor) return yukleniyor;
@@ -141,7 +141,7 @@ export function tamKur(o){
     if(e.key === 'Escape'){ kapat(); return true; }
     if(T.g === 'oku' && (e.key === 'ArrowRight' || e.key === ' ')){ e.preventDefault(); cevir(1); return true; }
     if(T.g === 'oku' && e.key === 'ArrowLeft'){ cevir(-1); return true; }
-    if(T.g === 'ara' && veri){ if(e.key === 'Backspace'){ T.q = T.q.slice(0, -1); ara(); return true; } if(e.key.length === 1 && /[\p{L} ]/u.test(e.key)){ yaz(e.key.toLocaleUpperCase('tr')); return true; } }
+    if(T.g === 'ara' && veri){ if(e.key === 'Backspace'){ T.q = T.q.slice(0, -1); ara(); return true; } if(e.key.length === 1 && /[\p{L} ]/u.test(e.key)){ yaz(e.key.toLocaleUpperCase(EN ? 'en' : 'tr')); return true; } }
     return true; // açıkken salonun yürüme tuşları çalışmasın
   }
   const dokunPx = (px, py) => dokun(mesh.localToWorld(new THREE.Vector3((px / Wc - .5) * PW, (.5 - py / Hc) * PH, 0))); // test/çekim için

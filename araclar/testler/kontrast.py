@@ -361,7 +361,14 @@ def salon(o, b):
     for ad, i, n in (("başlık", 0, 0), ("özgün söz", 0, 3), ("bölüm 9", 8, 2), ("son bölüm", 17, 4)): js(f"__salon.bolumAc({i}); __salon.ileri({n})"); tuval_topla(o, pg, "salon tuvali, " + ad, 4); m("bölüm " + ad, 8, "#bolum")
     js("document.querySelector('#oto').click(); document.querySelector('#dinle').click()"); m("oto ve dinle açık", 8, "#oto.on"); js("document.querySelector('#oto').click(); document.querySelector('#dinle').click(); const v = document.querySelector('#vr'); v.disabled = false; v.textContent = '🥽 VR\\'a gir'"); m("VR düğmesi açık", 8, "#vr:enabled")
     for i in range(5):
-        js(f"__salon.kart({i})"); tuval_topla(o, pg, f"salon tuvali, hikâye {i + 1}", 8)
+        js("window.__yazi = []; const P = CanvasRenderingContext2D.prototype; window.__asil = P.fillText; P.fillText = function (...a) { __yazi.push(a[0]); return __asil.apply(this, a); }")
+        js(f"__salon.kart({i})"); js("CanvasRenderingContext2D.prototype.fillText = __asil")
+        if i == 1 and "HÂKİMİYET BİLÂKAYDÜŞART MİLLETİNDİR" not in pg.evaluate("__yazi"): o.ekle("salon, levha kartı", "ÖZGÜN SÖZÜN BÜYÜK HARFİ BOZUK", str(pg.evaluate("__yazi"))[:200])
+        if i == 1:   # kart her iki yönde de ekrana sığar; açıkken döndürülünce de
+            for en, boy in (o.boy, o.boy[::-1], o.boy):
+                pg.set_viewport_size({"width": en, "height": boy}); pg.wait_for_function(f"innerWidth === {en}"); pg.wait_for_timeout(300); kart = pg.evaluate("__salon.kartEn()")
+                if kart > 1: o.ekle("salon, hikâye kartı", "KART EKRANDAN TAŞIYOR", f"{en}x{boy}: {kart:.2f}")
+        tuval_topla(o, pg, f"salon tuvali, hikâye {i + 1}", 8)
         if os.environ.get("KARE"): m(f"hikâye {i + 1}", 5, "#bolum")
         js("__salon.kapat()")
     js("__salon.bilek()"); tuval_topla(o, pg, "salon tuvali, bilek panosu", 5)
