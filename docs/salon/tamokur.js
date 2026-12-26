@@ -44,7 +44,7 @@ export function tamKur(o){
     if(alt){ x.fillStyle = '#d3def3'; x.font = "700 30px 'DM Sans'"; x.fillText(kisaltilmis(alt, 760), 44, 112 - 2); }
     dugme(Wc - 140, 22, 110, 76, '✕', kapat, 'koyu');
     if(T.g !== 'ara') dugme(Wc - 330, 22, 175, 76, '🔍 Ara', () => { T.g = 'ara'; ciz(); }, 'koyu');
-    x.fillStyle = '#7d7461'; x.font = "700 26px 'DM Sans'"; x.textAlign = 'right'; x.fillText('Vikikaynak · kamu malı · Bir Mr. Anduv! yapımıdır.', Wc - 44, Hc - 28); x.textAlign = 'left';
+    x.fillStyle = '#6b6352'; x.font = "700 26px 'DM Sans'"; x.textAlign = 'right'; x.fillText('Vikikaynak · kamu malı · Bir Mr. Anduv! yapımıdır.', Wc - 44, Hc - 28); x.textAlign = 'left';
   }
   function sayfaAlt(sira, toplam, geri, ileri){
     dugme(60, Hc - 130, 180, 80, '◀︎', geri); dugme(260, Hc - 130, 180, 80, '▶︎', ileri, 'ana');
@@ -98,7 +98,7 @@ export function tamKur(o){
       dugme(60 + 4 * (kw + 4), 222 + 2 * (kh + 6), kw * 2, kh, '⌫ sil', () => { T.q = T.q.slice(0, -1); ara(); });
       dugme(60 + 6 * (kw + 4), 222 + 2 * (kh + 6), kw * 2, kh, 'temizle', () => { T.q = ''; ara(); });
       const R = T.sonuc, n = 6, top = Math.max(1, Math.ceil(R.length / n)), y0 = 470;
-      x.fillStyle = RENK.muted; x.font = "700 30px 'DM Sans'"; x.fillText(T.q.trim().length < 3 ? 'Örnek: SAKARYA, AMASYA, MİSAKIMİLLÎ' : R.length ? `${R.length >= 200 ? '200+' : R.length} sonuç` : 'Sonuç yok', 60, y0 - 10);
+      x.fillStyle = RENK.ink; x.font = "700 30px 'DM Sans'"; x.fillText(T.q.trim().length < 3 ? 'Örnek: SAKARYA, AMASYA, MİSAKIMİLLÎ' : R.length ? `${R.length >= 200 ? '200+' : R.length} sonuç` : 'Sonuç yok', 60, y0 - 10);
       R.slice(T.ss * n, T.ss * n + n).forEach((r, i) => { const b = B[r.b], K = b.kisimlar[r.k];
         satir(y0 + i * 84, b.romen + '.' + (K.harf || ''), `${K.baslik} — ${r.parca}`, () => { const S = sayfalar(r.b, r.k); const si = Math.max(0, S.findIndex(p => p.some(s => s.pi === r.pi))); Object.assign(T, { g:'oku', b:r.b, k:r.k, s:si, vurgu:r.pi }); ciz(); }); });
       if(R.length > n) sayfaAlt(T.ss + 1, top, () => { T.ss = Math.max(0, T.ss - 1); ciz(); }, () => { T.ss = Math.min(top - 1, T.ss + 1); ciz(); });
