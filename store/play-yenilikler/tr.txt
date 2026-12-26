@@ -1,5 +1,7 @@
-Müzik açıkken yaşanan takılma giderildi, oyun yeniden akıcı.
+Yazılar artık daha rahat okunuyor.
 
-- Salondaki Türk bayrağı 2893 sayılı Bayrak Kanunu'nun ölçülerine birebir uyuyor.
-- Kendi sesinle dinle: başka bir uygulamadan ses çalarken uygulama onu durdurmaz.
-- Küçük düzeltmeler ve iyileştirmeler.
+- Gündüz ve gece görünümünde zor okunan yazıların renkleri düzeltildi.
+- Salondaki hikâye kartları telefon ekranına sığıyor; telefonu yan tutunca düğmelerin altında kalmıyor.
+- İngilizcede Türkçe kalan yazılar çevrildi.
+- İngilizcede salondaki kitapta I harfiyle arama düzeldi.
+- Uygulamanın simgesi yenilendi.
