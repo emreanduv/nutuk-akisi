@@ -83,7 +83,7 @@ window.Dinle = (function () {
         '<p class="hint">' + esc(T('Seslendiren: anlatıcı. Atatürk\'ün kendi sesi değildir.')) + '</p>' +
         (M.length ? '<button class="dn-hepsi" data-dn-hepsi>' + OYNA + ' ' + esc(T('Hepsini sırayla dinle')) + ' · ' + M.length + ' ' + esc(T('metin')) + (toplam ? ' · ' + Math.round(toplam / 60) + ' ' + esc(T('dk')) : '') + '</button>' : '') +
         '</div><ol class="dn-liste">' + M.map((m, i) =>
-          '<li><button class="dn-sat" data-dinle="' + esc(m.id) + '"></button><div class="dn-yazi" data-t="' + esc(m.id) + '"><b>' + esc(m.baslik) + '</b><small>' +
+          '<li><button class="dn-sat" data-dinle="' + esc(m.id) + '"></button><div class="dn-yazi" role="button" tabindex="0" onkeydown="if(event.key===\'Enter\'){event.preventDefault();this.click()}" data-t="' + esc(m.id) + '"><b>' + esc(m.baslik) + '</b><small>' +
           esc([m.yer, m.tarih ? (window.NA && NA.dateLabel ? NA.dateLabel(m.tarih) : m.tarih) : ''].filter(Boolean).join(' · ')) + (sure(m.id) ? ' · ' + dk(sure(m.id)) : '') +
           '</small></div></li>').join('') + '</ol>';
     }

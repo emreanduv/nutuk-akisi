@@ -38,9 +38,15 @@
     clearTimeout(salonAc.t); if(!salonAc.hazir) salonAc.t = setTimeout(() => k.classList.add('yedek'), 8000);
     try { f.contentWindow && f.contentWindow.focus(); } catch(e){}
   }
-  function salonKapat(){ $('#salonKatman').hidden = true; document.documentElement.classList.remove('salon-acik'); }
+  function salonKapat(){
+    $('#salonCerceve').blur(); window.focus(); // yoksa tuşlar gizli salona gitmeyi sürdürür (Esc sayfada çalışmaz, oklar salonun kaldığı yeri değiştirir)
+    $('#salonKatman').hidden = true; document.documentElement.classList.remove('salon-acik'); }
   $('#salonKapat').addEventListener('click', salonKapat);
-  addEventListener('keydown', (e) => { if(e.code === 'Escape' && !e.defaultPrevented && !$('#salonKatman').hidden){ e.preventDefault(); salonKapat(); } }); // odak salonun içindeyken salon.js 'ns-kapat' yollar
+  addEventListener('keydown', (e) => { if(e.code === 'Escape' && !e.defaultPrevented && !$('#salonKatman').hidden){
+    e.preventDefault(); const w = $('#salonCerceve').contentWindow;
+    if(!salonAc.hazir || e.repeat) { if(!e.repeat) salonKapat(); return; }
+    w.document.body.dispatchEvent(new w.KeyboardEvent('keydown', { key:'Escape', code:'Escape', bubbles:true, cancelable:true })); // salon önce kendi açık penceresini kapatır, yoksa 'ns-kapat' yollar
+  } });
   document.addEventListener('click', (e) => { const a = e.target.closest('[data-salon]'); if(a){ e.preventDefault(); salonAc(); } });
   addEventListener('message', (e) => { if(e.origin !== location.origin) return; if(e.data === 'ns-kapat') salonKapat(); if(e.data === 'ns-tam'){ salonKapat(); const t = document.querySelector('#tabs button[data-tab="tam"]'); if(t) t.click(); } if(e.data === 'ns-hazir'){ salonAc.hazir = true; clearTimeout(salonAc.t); $('#salonKatman').classList.remove('yedek'); } });
   NA.salonAc = salonAc;

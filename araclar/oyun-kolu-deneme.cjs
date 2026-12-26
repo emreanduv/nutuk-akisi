@@ -48,12 +48,17 @@ let hata = 0; const h = (ok, m) => { console.log((ok ? 'tamam  ' : 'HATA   ') + 
     await bekle(6000); const c = s.frames().find((f) => /\/salon\//.test(f.url())); h(!!c && !!(await c.$('.kol-odak')), 'kol 3B salonun düğmelerinde geziyor'); await foto('4-salon');
     await bas('b'); await bekle(500); h(await s.evaluate(() => document.querySelector('#salonKatman').hidden), 'B salondan çıktı');
     const kapali = () => s.evaluate(() => document.querySelector('#salonKatman').hidden), ac = async () => { await s.evaluate(() => NA.salonAc()); await bekle(700); };
-    const yardimAcik = () => c.evaluate(() => { const e = document.elementFromPoint(innerWidth / 2, 160); return !!e && /1927'deki Meclis salonudur|Nasıl kullanılır/.test(e.closest('div').parentElement.innerText); });
+    const yardimAcik = () => c.evaluate(() => [...document.querySelectorAll('[data-yh=kapatYardim]')].some((x) => x.getClientRects().length));
     await ac(); await s.evaluate(() => { document.querySelector('#salonCerceve').blur(); window.focus(); }); h(await s.evaluate(() => document.activeElement === document.body), 'odak uygulamada'); await s.keyboard.press('Escape'); await bekle(300); h(await kapali(), 'Esc salondan çıktı (odak uygulamada)');
     await ac(); h(await s.evaluate(() => document.activeElement.id === 'salonCerceve'), 'odak salonun içinde');
     await c.evaluate(() => dispatchEvent(new KeyboardEvent('keydown', { key: '?' }))); await bekle(300); h(await yardimAcik(), 'salonda yardım açıldı'); await foto('5-salon-yardim');
     await s.keyboard.press('Escape'); await bekle(300); h(!(await kapali()), 'Esc önce yardımı kapattı, salon açık kaldı'); await foto('6-salon');
     await s.keyboard.press('Escape'); await bekle(300); h(await kapali(), 'Esc salondan çıktı (odak salonun içinde)');
+    h(await s.evaluate(() => document.activeElement.id !== 'salonCerceve'), 'salondan çıkınca odak uygulamaya döndü');
+    const yer = () => c.evaluate(() => localStorage.getItem('ns.konum')), y1 = await yer(); for (let i = 0; i < 5; i++) await s.keyboard.press('ArrowRight'); await bekle(300); h(await yer() === y1, 'gizli salonun kaldığı yer değişmedi');
+    await ac(); await c.evaluate(() => dispatchEvent(new KeyboardEvent('keydown', { key: '?' }))); await bekle(300); await s.evaluate(() => { document.querySelector('#salonCerceve').blur(); window.focus(); });
+    await s.keyboard.press('Escape'); await bekle(300); h(!(await kapali()) && !(await yardimAcik()), 'Esc önce yardımı kapattı (odak uygulamada)'); await s.keyboard.press('Escape'); await bekle(300); h(await kapali(), 'sonra salondan çıktı');
+    const giz = await c.evaluate(() => { const a = document.createElement('a'); a.href = 'gizlilik.html'; document.body.appendChild(a); a.addEventListener('click', (e) => e.preventDefault()); a.click(); const h = a.href; a.remove(); return h; }); h(giz === 'https://emreanduv.github.io/nutuk-akisi/gizlilik.html', 'salonda gizlilik bağlantısı siteye gidiyor');
   }
   h(ph.length === 0, 'sayfa hatasız ' + ph.slice(0, 3).join(' | '));
   await b.close(); console.log('oyun-kolu-deneme hata=' + hata); process.exit(hata ? 1 : 0);
