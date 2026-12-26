@@ -41,6 +41,13 @@ window.NA = (function(){
     'Gündem':['#c2410c','📰'], 'Bugün ve Gazi':['#0f766e','🗞️'], 'Dizi':['#9b1c1c','📺']
   };
   const kindColor = (k) => (KIND[k] || ['#555'])[0];
+  // Üstüne beyaz ve altın yazı gelen dolgu rengi: veriden gelen renk açıksa, tonu korunarak yazı okunana kadar koyulaştırılır (G154)
+  const zemin = (hex) => {
+    let c = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+    const isik = () => c.map(v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((t, v, i) => t + v * [.2126, .7152, .0722][i], 0);
+    while(isik() > .13) c = c.map(v => v * .97);
+    return '#' + c.map(v => two(Math.round(v).toString(16))).join('');
+  };
   const kindIcon = (k) => (KIND[k] || ['', '📜'])[1];
   const kindChip = (k, cls = 'kind') => `<i class="${cls}" style="--k:${kindColor(k)}">${kindIcon(k)} ${esc(window.DIL ? DIL.t(k) : k)}</i>`;
   // Satırın sesi: telgraf/emir/genelge → Mors · söylev → mikrofon dalgası · diğer → daktilo
@@ -180,7 +187,7 @@ window.NA = (function(){
   function cumhuriyetYili(){ const n = ist(), y = n.getFullYear(), done = (n.getMonth() > 9 || (n.getMonth() === 9 && n.getDate() >= 29)) ? y - 1923 : y - 1924; return done + 1; }
 
   return { API_BASE, NATIVE, OFFLINE, plugin, qs, esc, two, ist, hm, ago, num, DAYS, DAYS_LONG, MONTHS, MONTHS_LONG, parts, dateLabel, decYear, mmdd, yas, yilOnce,
-           KIND, kindColor, kindIcon, kindChip, voiceOf, line, lineText, originals, morse, wave, eskiHarf,
+           KIND, kindColor, zemin, kindIcon, kindChip, voiceOf, line, lineText, originals, morse, wave, eskiHarf,
            state, start, onUpdate, loadCorpus, loadNews, loadCanli, post, metinler, metin, kadro, ekler, news, esle, sayfa, dogrumu, ses, kronoloji,
            daily, dizi, diziBugun, tarihteBugun, siradakiGun, cumhuriyetYili };
 })();

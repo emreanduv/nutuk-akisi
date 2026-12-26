@@ -8,7 +8,7 @@ const $ = (s) => document.querySelector(s);
 const EN_DIL = !!(window.DIL && DIL.kod === 'en');
 const AY = EN_DIL ? ['January','February','March','April','May','June','July','August','September','October','November','December'] : ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
 const tarihYaz = (t) => { const [y, m, d] = String(t).split('-').map(Number); return d ? `${d} ${AY[m - 1]} ${y}` : m ? `${AY[m - 1]} ${y}` : String(y); };
-const RENK = { ink:'#1c2a44', deep:'#101c33', red:'#c8102e', gold:'#e0b04a', paper:'#fbf7ef', paper2:'#f1eadc', teal:'#0f766e', navy:'#132545', navy2:'#162b52', muted:'#6b7280' };
+const RENK = { ink:'#1c2a44', deep:'#101c33', red:'#c8102e', gold:'#e0b04a', paper:'#fbf7ef', paper2:'#f1eadc', teal:'#0f766e', navy:'#132545', navy2:'#162b52', muted:'#5b6270' };
 
 // ── salon ölçüleri (metre): kürsü -z yönünde ──
 const W = 14, D = 22, H = 7.2, ZON = -D / 2, ZARKA = D / 2;
@@ -120,7 +120,7 @@ function perdeCiz(){
   yuvarlak(x, 8, 8, Wc - 16, Hc - 16, 44); x.fillStyle = RENK.paper; x.fill();
   x.save(); yuvarlak(x, 8, 8, Wc - 16, Hc - 16, 44); x.clip();
   for(let i = 0; i < Wc; i += 120){ x.fillStyle = i / 120 % 2 ? RENK.navy2 : RENK.navy; x.fillRect(i, 8, 120, 150); }
-  const g = x.createRadialGradient(360, -60, 10, 360, -60, 700); g.addColorStop(0, '#4a6fb8cc'); g.addColorStop(1, '#4a6fb800'); x.fillStyle = g; x.fillRect(0, 8, Wc, 150);
+  const g = x.createRadialGradient(360, -60, 10, 360, -60, 700); g.addColorStop(0, '#345394cc'); g.addColorStop(1, '#34539400'); x.fillStyle = g; x.fillRect(0, 8, Wc, 150);
   x.fillStyle = RENK.red; x.fillRect(0, 158, Wc, 10); x.fillRect(8, 168, 16, Hc);
   x.restore();
   x.fillStyle = '#f2c870'; x.font = "900 54px 'DM Sans'"; x.fillText(`NUTUK · ${M.bolum}. BÖLÜM`, 70, 100);
@@ -291,7 +291,7 @@ function kur(){
   scene.add(hatip);
   // boş kürsünün üstünde ince bir ışık konisi
   const koni = new THREE.Mesh(new THREE.ConeGeometry(1.1, 5.6, 32, 1, true), new THREE.MeshBasicMaterial({ color:'#fff1cc', transparent:true, opacity:.035, depthWrite:false, blending:THREE.AdditiveBlending, side:THREE.DoubleSide }));
-  koni.position.set(0, 0.6 + 2.8, PODYUM_Z + 0.4); scene.add(koni);
+  koni.position.set(0, 0.6 + 2.8, PODYUM_Z + 0.4); koni.renderOrder = -1; scene.add(koni); // perdeden önce çizilir: ışık perdedeki yazıyı soldurmasın
 
   // bayraklar ve pano (ön duvar)
   const bmat = new THREE.MeshStandardMaterial({ map:doku(bayrak(true)), roughness:.85, side:THREE.DoubleSide });
@@ -454,7 +454,7 @@ function kartAc(h){
   x.fillStyle = RENK.ink; x.font = "500 42px 'DM Sans'"; let y = 190; for(const l of sar(x, h.metin, 1190).slice(0, 9)){ x.fillText(l, 46, y); y += 56; }
   x.fillStyle = RENK.gold; x.fillRect(40, y + 2, 1200, 4); y += 58; x.fillStyle = RENK.teal; x.font = "800 32px 'DM Sans'"; x.fillText('BİLİYOR MUYDUN?', 46, y); y += 48;
   x.fillStyle = '#3c4a5e'; x.font = "italic 500 36px 'DM Sans'"; for(const l of sar(x, h.not, 1190).slice(0, 3)){ x.fillText(l, 46, y); y += 48; }
-  x.textAlign = 'right'; x.fillStyle = '#7d7461'; x.font = "700 28px 'DM Sans'"; x.fillText('kapatmak için karta dokun · Bir Mr. Anduv! yapımıdır.', Wc - 40, Hc - 34); x.textAlign = 'left';
+  x.textAlign = 'right'; x.fillStyle = '#6b6352'; x.font = "700 28px 'DM Sans'"; x.fillText('kapatmak için karta dokun · Bir Mr. Anduv! yapımıdır.', Wc - 40, Hc - 34); x.textAlign = 'left';
   hkT.needsUpdate = true;
   const kafa = new THREE.Vector3(), yon = new THREE.Vector3(); camera.getWorldPosition(kafa); camera.getWorldDirection(yon); yon.y = 0; yon.normalize();
   hkMesh.position.copy(kafa).addScaledVector(yon, 1.5); hkMesh.position.y = kafa.y - .1; hkMesh.lookAt(kafa.x, hkMesh.position.y, kafa.z); hkMesh.visible = true;

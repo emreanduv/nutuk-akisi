@@ -2,11 +2,14 @@
    Renkler: emreanduv/turkiye-yuzyil mr-anduv-1923/belirtecler/tokens.json */
 :root{--deep:#0E1428;--ink:#1E2A4F}
 .gece-btn{border:0;background:#ffffff1a;color:#fff;width:34px;height:34px;border-radius:50%;font-size:17px;line-height:1;display:grid;place-items:center;margin-right:8px;cursor:pointer}
-.gece-btn:focus-visible{outline:2px solid #27AFD9;outline-offset:2px}
+.gece-btn:focus-visible{outline:2px solid #ffffff;outline-offset:2px}
 .band-right{display:flex;align-items:center}
 
 /* ── Gece okuma modu ── */
-html[data-tema="gece"]{--deep:#F2F4F8;--paper:#0E1428;--paper2:#22305A;--line:#2E3F72;--ink:#F2F4F8;--muted:#A9B3CC;--teal:#27AFD9;--gold:#FFCC00;color-scheme:dark}
+html[data-tema="gece"]{--deep:#F2F4F8;--paper:#0E1428;--paper2:#22305A;--line:#2E3F72;--ink:#F2F4F8;--muted:#A9B3CC;--teal:#27AFD9;--gold:#FFCC00;color-scheme:dark;
+  --yuz:#182241;--dugme:#22305A;--isaret:#6b5200;--hedef:#2c3a68;--onay-zemin:#4a1a2a;
+  --metin2:#C9D1E3;--metin3:#A9B3CC;--silik:#A9B3CC;--al-yazi:#FF8A96;--altin-yazi:#FFCC00;--bronz:#E0B04A;--yesil-yazi:#5FD3A0;--turkuaz:#5FD3C4;--sil-yazi:#FFFFFF}
+html[data-tema="gece"] ::placeholder{color:#A9B3CC;opacity:1}
 html[data-tema="gece"] body{background:radial-gradient(ellipse at 85% 100%,#3a1b33 0,transparent 55%),var(--paper) fixed}
 html[data-tema="gece"] .gece-btn{background:#FFCC00;color:#121A33}
 html[data-tema="gece"] .search input,
@@ -32,7 +35,7 @@ html[data-tema="gece"] .reader li .sd{color:#5FD3C4}
 html[data-tema="gece"] .reader li::marker,html[data-tema="gece"] .tm-oku h2 em{color:#E0B04A}
 html[data-tema="gece"] .rh-kart small{color:#FFCC00}
 html[data-tema="gece"] .rh-d button,html[data-tema="gece"] .tm-bar-ust button,html[data-tema="gece"] .tm-alt button{background:#22305A;color:#F2F4F8;box-shadow:0 0 0 1px #2E3F72}
-html[data-tema="gece"] .rh-d .ana{background:linear-gradient(#ff6b7a,#c8102e);color:#fff}
+html[data-tema="gece"] .rh-d .ana{background:var(--al-dugme);color:#fff}
 html[data-tema="gece"] .tm-bar{background:#ffffff22}
 /* kâğıt kalan kartlar (günün metni, kelime kartı): içlerinde koyu yazı kalsın */
 html[data-tema="gece"] .daily,html[data-tema="gece"] .kf-tab{--deep:#0E1428;--ink:#1E2A4F}
@@ -65,7 +68,8 @@ html[data-tema="gece"] .tb-app>div,
 html[data-tema="gece"] .devs>div,
 html[data-tema="gece"] .hakkinda,
 html[data-tema="gece"] .ay-grup,
-html[data-tema="gece"] .ay-sat{background:#182241;color:var(--ink);box-shadow:0 0 0 1px #2E3F72}
+html[data-tema="gece"] .ay-sat{background:var(--yuz);color:var(--ink);box-shadow:0 0 0 1px #2E3F72}
+html[data-tema="gece"] .ay-sat.onay{background:var(--onay-zemin)}
 html[data-tema="gece"] .tb-app>div span,
 html[data-tema="gece"] .devs>div span,
 html[data-tema="gece"] .devs>div p,
