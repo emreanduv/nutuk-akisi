@@ -1,0 +1,97 @@
+{
+  "name": "nutuk-akisi-desktop",
+  "productName": "Nutuk Salonu",
+  "version": "1.2.12",
+  "description": "Nutuk Salonu, Nutuk, Gençliğe Hitabe ve söylevler",
+  "author": "Mr. Anduv!",
+  "homepage": "https://github.com/emreanduv",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win --x64 --publish never",
+    "dist:mac": "electron-builder --mac --universal --publish never",
+    "dist:linux": "electron-builder --linux --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.anduv.nutukakisi.desktop",
+    "productName": "Nutuk Salonu",
+    "copyright": "© 2026 Mr. Anduv!",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "oyun.json",
+      "build/icon.png",
+      "www/**/*",
+      "!www/**/*.map"
+    ],
+    "electronLanguages": [
+      "tr",
+      "en-US"
+    ],
+    "icon": "build/icon.png",
+    "win": {
+      "target": [
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "executableName": "NutukSalonu",
+      "artifactName": "windows-${version}.${ext}"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "zip",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "category": "public.app-category.education",
+      "identity": "-",
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
+      "artifactName": "macos-${version}.${ext}",
+      "extendInfo": {
+        "CFBundleDisplayName": "Nutuk Salonu"
+      }
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "tar.gz",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "executableName": "NutukSalonu",
+      "category": "Education",
+      "artifactName": "linux-${version}.${ext}",
+      "desktop": {
+        "entry": {
+          "Name": "Nutuk Salonu",
+          "Categories": "Education;History;"
+        }
+      }
+    }
+  }
+}

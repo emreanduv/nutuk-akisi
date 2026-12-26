@@ -40,6 +40,7 @@
   }
   function salonKapat(){ $('#salonKatman').hidden = true; document.documentElement.classList.remove('salon-acik'); }
   $('#salonKapat').addEventListener('click', salonKapat);
+  addEventListener('keydown', (e) => { if(e.code === 'Escape' && !e.defaultPrevented && !$('#salonKatman').hidden){ e.preventDefault(); salonKapat(); } }); // odak salonun içindeyken salon.js 'ns-kapat' yollar
   document.addEventListener('click', (e) => { const a = e.target.closest('[data-salon]'); if(a){ e.preventDefault(); salonAc(); } });
   addEventListener('message', (e) => { if(e.origin !== location.origin) return; if(e.data === 'ns-kapat') salonKapat(); if(e.data === 'ns-tam'){ salonKapat(); const t = document.querySelector('#tabs button[data-tab="tam"]'); if(t) t.click(); } if(e.data === 'ns-hazir'){ salonAc.hazir = true; clearTimeout(salonAc.t); $('#salonKatman').classList.remove('yedek'); } });
   NA.salonAc = salonAc;
