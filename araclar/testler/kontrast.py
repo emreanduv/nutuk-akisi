@@ -212,9 +212,9 @@ KABUK = """window.Capacitor = { isNativePlatform: () => true, getPlatform: () =>
 # Denetim tarayıcısında mp3 çözücü olmayabilir: çalar taklidi, oynatıcı çubuğu gerçek akıştaki gibi açık kalsın
 CALAR = """window.Audio = function () { return Object.assign(new EventTarget(), { paused: true, duration: 100, currentTime: 40, volume: 1, src: '', load() {}, setAttribute() {}, removeAttribute() {},
   play() { this.paused = false; setTimeout(() => { this.onplay && this.onplay(); this.ontimeupdate && this.ontimeupdate(); }); return Promise.resolve(); }, pause() { this.paused = true; this.onpause && this.onpause(); } }); };"""
-# Sayfanın çizim döngüsünü (requestAnimationFrame) ekran çekilirken durdurur
+# Sayfanın çizim döngüsünü (requestAnimationFrame) ekran çekilirken durdurur; readPixels bekleyen kareleri bitirtir
 DURDUR = """(() => { const asil = requestAnimationFrame.bind(window); let dur = false, kuyruk = [];
-  window.requestAnimationFrame = (f) => asil((t) => dur ? kuyruk.push(f) : f(t)); window.__dur = () => { dur = true; }; window.__devam = () => { dur = false; kuyruk.splice(0).forEach((f) => window.requestAnimationFrame(f)); }; })();"""
+  window.requestAnimationFrame = (f) => asil((t) => dur ? kuyruk.push(f) : f(t)); window.__dur = () => { dur = true; document.querySelectorAll('canvas').forEach((c) => { const g = c.getContext('webgl2'); if (g) g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, new Uint8Array(4)); }); }; window.__devam = () => { dur = false; kuyruk.splice(0).forEach((f) => window.requestAnimationFrame(f)); }; })();"""
 # Tuvale yazılan her yazı, yazılmadan hemen önce altındaki piksellere göre ölçülür (en kötü %10'luk dilim)
 TUVAL = """(() => { const P = CanvasRenderingContext2D.prototype, asil = P.fillText, bol = document.createElement('canvas').getContext('2d', { willReadFrequently: true }), S = window.__tuval = { say: 0, sorun: {} };
   const lum = (c) => { const f = (v) => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }; return .2126*f(c[0]) + .7152*f(c[1]) + .0722*f(c[2]); };
