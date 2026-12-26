@@ -55,6 +55,7 @@
         <p class="sh-ne"><b>Nutuk Salonu</b>, Nutuk'u, Gençliğe Hitabe'yi, söylevleri ve telgrafları özgün hâliyle ve her satırın altında bugünün Türkçesiyle okutur. Hepsi telefonda, internetsiz çalışır.</p>
         <p><b>Başlamak için:</b> 📜 Metinler'de günün metnine dokun ya da ara. Nutuk'u baştan okumak için 📖 Tam Metin. Her gün bir bölüm için ✨ Keşfet'teki Nutuk Dizisi.</p>
         <div class="rh-liste">${liste}</div>
+        <p>Bilgisayarda: Tab ve Enter ile gez, Esc açık pencereyi kapatır, F11 tam ekran yapar (Mac'te Ctrl+Cmd+F). Oyun kolu: yön tuşu ya da sol çubukla gez, A seçer, B geri döner, LB ve RB sekme değiştirir, sağ çubuk kaydırır.</p>
         <div class="sh-actions"><button data-rh="bastan">↺ Rehberi baştan göster</button><button data-rh="oner">📣 Arkadaşına öner</button><button data-rh="yaz">✉️ Bize yaz</button></div>
         <p style="text-align:center;margin:10px 0 0"><a href="https://emreanduv.github.io/turkiye-yuzyil/" target="_blank" rel="noopener">☾ Gece Ufku'nu bilgisayarına kur</a></p>
         <p class="made">Bir Mr. Anduv! yapımıdır.</p>

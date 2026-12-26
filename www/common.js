@@ -6,7 +6,7 @@ window.NA = (function(){
   const API_BASE = (qs.get('api') || lsGet('na_api') || window.NUTUK_API_BASE || '').replace(/\/$/, '');
   // Telefon uygulaması (App Store / Google Play): sunucu yok, bütün metinler uygulamanın içinde (www/data/corpus.json).
   const NATIVE = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
-  const OFFLINE = NATIVE || qs.get('cevrimdisi') === '1';
+  const OFFLINE = NATIVE || location.protocol === 'uygulama:' || qs.get('cevrimdisi') === '1';
   const plugin = (n) => (NATIVE && window.Capacitor.Plugins && window.Capacitor.Plugins[n]) || null;
 
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

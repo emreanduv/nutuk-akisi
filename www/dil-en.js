@@ -568,5 +568,6 @@ window.DIL_EN = {
 "Başka bölüme geçince okuma da o bölüme geçer.": "When you move to another chapter, the reading moves with you.",
 "Seslendiren bir anlatıcıdır, Atatürk'ün sesi değildir.": "It is read by a narrator, not Atatürk's own voice.",
 "Perdenin altındaki 🎧 düğmesine nişan alıp tetikle: o bölümün okuması başlar, bir daha tetiklersen durur.": "Aim at the 🎧 button under the screen and pull the trigger: the reading of that chapter starts; pull again to stop.",
-"Perdenin altındaki ◀︎ ⏵︎ ▶︎ düğmelerine nişan alıp da tetikleyebilirsin; ⏵︎ satırları kendiliğinden akıtır, 🎧 bölümü sesli okur.": "You can also aim at the ◀︎ ⏵︎ ▶︎ buttons under the screen; ⏵︎ makes the lines flow by themselves, 🎧 reads the chapter aloud."
+"Perdenin altındaki ◀︎ ⏵︎ ▶︎ düğmelerine nişan alıp da tetikleyebilirsin; ⏵︎ satırları kendiliğinden akıtır, 🎧 bölümü sesli okur.": "You can also aim at the ◀︎ ⏵︎ ▶︎ buttons under the screen; ⏵︎ makes the lines flow by themselves, 🎧 reads the chapter aloud.",
+"Bilgisayarda: Tab ve Enter ile gez, Esc açık pencereyi kapatır, F11 tam ekran yapar (Mac'te Ctrl+Cmd+F). Oyun kolu: yön tuşu ya da sol çubukla gez, A seçer, B geri döner, LB ve RB sekme değiştirir, sağ çubuk kaydırır.": "On a computer: move with Tab and Enter, Esc closes the open window, F11 is full screen (Ctrl+Cmd+F on a Mac). Controller: move with the D-pad or left stick, A selects, B goes back, LB and RB switch tabs, the right stick scrolls.",
 };
