@@ -170,11 +170,17 @@ class Olcum:
             self.gecis(pg, f, f"{ekran} [{'fare üstü' if durum == 'hover' else 'odak'}]", kok, durum)
         c.send("CSS.disable"); c.detach()
 
+    def cek(self, pg):   # 3B sahnenin sürekli çizimi yavaş makinede ekran çekimini bekletir: çekim boyunca durur
+        for f in pg.frames: f.evaluate("window.__dur && __dur()")
+        try: return pg.screenshot()
+        finally:
+            for f in pg.frames: f.evaluate("window.__devam && __devam()")
+
     def gecis(self, pg, f, ekran, kok, durum):
         s = f.evaluate(JS, [kok, durum]); sorun = s["sorun"]
         if s["piksel"]:
             stil = f.add_style_tag(content=GIZLE); renk = lambda c: f.evaluate("c => document.documentElement.style.setProperty('--okz', c)", c)
-            kalan = list(range(len(s["piksel"])))
+            kalan = list(range(len(s["piksel"]))); neden = {}
             for zorla in (False, True):   # önce aynı kaydırma konumundakiler tek çekimi paylaşır; tutmayan tek tek ortaya kaydırılıp yeniden ölçülür
                 cekim, kutular = [], []
                 for i in kalan:
@@ -182,18 +188,18 @@ class Olcum:
                         e = f.query_selector(f'[data-okz="{i}"]'); k = e.bounding_box()
                         if zorla or not cekim or k["x"] < 0 or k["y"] < 0 or k["x"] + k["width"] > self.boy[0] or k["y"] + k["height"] > self.boy[1]:
                             e.evaluate("e => e.scrollIntoView({ block: 'center', inline: 'center' })"); k = e.bounding_box(); cift = []
-                            for c in ("#f0f", "transparent"): renk(c); cift.append(base64.b64encode(pg.screenshot()).decode())
+                            for c in ("#f0f", "transparent"): renk(c); cift.append(base64.b64encode(self.cek(pg)).decode())
                             cekim.append(cift)
                         x, y = max(0, int(k["x"])), max(0, int(k["y"])); en, by = min(self.boy[0], int(k["x"] + k["width"]) + 1) - x, min(self.boy[1], int(k["y"] + k["height"]) + 1) - y
                         kutular.append([len(cekim) - 1, x, y, en, by] if en >= 1 and by >= 1 else None)
-                    except Exception: kutular.append(None)   # ölçülürken yeniden çizilen öğe
+                    except Exception as h: kutular.append(None); neden[i] = str(h).split("\n")[0][:120]   # ölçülürken yeniden çizilen öğe ya da çekilemeyen ekran
                 sonuc = pg.evaluate(PIKSEL, [cekim, kutular, [s["piksel"][i] for i in kalan]])
                 for i, r in zip(kalan, sonuc):
                     k = s["piksel"][i]
                     if zorla and r and r[0] < k["esik"]: sorun.append({**k, "oran": round(r[0], 2), "zemin": f"görsel rgb({','.join(map(str, r[1]))})"})
                 kalan = [i for i, r in zip(kalan, sonuc) if not r or (not zorla and r[0] < s["piksel"][i]["esik"])]
                 if not kalan: break
-            for i in kalan: self.ekle(ekran, "YAZI ÖLÇÜLEMEDİ", s["piksel"][i]["yazi"])   # başka öğenin altında kalmış ya da ölçülürken kaldırılmış
+            for i in kalan: self.ekle(ekran, "YAZI ÖLÇÜLEMEDİ", s["piksel"][i]["yazi"] + (f" ({neden[i]})" if i in neden else ""))   # başka öğenin altında kalmış ya da ölçülürken kaldırılmış
             stil.evaluate("e => { e.remove(); document.documentElement.style.removeProperty('--okz') }")
         for x in sorun: self.sorun.append((ekran, x))
         return s["olculen"]
@@ -206,6 +212,9 @@ KABUK = """window.Capacitor = { isNativePlatform: () => true, getPlatform: () =>
 # Denetim tarayıcısında mp3 çözücü olmayabilir: çalar taklidi, oynatıcı çubuğu gerçek akıştaki gibi açık kalsın
 CALAR = """window.Audio = function () { return Object.assign(new EventTarget(), { paused: true, duration: 100, currentTime: 40, volume: 1, src: '', load() {}, setAttribute() {}, removeAttribute() {},
   play() { this.paused = false; setTimeout(() => { this.onplay && this.onplay(); this.ontimeupdate && this.ontimeupdate(); }); return Promise.resolve(); }, pause() { this.paused = true; this.onpause && this.onpause(); } }); };"""
+# Sayfanın çizim döngüsünü (requestAnimationFrame) ekran çekilirken durdurur
+DURDUR = """(() => { const asil = requestAnimationFrame.bind(window); let dur = false, kuyruk = [];
+  window.requestAnimationFrame = (f) => asil((t) => dur ? kuyruk.push(f) : f(t)); window.__dur = () => { dur = true; }; window.__devam = () => { dur = false; kuyruk.splice(0).forEach((f) => window.requestAnimationFrame(f)); }; })();"""
 # Tuvale yazılan her yazı, yazılmadan hemen önce altındaki piksellere göre ölçülür (en kötü %10'luk dilim)
 TUVAL = """(() => { const P = CanvasRenderingContext2D.prototype, asil = P.fillText, bol = document.createElement('canvas').getContext('2d', { willReadFrequently: true }), S = window.__tuval = { say: 0, sorun: {} };
   const lum = (c) => { const f = (v) => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }; return .2126*f(c[0]) + .7152*f(c[1]) + .0722*f(c[2]); };
@@ -228,7 +237,7 @@ def sayfa(o, b, yol="/index.html", saat="2026-12-24T14:10:00+03:00", dil=True, k
     ctx = b.new_context(viewport={"width": o.boy[0], "height": o.boy[1]}, locale="tr-TR" if o.dil == "tr" else "en-GB", timezone_id="Europe/Istanbul", service_workers="block")
     ctx.route("**/*", lambda r: r.continue_() if r.request.url.startswith((ADRES, "data:", "blob:")) else r.abort())
     ctx.add_init_script("if (!localStorage.na_tema) { localStorage.na_tema = '%s'; %s %s }" % (o.tema, f"localStorage['mranduv.dil'] = '{o.dil}';" if dil else "", "" if ipucu else "localStorage['nr.rehber'] = JSON.stringify({ gor: { metin: 1 }, kapali: true });"))
-    ctx.add_init_script(CALAR)
+    ctx.add_init_script(CALAR); ctx.add_init_script(DURDUR)
     if kabuk: ctx.add_init_script(KABUK)
     if tuval: ctx.add_init_script(TUVAL)
     pg = ctx.new_page(); pg.clock.install(time=saat)
