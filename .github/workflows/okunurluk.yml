@@ -1,0 +1,26 @@
+name: Okunurluk (G154)
+# Her yazı zeminine göre ölçülür: bütün sekmeler, okuyucu, Tam Metin, Dinle, Ayarlar, Yardım ve 3B Salon; gündüz ve gece, Türkçe ve İngilizce.
+# Üç ekran boyu yan yana koşar. Derleme ya da yükleme yapmaz.
+on:
+  pull_request:
+    paths: ['www/**', 'docs/salon/**', 'araclar/testler/kontrast.py', '.github/workflows/okunurluk.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: okunurluk-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  olc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        boy: ['390x844', '844x390', '1280x800']
+    steps:
+      - uses: actions/checkout@v5
+        with: { persist-credentials: false }
+      - run: python3 -m pip install --quiet --break-system-packages playwright==1.65.3 && python3 -m playwright install --with-deps chromium
+      - run: python3 araclar/testler/kontrast.py
+        env: { BOY: '${{ matrix.boy }}', IS: '1' }   # tek tarayıcı: 3B salon zayıf makinede iki tarayıcıyla ekran çekimini kilitliyor
