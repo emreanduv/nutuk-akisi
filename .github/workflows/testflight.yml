@@ -5,7 +5,6 @@ on:
     inputs:
       surum: { description: "Sürüm (boş: en yeni)", required: false, default: "" }
       build_number: { description: "Derleme no (boş: en yeni)", required: false, default: "" }
-      testciler: { description: "İç testçiler (virgülle)", required: false, default: "emreanduv@hotmail.com" }
 permissions:
   contents: write
 env:
@@ -21,7 +20,7 @@ jobs:
         run: mkdir -p ~/private_keys && printf '%s' "$P8" > ~/private_keys/AuthKey_${ASC_KEY_ID}.p8
       - run: pip3 install --quiet pyjwt cryptography
       - name: Dağıt
-        env: { SURUM: "${{ inputs.surum }}", BUILD_NO: "${{ inputs.build_number }}", TESTCILER: "${{ inputs.testciler }}" }
+        env: { SURUM: "${{ inputs.surum }}", BUILD_NO: "${{ inputs.build_number }}" }
         run: python3 araclar/testflight_durum.py
       - name: Durumu asc-durum dalına yaz
         if: always()
