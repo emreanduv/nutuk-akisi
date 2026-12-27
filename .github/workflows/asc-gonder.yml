@@ -1,9 +1,10 @@
 name: App Store incelemeye gönder (Nutuk Salonu)
-# Yalnız Emre "gönder" dediğinde çalıştırılır: içerik hakları beyanı + sürümü incelemeye gönderir.
+# Yalnız Emre "gönder" dediğinde çalıştırılır: içerik hakları beyanı + sürümü incelemeye gönderir. Onaya EVET yazılmadıkça hiçbir şey yapmadan kırmızı durur.
 on:
   workflow_dispatch:
     inputs:
       surum: { description: "App Store sürümü", default: "1.2.3" }
+      onay: { description: "İncelemeye göndermek için EVET yaz (Emre'nin onayıyla)", required: true, default: "" }
 permissions:
   contents: write
 env:
@@ -13,6 +14,9 @@ jobs:
   gonder:
     runs-on: ubuntu-latest
     steps:
+      - name: Onay (EVET yazılmadıysa durur)
+        env: { ONAY: "${{ inputs.onay }}" }
+        run: '[ "$ONAY" = EVET ] || { echo "::error::Onay yok: göndermek için onaya EVET yaz. Hiçbir şey gönderilmedi."; exit 1; }'
       - uses: actions/checkout@v4
       - name: Yayın öncesi kontrol
         run: sh araclar/yayin-kontrol.sh "${{ inputs.surum }}"
@@ -24,7 +28,7 @@ jobs:
         env: { SURUM: "${{ inputs.surum }}" }
         run: python3 araclar/asc_gonder.py
       - name: Durumu asc-durum dalına yaz
-        if: always()
+        if: always() && inputs.onay == 'EVET'
         run: |
           mkdir -p /tmp/d && cp durum.json /tmp/d/ 2>/dev/null || echo '{}' > /tmp/d/durum.json; cd /tmp/d
           git init -q -b asc-durum && git config user.name "github-actions" && git config user.email "actions@github.com"
