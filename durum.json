@@ -1,0 +1,103 @@
+{
+ "adimlar": [],
+ "derlemeler": [
+  [
+   "1.2.13",
+   "25",
+   "VALID",
+   false,
+   "IN_BETA_TESTING",
+   "READY_FOR_BETA_SUBMISSION"
+  ],
+  [
+   "1.2.12",
+   "24",
+   "VALID",
+   false,
+   "IN_BETA_TESTING",
+   "READY_FOR_BETA_SUBMISSION"
+  ],
+  [
+   "1.2.11",
+   "23",
+   "VALID",
+   false,
+   "IN_BETA_TESTING",
+   "READY_FOR_BETA_SUBMISSION"
+  ],
+  [
+   "1.2.10",
+   "22",
+   "VALID",
+   false,
+   "IN_BETA_TESTING",
+   "READY_FOR_BETA_SUBMISSION"
+  ],
+  [
+   "1.2.9",
+   "21",
+   "VALID",
+   false,
+   "IN_BETA_TESTING",
+   "READY_FOR_BETA_SUBMISSION"
+  ],
+  [
+   "1.2.8",
+   "20",
+   "VALID",
+   false,
+   "IN_BETA_TESTING",
+   "READY_FOR_BETA_SUBMISSION"
+  ],
+  [
+   "1.2.7",
+   "19",
+   "VALID",
+   false,
+   "IN_BETA_TESTING",
+   "READY_FOR_BETA_SUBMISSION"
+  ],
+  [
+   "1.2.6",
+   "17",
+   "VALID",
+   false,
+   "IN_BETA_TESTING",
+   "READY_FOR_BETA_SUBMISSION"
+  ]
+ ],
+ "gruplar": [
+  {
+   "ad": "Mr. Anduv! Testçiler",
+   "ic": true,
+   "tum_derlemeler": true,
+   "testciler": [
+    "INSTALLED"
+   ]
+  },
+  {
+   "ad": "Aile Testçileri",
+   "ic": false,
+   "tum_derlemeler": null,
+   "testciler": [
+    "INVITED",
+    "INVITED",
+    "INVITED"
+   ]
+  },
+  {
+   "ad": "Mr. Anduv! Dış Testçiler",
+   "ic": false,
+   "tum_derlemeler": null,
+   "testciler": [
+    "INVITED",
+    "INSTALLED",
+    "INVITED",
+    "INVITED"
+   ]
+  }
+ ],
+ "hatalar": [
+  "POST v1/betaGroups/8c39c065-15fc-429a-807e-bcc48c318f0b/relationships/builds -> 422 {\n  \"errors\" : [ {\n    \"id\" : \"fdc7aaef-7788-44b0-a819-e74b1b681ab6\",\n    \"status\" : \"422\",\n    \"code\" : \"ENTITY_UNPROCESSABLE\",\n    \"title\" : \"Builds cannot be assigned to this internal group.\",\n    \"detail\" : \"Cannot add internal group to a build.\"\n  } ]\n}"
+ ]
+}
