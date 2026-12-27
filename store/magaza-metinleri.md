@@ -6,7 +6,7 @@
 - **Telif satırı:** 2026 Mr. Anduv!
 
 ## Bu sürümde yenilikler (1.2.13)
-Yayındaki 1.2.12'ye göre. App Store ve Google Play'de aynı metin (`store/play-yenilikler/`); App Store'a `asc-guncelle.yml` girdisindeki `tr` ve `en` olarak yazılır.
+Yayındaki 1.2.12'ye göre. App Store ve Google Play'de aynı metin (`store/play-yenilikler/`); App Store'a gönderim `malazgirt-akincilari` deposundaki `magaza-gonder` akışı; metni orada `store/magaza/nutuk-akisi.json` içindedir.
 
 **Türkçe:**
 Yazılar artık daha rahat okunuyor.
