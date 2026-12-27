@@ -5,7 +5,7 @@
 // Hiçbir veri toplanmaz: puan ve paylaşım telefonun/mağazanın kendi ekranlarıyla yapılır. Bir Mr. Anduv! yapımıdır.
 (function(){
   if(NA.qs.get('yayin') === '1') return;
-  const SURUM = '1.2.12';
+  const SURUM = '1.2.13';
   const $ = (s) => document.querySelector(s), esc = NA.esc;
   const Prefs = NA.plugin('Preferences'), ShareP = NA.plugin('Share'), Notif = NA.plugin('LocalNotifications');
   const platform = () => { try { const p = window.Capacitor && window.Capacitor.getPlatform && window.Capacitor.getPlatform(); if(p && p !== 'web') return p; } catch(e){} return 'web'; };
@@ -123,7 +123,7 @@
   function ayarlar(){
     const el = $('#ayarIc'); if(!el) return;
     el.innerHTML = `
-      <div class="ay-grup"><h4>Dil · Language</h4>
+      <div class="ay-grup"><h4 lang="tr">Dil · Language</h4>
         <button class="ay-sat" data-rh="dil"><i>🌐</i><span><b>${window.DIL ? DIL.ad() : 'Türkçe'}</b><small>Türkçe · English</small></span></button></div>
       <div class="ay-grup"><h4>Ses</h4>
         <button class="ay-sat" data-rh="konusma"><i>🔊</i><span><b>Sesli okuma: ${!window.SesAyar || SesAyar.konusma() ? 'Açık' : 'Kapalı'}</b><small>Akışta metinler sesli okunur; kapalıyken yalnız yazı (Dinle sekmesi yine çalar)</small></span></button></div>

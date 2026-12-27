@@ -1,5 +1,7 @@
-Fixed stutter while music is playing; smooth again.
+Text is now easier to read.
 
-- The Turkish flag in the Hall now matches the exact proportions of the Turkish Flag Law.
-- Works alongside your own audio: the app no longer stops sound playing from another app.
-- Small fixes and improvements.
+- Colours fixed where text was hard to read, by day and by night.
+- Story cards in the Hall now fit the phone screen, and no longer slip under the buttons when you hold the phone sideways.
+- Text that was still in Turkish in the English app is now translated.
+- Searching with the letter I in the Hall's book now works in English.
+- New app icon.

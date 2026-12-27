@@ -1,11 +1,32 @@
-# Mağaza metinleri — Nutuk Salonu 1.2.0 (App Store · Google Play · Meta Quest: her mağazada aynı ad)
+# Mağaza metinleri — Nutuk Salonu 1.2.13 (App Store · Google Play · Meta Quest: her mağazada aynı ad)
 
-- **Paket / Bundle ID:** `com.anduv.nutukakisi` (değişmez; eski adı Nutuk Akışı) · Quest: `com.anduv.nutuksalonu` · **Sürüm:** 1.2.0 (bütün mağazalarda aynı)
+- **Paket / Bundle ID:** `com.anduv.nutukakisi` (değişmez; eski adı Nutuk Akışı) · Quest: `com.anduv.nutuksalonu` · **Sürüm:** 1.2.13
 - **Gizlilik politikası:** https://emreanduv.github.io/nutuk-akisi/gizlilik.html
 - **Destek URL'si:** https://emreanduv.github.io/nutuk-salonu/
 - **Telif satırı:** 2026 Mr. Anduv!
 
-## Bu sürümde yenilikler (1.2.0)
+## Bu sürümde yenilikler (1.2.13)
+Yayındaki 1.2.12'ye göre. App Store ve Google Play'de aynı metin (`store/play-yenilikler/`); App Store'a `asc-guncelle.yml` girdisindeki `tr` ve `en` olarak yazılır.
+
+**Türkçe:**
+Yazılar artık daha rahat okunuyor.
+
+- Gündüz ve gece görünümünde zor okunan yazıların renkleri düzeltildi.
+- Salondaki hikâye kartları telefon ekranına sığıyor; telefonu yan tutunca düğmelerin altında kalmıyor.
+- İngilizcede Türkçe kalan yazılar çevrildi.
+- İngilizcede salondaki kitapta I harfiyle arama düzeldi.
+- Uygulamanın simgesi yenilendi.
+
+**English:**
+Text is now easier to read.
+
+- Colours fixed where text was hard to read, by day and by night.
+- Story cards in the Hall now fit the phone screen, and no longer slip under the buttons when you hold the phone sideways.
+- Text that was still in Turkish in the English app is now translated.
+- Searching with the letter I in the Hall's book now works in English.
+- New app icon.
+
+## 1.2.0 yenilikleri
 **Türkçe:** Uygulama artık İngilizce de var: ilk açılışta dil sorulur, Ayarlar'dan değiştirilir. İngilizcede Tam Metin, Nutuk'un 1929'da Leipzig'de basılan İngilizce baskısıdır (kamu malı); metinlerde özgün Türkçe söz yerinde durur, altında İngilizce karşılığı gelir. Kadro, Kronoloji ve Doğru mu Uydurma mı da İngilizce.
 **English:** Nutuk Salonu now speaks English: choose your language on first launch or in Settings. In English, Full Text is the 1929 English edition of Nutuk (Leipzig, public domain), arranged alongside the Turkish chapters; every text keeps Atatürk's original Turkish words with an English rendering beneath. The cast, timeline and True or Made Up are in English too.
 

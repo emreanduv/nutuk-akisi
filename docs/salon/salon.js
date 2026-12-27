@@ -5,10 +5,10 @@ import { yardimKur } from './yardim.js';
 import { tamKur } from './tamokur.js';
 
 const $ = (s) => document.querySelector(s);
-const EN_DIL = !!(window.DIL && DIL.kod === 'en');
+const EN_DIL = !!(window.DIL && DIL.kod === 'en'), CEV = (s) => window.DIL ? DIL.t(s) : s;
 const AY = EN_DIL ? ['January','February','March','April','May','June','July','August','September','October','November','December'] : ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
 const tarihYaz = (t) => { const [y, m, d] = String(t).split('-').map(Number); return d ? `${d} ${AY[m - 1]} ${y}` : m ? `${AY[m - 1]} ${y}` : String(y); };
-const RENK = { ink:'#1c2a44', deep:'#101c33', red:'#c8102e', gold:'#e0b04a', paper:'#fbf7ef', paper2:'#f1eadc', teal:'#0f766e', navy:'#132545', navy2:'#162b52', muted:'#6b7280' };
+const RENK = { ink:'#1c2a44', deep:'#101c33', red:'#c8102e', gold:'#e0b04a', paper:'#fbf7ef', paper2:'#f1eadc', teal:'#0f766e', navy:'#132545', navy2:'#162b52', muted:'#5b6270' };
 
 // ── salon ölçüleri (metre): kürsü -z yönünde ──
 const W = 14, D = 22, H = 7.2, ZON = -D / 2, ZARKA = D / 2;
@@ -120,7 +120,7 @@ function perdeCiz(){
   yuvarlak(x, 8, 8, Wc - 16, Hc - 16, 44); x.fillStyle = RENK.paper; x.fill();
   x.save(); yuvarlak(x, 8, 8, Wc - 16, Hc - 16, 44); x.clip();
   for(let i = 0; i < Wc; i += 120){ x.fillStyle = i / 120 % 2 ? RENK.navy2 : RENK.navy; x.fillRect(i, 8, 120, 150); }
-  const g = x.createRadialGradient(360, -60, 10, 360, -60, 700); g.addColorStop(0, '#4a6fb8cc'); g.addColorStop(1, '#4a6fb800'); x.fillStyle = g; x.fillRect(0, 8, Wc, 150);
+  const g = x.createRadialGradient(360, -60, 10, 360, -60, 700); g.addColorStop(0, '#345394cc'); g.addColorStop(1, '#34539400'); x.fillStyle = g; x.fillRect(0, 8, Wc, 150);
   x.fillStyle = RENK.red; x.fillRect(0, 158, Wc, 10); x.fillRect(8, 168, 16, Hc);
   x.restore();
   x.fillStyle = '#f2c870'; x.font = "900 54px 'DM Sans'"; x.fillText(`NUTUK · ${M.bolum}. BÖLÜM`, 70, 100);
@@ -139,7 +139,7 @@ function perdeCiz(){
     boy += 6; x.fillStyle = '#1a1a2e'; let y = 300 + boy; for(const l of O){ x.fillText(l, L + 70, y); y += boy * 1.18; }
     if(s.s){ x.font = `italic 600 ${Math.max(38, boy * 0.62) | 0}px 'DM Sans'`; x.fillStyle = RENK.teal; y += 24; const SS = sar(x, '≈ ' + s.s, GEN - 70); for(const l of SS.slice(0, 4)){ x.fillText(l, L + 70, y); y += Math.max(38, boy * 0.62) * 1.25; } }
   } else { // anlatım
-    x.fillStyle = '#5a6476'; x.font = "800 40px 'DM Sans'"; x.fillText(M.baslik + ' · anlatım', L, 240);
+    x.fillStyle = '#5a6476'; x.font = "800 40px 'DM Sans'"; x.fillText(M.baslik + (EN_DIL ? ' · narration' : ' · anlatım'), L, 240);
     let boy = 86, A; do { x.font = `600 ${boy}px 'DM Sans'`; A = sar(x, s.a, GEN); boy -= 4; } while(A.length * boy * 1.3 > 620 && boy > 40);
     boy += 4; x.fillStyle = '#3c4a5e'; let y = 330 + boy * 0.4; for(const l of A){ x.fillText(l, L, y); y += boy * 1.3; }
   }
@@ -291,7 +291,7 @@ function kur(){
   scene.add(hatip);
   // boş kürsünün üstünde ince bir ışık konisi
   const koni = new THREE.Mesh(new THREE.ConeGeometry(1.1, 5.6, 32, 1, true), new THREE.MeshBasicMaterial({ color:'#fff1cc', transparent:true, opacity:.035, depthWrite:false, blending:THREE.AdditiveBlending, side:THREE.DoubleSide }));
-  koni.position.set(0, 0.6 + 2.8, PODYUM_Z + 0.4); scene.add(koni);
+  koni.position.set(0, 0.6 + 2.8, PODYUM_Z + 0.4); koni.renderOrder = -1; scene.add(koni); // perdeden önce çizilir: ışık perdedeki yazıyı soldurmasın
 
   // bayraklar ve pano (ön duvar)
   const bmat = new THREE.MeshStandardMaterial({ map:doku(bayrak(true)), roughness:.85, side:THREE.DoubleSide });
@@ -432,7 +432,7 @@ const HIKAYE = [
     metin:"Nutuk, okunduğu yıl Arap harfleriyle basıldı. Konuşmanın yanında Vesikalar adlı ikinci bir cilt vardı: Paşa'nın konuşmada dayandığı telgraf ve belgeler. Masadaki kırmızı kitaba dokun: bütün metin, vesikalar dahil, okuyucuda açılır.",
     not:"Kürsüdeki perde 18 bölümlük özeti satır satır anlatır; kitap ise 1927 metninin tamamıdır." },
 ];
-const noktalar = []; let acikKart = null, hkT, hkMesh;
+const noktalar = []; let acikKart = null, hkT, hkMesh, kartY = 0;
 const [hkC, hkX] = tuval(1280, 900);
 function hikayeNoktalari(){
   const [ic, ix] = tuval(128, 128); const g = ix.createRadialGradient(64, 64, 4, 64, 64, 62); g.addColorStop(0, 'rgba(255,240,180,1)'); g.addColorStop(.35, 'rgba(224,176,74,.92)'); g.addColorStop(1, 'rgba(224,176,74,0)');
@@ -449,17 +449,33 @@ function kartAc(h){
   x.clearRect(0, 0, Wc, Hc); yuvarlak(x, 4, 4, Wc - 8, Hc - 8, 18); x.fillStyle = RENK.paper; x.fill();
   x.save(); yuvarlak(x, 4, 4, Wc - 8, Hc - 8, 18); x.clip(); for(let i = 0; i < Wc; i += 80){ x.fillStyle = i / 80 % 2 ? RENK.navy2 : RENK.navy; x.fillRect(i, 0, 80, 110); } x.fillStyle = RENK.red; x.fillRect(0, 110, Wc, 8); x.restore();
   x.strokeStyle = '#c8bc9a'; x.lineWidth = 4; yuvarlak(x, 4, 4, Wc - 8, Hc - 8, 18); x.stroke();
-  x.fillStyle = '#f2c870'; let bb = 46; do { x.font = `900 ${bb}px 'DM Sans'`; bb -= 2; } while(x.measureText(h.baslik.toLocaleUpperCase('tr')).width > 760 && bb > 26); x.fillText(h.baslik.toLocaleUpperCase('tr'), 40, 72);
+  x.fillStyle = '#f2c870'; const cb = CEV(h.baslik), bas = cb.toLocaleUpperCase(cb !== h.baslik ? 'en' : 'tr');   // çevrilmeyen özgün söz Türkçe kuralıyla büyür (İ)
+  let bb = 46; do { x.font = `900 ${bb}px 'DM Sans'`; bb -= 2; } while(x.measureText(bas).width > 760 && bb > 26); x.fillText(bas, 40, 72);
   x.textAlign = 'right'; x.fillStyle = '#d3def3'; x.font = "700 32px 'DM Sans'"; x.fillText(h.alt, Wc - 40, 70); x.textAlign = 'left';
-  x.fillStyle = RENK.ink; x.font = "500 42px 'DM Sans'"; let y = 190; for(const l of sar(x, h.metin, 1190).slice(0, 9)){ x.fillText(l, 46, y); y += 56; }
+  x.fillStyle = RENK.ink; x.font = "500 42px 'DM Sans'"; let y = 190; for(const l of sar(x, CEV(h.metin), 1190).slice(0, 9)){ x.fillText(l, 46, y); y += 56; }
   x.fillStyle = RENK.gold; x.fillRect(40, y + 2, 1200, 4); y += 58; x.fillStyle = RENK.teal; x.font = "800 32px 'DM Sans'"; x.fillText('BİLİYOR MUYDUN?', 46, y); y += 48;
-  x.fillStyle = '#3c4a5e'; x.font = "italic 500 36px 'DM Sans'"; for(const l of sar(x, h.not, 1190).slice(0, 3)){ x.fillText(l, 46, y); y += 48; }
-  x.textAlign = 'right'; x.fillStyle = '#7d7461'; x.font = "700 28px 'DM Sans'"; x.fillText('kapatmak için karta dokun · Bir Mr. Anduv! yapımıdır.', Wc - 40, Hc - 34); x.textAlign = 'left';
+  x.fillStyle = '#3c4a5e'; x.font = "italic 500 36px 'DM Sans'"; for(const l of sar(x, CEV(h.not), 1190).slice(0, 3)){ x.fillText(l, 46, y); y += 48; }
+  x.textAlign = 'right'; x.fillStyle = '#6b6352'; x.font = "700 28px 'DM Sans'"; x.fillText('kapatmak için karta dokun · Bir Mr. Anduv! yapımıdır.', Wc - 40, Hc - 34); x.textAlign = 'left';
   hkT.needsUpdate = true;
   const kafa = new THREE.Vector3(), yon = new THREE.Vector3(); camera.getWorldPosition(kafa); camera.getWorldDirection(yon); yon.y = 0; yon.normalize();
-  hkMesh.position.copy(kafa).addScaledVector(yon, 1.5); hkMesh.position.y = kafa.y - .1; hkMesh.lookAt(kafa.x, hkMesh.position.y, kafa.z); hkMesh.visible = true;
+  hkMesh.position.copy(kafa).addScaledVector(yon, 1.5); kartY = hkMesh.position.y = kafa.y - .1; hkMesh.lookAt(kafa.x, hkMesh.position.y, kafa.z); kartOlcek(); hkMesh.visible = true;
 }
-function kartKapat(){ acikKart = null; if(hkMesh) hkMesh.visible = false; }
+// Dik telefonda görüş dar: kart ekranın eni kadar küçülür (VR'da gerçek boy)
+// Baş eğikken (pitch) kartın bir kenarı yaklaşıp genişler; hesap o en yakın köşeye göredir.
+function kartOlcek(){
+  if(!hkMesh) return;
+  const vr = renderer.xr.isPresenting, t = Math.tan(camera.fov * Math.PI / 360), e = .96 * t * camera.aspect, s = Math.sin(pitch), yatay = !vr && camera.aspect > 1;
+  let boy = vr ? 1 : Math.min(1, e * (1.5 * Math.cos(pitch) - .1 * s) / (.8 + e * .5625 * Math.abs(s))), kay = 0;
+  if(yatay){   // yatay ekran (yan tutulan telefon, bilgisayar): kart üst bant ile kumanda çubuğunun arasına sığar (çubuğun gerçek yeri ölçülür, güvenli alan içinde)
+    const c = $('.alt').getBoundingClientRect(), ust = $('.band').getBoundingClientRect().bottom + 6, alt = (c.height ? c.top : innerHeight) - 6;
+    const yer = (px) => 1.5 * Math.tan(Math.max(-1.4, Math.min(1.4, pitch + Math.atan((1 - 2 * px / innerHeight) * t)))) + .1;   // ekrandaki piksel → kart düzlemindeki yükseklik (kartın olağan ortasına göre)
+    const a = yer(alt), u = yer(ust); boy = Math.min(boy, (u - a) / 1.125); kay = Math.min(Math.max(0, a + .5625 * boy), u - .5625 * boy);
+  }
+  hkMesh.scale.setScalar(boy); if(acikKart) hkMesh.position.y = kartY + kay;
+  document.body.classList.toggle('kart-yatay', yatay && innerHeight <= 500 && !!acikKart);
+}
+renderer.xr.addEventListener('sessionstart', kartOlcek); renderer.xr.addEventListener('sessionend', kartOlcek);
+function kartKapat(){ acikKart = null; document.body.classList.remove('kart-yatay'); if(hkMesh) hkMesh.visible = false; }
 
 // ── sol bilek panosu: bölüm, ilerleme, Ankara saati ──
 const [bkC, bkX] = tuval(768, 384); let bkT = null;
@@ -543,7 +559,7 @@ el.addEventListener('pointermove', (e) => { if(!suruk || renderer.xr.isPresentin
 el.addEventListener('pointerup', (e) => { if(suruk && suruk.m < 8 && performance.now() - suruk.t < 400) secFare(e, 'tik'); suruk = null; });
 el.addEventListener('dblclick', (e) => secFare(e, 'cift'));
 let sonDokun = 0; el.addEventListener('touchend', (e) => { const t = performance.now(); if(t - sonDokun < 320 && e.changedTouches[0]) secFare(e.changedTouches[0], 'cift'); sonDokun = t; });
-el.addEventListener('wheel', (e) => { camera.fov = THREE.MathUtils.clamp(camera.fov + e.deltaY * 0.02, 35, 85); camera.updateProjectionMatrix(); }, { passive:true });
+el.addEventListener('wheel', (e) => { camera.fov = THREE.MathUtils.clamp(camera.fov + e.deltaY * 0.02, 35, 85); camera.updateProjectionMatrix(); kartOlcek(); }, { passive:true });
 function secFare(e, tur){
   fare.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.setFromCamera(fare, camera);
   const h = ray.intersectObjects(tiklanir, false)[0];
@@ -599,11 +615,11 @@ renderer.setAnimationLoop(() => {
   Y.dongu();
   renderer.render(scene, camera);
 });
-function boyut(){ camera.aspect = innerWidth / innerHeight; camera.fov = camera.aspect < 1 ? 88 : 70; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); }
+function boyut(){ camera.aspect = innerWidth / innerHeight; camera.fov = camera.aspect < 1 ? 88 : 70; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); kartOlcek(); }
 addEventListener('resize', boyut); boyut();
 
 // mağaza görselleri için kamera kancası (?cekim=1)
-if(new URLSearchParams(location.search).has('cekim')) window.__salon = { bak:(y, p) => { yaw = y; pitch = p; }, git:(x, z) => { rig.position.set(x, 0, z); }, bolumAc:(i) => bolumAc(i), ileri:(n) => { for(let k = 0; k < n; k++) git(1); }, fov:(f) => { camera.fov = f; camera.updateProjectionMatrix(); }, kart:(i) => kartAc(HIKAYE[i]), tam:() => tamAc(), tamPx:(x, y) => TAM.dokunPx(x, y), tamTus:(k) => TAM.tus({ key:k, preventDefault(){} }), kapat:() => kartKapat(), durum:() => ({ ...durum }), bugun:() => bugunSatiri(), dilim:() => DILIM_AD[dilimBul()], bilek:() => { if(!bkT) bilekModeli(); bilekCiz(); return bkC.toDataURL(); } };
+if(new URLSearchParams(location.search).has('cekim')) window.__salon = { bak:(y, p) => { yaw = y; pitch = p; }, git:(x, z) => { rig.position.set(x, 0, z); }, bolumAc:(i) => bolumAc(i), ileri:(n) => { for(let k = 0; k < n; k++) git(1); }, fov:(f) => { camera.fov = f; camera.updateProjectionMatrix(); }, kart:(i) => kartAc(HIKAYE[i]), tam:() => tamAc(), tamPx:(x, y) => TAM.dokunPx(x, y), tamTus:(k) => TAM.tus({ key:k, preventDefault(){} }), kapat:() => kartKapat(), kartEn:() => { camera.updateMatrixWorld(true); hkMesh.updateMatrixWorld(true); const K = [[-.8, -.5625], [.8, -.5625], [-.8, .5625], [.8, .5625]].map(([x, y]) => new THREE.Vector3(x, y, 0).applyMatrix4(hkMesh.matrixWorld).project(camera)), Y = K.map(p => (1 - p.y) / 2 * innerHeight); return { en:Math.max(...K.flatMap(p => [Math.abs(p.x), Math.abs(p.y)])), ust:Math.min(...Y), alt:Math.max(...Y), boy:hkMesh.scale.x, kay:hkMesh.position.y - kartY, bant:$('.band').getBoundingClientRect().bottom, cubuk:$('.alt').getBoundingClientRect().top }; }, tamSonuc:() => TAM.sonuc(), durum:() => ({ ...durum }), bugun:() => bugunSatiri(), dilim:() => DILIM_AD[dilimBul()], bilek:() => { if(!bkT) bilekModeli(); bilekCiz(); return bkC.toDataURL(); } };
 
 // ── VR düğmesi ──
 async function vrHazirla(){

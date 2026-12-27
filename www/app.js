@@ -104,7 +104,7 @@
     const t = NA.metin(id); if(!t) return;
     const w = t.live && t.live.wiki, v = t.live && t.live.vk, O = NA.originals(t).length;
     $('#sheetBody').innerHTML = `
-      <div class="sh-head" style="--c:${kindColor(t.tur)}"><small>${kindIcon(t.tur)} ${esc(window.DIL ? DIL.t(t.tur) : t.tur)} · ${esc(t.eser)} · ${esc(dateLabel(t.tarih))}</small><h2>${esc(t.baslik)}</h2><em class="sh-oz">${esc(t.yer)} · ${esc(t.dinleyen || '')}</em><i class="sh-cu">${esc(NA.morse(t.baslik, 10))}</i></div>
+      <div class="sh-head" style="--c:${NA.zemin(kindColor(t.tur))}"><small>${kindIcon(t.tur)} ${esc(window.DIL ? DIL.t(t.tur) : t.tur)} · ${esc(t.eser)} · ${esc(dateLabel(t.tarih))}</small><h2>${esc(t.baslik)}</h2><em class="sh-oz">${esc(t.yer)} · ${esc(t.dinleyen || '')}</em><i class="sh-cu">${esc(NA.morse(t.baslik, 10))}</i></div>
       <div class="sh-body">
         <p class="sh-ne">${esc(t.ne)}</p>
         ${readerLines(t.satirlar)}
@@ -127,7 +127,7 @@
     const k = NA.kadro().find(x => x.id === id); if(!k) return;
     const w = k.live && k.live.wiki, T = NA.metinler().filter(m => (m.kisiler || []).some(p => p.includes(k.ad.split(' ')[0])));
     $('#sheetBody').innerHTML = `
-      <div class="sh-head" style="--c:${k.renk}"><small>🎖️ ${esc(k.rol)}</small><h2>${esc(k.ad)}</h2><i class="sh-cu">${esc(k.simge)}</i></div>
+      <div class="sh-head" style="--c:${NA.zemin(k.renk)}"><small>🎖️ ${esc(k.rol)}</small><h2>${esc(k.ad)}</h2><i class="sh-cu">${esc(k.simge)}</i></div>
       <div class="sh-body">
         <p class="sh-ne">${esc(k.katki)}</p>
         ${w ? `<div class="wk">${w.thumb ? `<img src="${esc(w.thumb)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}<p>${esc(w.extract)}</p></div>${w.url ? `<p><a href="${esc(w.url)}" target="_blank" rel="noopener">Wikipedia'da oku ↗</a></p>` : ''}` : ''}
@@ -152,7 +152,7 @@
 
   // ── kadro ──
   function renderKadro(){
-    $('#kadro').innerHTML = NA.kadro().map(k => `<button class="god" data-g="${esc(k.id)}" style="--g:${k.renk}"><i>${esc(k.simge)}</i><b>${esc(k.ad)}</b><small>${esc(k.rol)}</small><span>${esc(k.katki)}</span></button>`).join('') || '<div class="empty">Yükleniyor…</div>';
+    $('#kadro').innerHTML = NA.kadro().map(k => `<button class="god" data-g="${esc(k.id)}" style="--g:${NA.zemin(k.renk)}"><i>${esc(k.simge)}</i><b>${esc(k.ad)}</b><small>${esc(k.rol)}</small><span>${esc(k.katki)}</span></button>`).join('') || '<div class="empty">Yükleniyor…</div>';
   }
 
   // ── kronoloji + gündem ──
@@ -209,8 +209,8 @@
     $('#esleList').innerHTML = NA.esle().map(e => `<div class="tcard bo-c" style="--k:#0f766e"><small class="tc-n">📰 ${esc(e.haber.source)} · ${esc(NA.ago(e.haber.time))}</small><b class="tc-t">${esc(e.haber.title)}</b><span class="tc-l"><i>🇹🇷</i>“${esc(e.soz)}”</span><small class="tc-n">${esc(e.kaynak)} · ${e.yil || ''}</small></div>`).join('') || '<div class="empty">Bugünün başlıklarıyla eşleşme bekleniyor…</div>';
   }
   function renderMyths(){
-    const H = { belgesiz:['❌ Belgesi yok', '#c0262d'], tartismali:['🟡 Tartışmalı', '#c98a12'], belgeli:['✅ Belgeli', '#1f8a4c'] };
-    $('#mythList').innerHTML = NA.dogrumu().map(f => `<details class="myth" style="--h:${(H[f.hukum] || H.tartismali)[1]}"><summary><b>“${esc(f.soz)}”</b><span class="mh">${(H[f.hukum] || H.tartismali)[0]}</span></summary><p><b>📜 Belgeler:</b> ${esc(f.kanit)}</p><p><b>🎓 Not:</b> ${esc(f.tarihci)}</p><p class="mk">${esc(f.kisaca)}</p><small class="tc-n">Nerede görülür: ${esc(f.nerede)}</small></details>`).join('');
+    const H = { belgesiz:['❌ Belgesi yok', '#c0262d'], tartismali:['🟡 Tartışmalı', '#946300'], belgeli:['✅ Belgeli', '#1c7f46'] };
+    $('#mythList').innerHTML = NA.dogrumu().map(f => `<details class="myth" style="--h:${(H[f.hukum] || H.tartismali)[1]}"><summary><b>“${esc(f.soz)}”</b><span class="mh">${(H[f.hukum] || H.tartismali)[0]}</span></summary><p><b>📜 Belgeler:</b> ${esc(f.kanit)}</p><p><b>🎓 Not:</b> ${esc(f.tarihci)}</p><p class="mk">${esc(f.kisaca)}</p><small class="tc-n">${NA.T('Nerede görülür: {0}', esc(f.nerede))}</small></details>`).join('');
   }
   function renderTerms(){
     const E = NA.ekler();

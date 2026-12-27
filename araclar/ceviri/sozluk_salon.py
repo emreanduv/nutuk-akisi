@@ -22,7 +22,7 @@ D2 = {
 'Emin misin? Evet, sil':'Are you sure? Yes, delete','Emin misin? Sil':'Are you sure? Delete','Hâkimiyet bilâkaydüşart milletindir':'Hâkimiyet bilâkaydüşart milletindir',
 'Kumandadaki A, B, X ya da Y tuşu veya bel hizandaki ? düğmesi bu panoyu açar: bütün ipuçları ve Verilerimi sil.':'The A, B, X or Y button on the controller, or the ? button at your waist, opens this panel: all tips and Delete my data.','Kürsü':'Rostrum',
 'Kürsüdeki perde 18 bölümlük özeti satır satır anlatır; kitap ise 1927 metninin tamamıdır.':'The screen at the rostrum tells an 18-part summary line by line; the book is the whole 1927 text.',
-"Kürsünün üstündeki söz bugünün Türkçesiyle \"Egemenlik kayıtsız şartsız milletindir\" demektir. Bu ilke, 20 Ocak 1921'de kabul edilen Teşkilât-ı Esasiye Kanunu'nun ilk maddesinde yer aldı.":'The words above the rostrum mean "Sovereignty belongs unconditionally to the nation". The principle is the first article of the Constitution Act adopted on 20 January 1921.',
+"Kürsünün üstündeki söz bugünün Türkçesiyle \"Egemenlik kayıtsız şartsız milletindir\" demektir. Bu ilke, 20 Ocak 1921'de kabul edilen Teşkilât-ı Esasiye Kanunu'nun ilk maddesinde yer aldı.":'The words above the rostrum mean "Sovereignty belongs unconditionally to the nation". This principle appeared in the first article of the Constitution Act adopted on 20 January 1921.',
 "Meclis 1924'te Ulus'taki bu yeni binaya taşındı; Nutuk da 1927'de burada okundu. Bina 1960'a kadar Meclis olarak kullanıldı, bugün Cumhuriyet Müzesi'dir. Bu salon temsilîdir; ölçüler yaklaşıktır.":'The Assembly moved to this new building in Ulus in 1924, and Nutuk was read here in 1927. The building served as the Assembly until 1960; today it is the Republic Museum. This hall is a representation; the measurements are approximate.',
 "Mustafa Kemal Paşa Nutuk'u, Cumhuriyet Halk Fırkası'nın İkinci Büyük Kongresi'nde, Ankara'daki Meclis binasında altı gün boyunca okudu. Konuşma 19 Mayıs 1919'da Samsun'a çıkışla başlar, Cumhuriyet'in ilk yıllarına kadar gelir.":"Mustafa Kemal Pasha read Nutuk over six days at the Second Grand Congress of the Republican People's Party, in the Assembly building in Ankara. The speech begins with the landing at Samsun on 19 May 1919 and comes up to the first years of the Republic.",
 "Nutuk Salonu, 1927'deki Meclis salonu. Kürsünün üstündeki perdede Nutuk'un özgün satırları, altında bugünün Türkçesi; önündeki masada Kurtuluş Yolu.":"Nutuk Salonu, the Assembly hall of 1927. Nutuk's original lines on the screen above the rostrum, an English rendering beneath; the Road to Liberation on the table in front of you.",
@@ -71,4 +71,15 @@ D2.update({
 "🎧 o bölümün okumasını başlatır, ❚❚ durdurur. Başka bölüme geçince okuma da o bölüme geçer. Seslendiren bir anlatıcıdır, Atatürk'ün sesi değildir.": "🎧 starts the reading of that chapter, ❚❚ stops it. When you move to another chapter, the reading moves with you. It is read by a narrator, not Atatürk's own voice.",
 "Perdenin altındaki 🎧 düğmesine nişan alıp tetikle: o bölümün okuması başlar, bir daha tetiklersen durur. Seslendiren bir anlatıcıdır, Atatürk'ün sesi değildir.": "Aim at the 🎧 button under the screen and pull the trigger: the reading of that chapter starts; pull again to stop. It is read by a narrator, not Atatürk's own voice.",
 "Tetik sonraki satıra geçer, kavrama geri alır. Perdenin altındaki ◀︎ ⏵︎ ▶︎ düğmelerine nişan alıp da tetikleyebilirsin; ⏵︎ satırları kendiliğinden akıtır, 🎧 bölümü sesli okur.": "The trigger goes to the next line, the grip goes back. You can also aim at the ◀︎ ⏵︎ ▶︎ buttons under the screen; ⏵︎ makes the lines flow by themselves, 🎧 reads the chapter aloud."
+})
+
+# 26 Aralık 2026: salon kartı ve Tam Metin okuyucusu
+D2.update({
+"BİLİYOR MUYDUN?": "DID YOU KNOW?",
+"NUTUK · TAM METİN": "NUTUK · FULL TEXT",
+"boşluk": "space",
+"temizle": "clear",
+"gece": "night",
+"sabah": "morning",
+"ikindi": "afternoon",
 })
