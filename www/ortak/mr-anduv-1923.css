@@ -1,0 +1,44 @@
+/* Mr. Anduv! 1923 tasarım belirteçleri — araclar/belirtec.py tarafından üretildi, elle düzenlemeyin. */
+:root, [data-tema="gece"] {
+  --zemin: #0E1428;
+  --panel: #182241;
+  --panel-ust: #22305A;
+  --cizgi: #2E3F72;
+  --lacivert: #1E2A4F;
+  --al: #E30A17;
+  --al-ustu: #FFFFFF;
+  --al-metin: #FF6B6B;
+  --bordo: #A11E2F;
+  --gok: #27AFD9;
+  --altin: #FFCC00;
+  --yesil: #3CC79B;
+  --murekkep: #F2F4F8;
+  --murekkep-soluk: #A9B3CC;
+  --murekkep-ters: #FFFFFF;
+  --lacivert-metin: #121A33;
+  --bosluk-1: 4px;
+  --bosluk-2: 8px;
+  --bosluk-3: 12px;
+  --bosluk-4: 16px;
+  --bosluk-6: 24px;
+  --bosluk-8: 32px;
+  --kose-k: 4px;
+  --kose-o: 8px;
+  --kose-b: 16px;
+  --yazi-gosteri: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  --yazi-govde: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --yazi-skor: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+[data-tema="gun"] {
+  --zemin: #F4F5F8;
+  --panel: #FFFFFF;
+  --panel-ust: #E8EBF2;
+  --cizgi: #CDD3E0;
+  --al: #C8102E;
+  --al-metin: #C8102E;
+  --gok: #0F7FA6;
+  --altin: #8A6A00;
+  --yesil: #1E7F62;
+  --murekkep: #121A33;
+  --murekkep-soluk: #4A5573;
+}
