@@ -1,0 +1,24 @@
+name: Nutuk Salonu (Meta Quest'e yükle)
+# Yalnız elle, Emre'nin "tamam" dediği sürüm için. Ortak akış: emreanduv/emreanduv-tamga-yolu quest-yukle.yml (sır ya da paket eksikse kırmızı).
+on:
+  workflow_dispatch:
+    inputs:
+      etiket: { description: "Releases etiketi (quest-...)", required: true }
+      surum: { description: "Sürüm adı (paketle aynı olmalı)", required: true }
+      uygulama: { description: "Meta uygulama kimliği (Horizon paneli → uygulama → API)", required: true }
+      kanal: { description: "Meta kanalı (LIVE herkese açılır)", type: choice, options: [ALPHA, BETA, RC, LIVE], default: ALPHA }
+      not: { description: "İngilizce sürüm notu", default: "Improvements and fixes." }
+permissions:
+  contents: read
+jobs:
+  yukle:
+    uses: emreanduv/emreanduv-tamga-yolu/.github/workflows/quest-yukle.yml@main
+    with:
+      uygulama: ${{ inputs.uygulama }}
+      etiket: ${{ inputs.etiket }}
+      paket: com.anduv.nutuksalonu
+      surum: ${{ inputs.surum }}
+      kanal: ${{ inputs.kanal }}
+      not: ${{ inputs.not }}
+    secrets:
+      META_APP_SECRET: ${{ secrets.META_APP_SECRET }}

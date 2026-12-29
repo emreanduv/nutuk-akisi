@@ -1,6 +1,6 @@
 name: Nutuk Salonu VR (Meta Quest APK)
 # emreanduv.github.io/nutuk-salonu PWA'sını Meta'nın bubblewrap'iyle Quest uygulamasına (TWA, immersive) paketler.
-# İmzasız APK + apksigner.jar "quest" dalına yazılır; imza (nutuk-salonu-quest.jks) depoya girmez, Mac'te vr-imzala.sh ile atılır.
+# İmza depodaki sırla atılır; imzalı APK Releases'a konur (quest-...).
 on:
   workflow_dispatch:
     inputs:
@@ -72,12 +72,16 @@ jobs:
           (yes | bubblewrap update --skipVersionUpgrade --manifest=./twa-manifest.json) 2>&1 | tee /tmp/gunluk.txt || true
           (yes | bubblewrap build --skipSigning --manifest=./twa-manifest.json) 2>&1 | tee -a /tmp/gunluk.txt || true
           test -f app-release-unsigned-aligned.apk
-      - name: quest dalına yaz (imzasız APK + apksigner)
-        run: |
-          mkdir -p /tmp/q && cd /tmp/q
-          cp "$GITHUB_WORKSPACE/proje/app-release-unsigned-aligned.apk" "nutuk-salonu-${{ inputs.version_name }}-${{ inputs.version_code }}-unsigned.apk"
-          cp "$ANDROID_HOME/build-tools/34.0.0/lib/apksigner.jar" apksigner.jar
-          cp /tmp/gunluk.txt gunluk.txt
-          git init -q -b quest && git config user.name "Mr. Anduv!" && git config user.email emreanduvart@gmail.com
-          git add . && git commit -qm "Nutuk Salonu VR ${{ inputs.version_name }} (${{ inputs.version_code }}) imzasız"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" quest
+      - name: İmzala, denetle, Releases'a koy
+        uses: emreanduv/emreanduv-tamga-yolu/.github/actions/quest-paket@main
+        with:
+          apk: proje/app-release-unsigned-aligned.apk
+          ad: nutuk-salonu
+          baslik: Nutuk Salonu
+          paket: com.anduv.nutuksalonu
+          surum: ${{ inputs.version_name }}
+          kod: ${{ inputs.version_code }}
+          kaynak: https://emreanduv.github.io/nutuk-salonu/
+          anahtar: ${{ secrets.QUEST_KEYSTORE_B64 }}
+          sifre: ${{ secrets.QUEST_KEYSTORE_PASS }}
+          assetlinks: "true"
